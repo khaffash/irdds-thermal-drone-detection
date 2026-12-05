@@ -1,0 +1,80 @@
+# Decisions
+
+Every important choice, with its reason. The report's methodology section is built from these entries.
+
+## D-01: Software only, no hardware
+- **Date:** 2026-12-04
+- **Decision:** Build and evaluate the detector in software on recorded thermal video. No thermal camera, drone, Raspberry Pi or Jetson.
+- **Why:** Less than a month to the final presentation and a cloud-only budget. A public, labelled thermal dataset lets the detector be trained and compared with published results without hardware.
+- **Alternatives rejected:** Buying a thermal camera and drone (cost, delivery time, flight permits); embedded deployment on Raspberry Pi 5 or Jetson Nano (no time to integrate).
+- **Related issue:** #3
+
+## D-02: Halmstad drone-detection dataset, thermal IR subset
+- **Date:** 2026-12-05
+- **Decision:** Use the 365 IR videos of the Halmstad dataset (Svanström et al. 2021): 320 × 256 pixels, four classes (airplane, bird, drone, helicopter), each clip tagged close, medium or distant.
+- **Why:** It is public and fully labelled, it includes drone look-alikes, and its distance bins allow a direct comparison with the authors' YOLOv2 results (Svanström et al. 2020).
+- **Alternatives rejected:** The visible-light videos (outside the thermal scope); other thermal drone datasets without distance tags or a published baseline on the same data.
+- **Related issue:** #8
+
+## D-03: Split by whole clips, never by single frames
+- **Date:** 2026-12-05
+- **Decision:** Assign whole clips to train, validation and test (70 / 15 / 15 %), inside each (class, distance bin) group. Within a group, clips are sorted by number and cut into contiguous blocks: the first go to train, then validation, the last to test. Result: 250 / 54 / 54 clips. A check stops the notebook if any clip is in two sets.
+- **Why:** Neighbouring frames are almost identical. A frame-level split would put near-copies of training frames in the test set and inflate the scores. Neighbouring clip numbers were cut from the same recording, so contiguous blocks keep them in the same set. Splitting per group gives every set all classes and distances.
+- **Alternatives rejected:** Random frame-level split (leakage); random clip-level split (neighbouring clips from one recording could land in train and test).
+- **Related issue:** #18
+
+## D-04: Models YOLO26n, YOLO11n and YOLOv8n
+- **Date:** 2026-12-05
+- **Decision:** Fine-tune three nano YOLO models from COCO weights with identical settings (Ultralytics 8.4.227). YOLO26n is the main model; YOLO26s is optional if GPU time allows.
+- **Why:** Nano models are small enough to reach at least 10 FPS on a CPU-only laptop. Comparing three generations under the same settings shows what newer architectures gain. YOLO26 exports without a separate NMS step, which simplifies the CPU demo.
+- **Alternatives rejected:** Re-implementing the paper's YOLOv2 (outdated; its published numbers are used as the baseline instead); larger models (too slow on a laptop CPU).
+- **Related issue:** #21, #22
+
+## D-05: Evaluate F1 per distance bin with Svanström's protocol
+- **Date:** 2026-12-05
+- **Decision:** Besides mAP, report precision, recall and F1 per distance bin at confidence 0.5 and IoU 0.5, as in Svanström et al. (2020). Their YOLOv2 IR result is the baseline: F1 0.8845 close, 0.7786 medium, 0.6176 distant, mean 0.7601.
+- **Why:** It is the only published result on the same data, and it shows how accuracy drops with distance.
+- **Alternatives rejected:** mAP only (no published number to compare with on this dataset).
+- **Related issue:** #26
+
+## D-06: Compute on Kaggle, with Google Colab as backup
+- **Date:** 2026-12-05
+- **Decision:** Train on Kaggle Notebooks (free, GPU T4 x2, about 30 GPU hours a week). Use Google Colab Pay As You Go as the backup. Data preparation (notebook 01) runs on Kaggle's CPU so GPU hours are kept for training.
+- **Why:** The laptop has no GPU. Kaggle is free, keeps a notebook's output files between runs, and can run a committed notebook in the background.
+- **Alternatives rejected:** Training on the laptop CPU (far too slow); paid cloud GPU instances (cost).
+- **Related issue:** #12
+
+## D-07: One random seed, 0, everywhere
+- **Date:** 2026-12-05
+- **Decision:** Use seed 0 for training and for any random sampling, such as the label check figure. Shared settings are in `configs/settings.yaml`.
+- **Why:** Anyone can repeat a run and get the same result.
+- **Alternatives rejected:** No fixed seed (results not reproducible).
+- **Related issue:** #15
+
+## D-08: Exclude the seven multi-target clips
+- **Date:** 2026-12-05
+- **Decision:** Leave out IR_BIRD_007, IR_BIRD_038 and IR_DRONE_143 to IR_DRONE_147. 358 clips remain.
+- **Why:** These clips have several targets per frame, and their labels decode to no boxes. Kept as empty background frames, they would teach the model to ignore real targets.
+- **Alternatives rejected:** Keeping them as background (wrong labels); labelling them by hand (no time).
+- **Related issue:** #16
+
+## D-09: Keep every 6th frame
+- **Date:** 2026-12-05
+- **Decision:** Extract every 6th frame (30 fps down to 5 fps): 18,811 frames in total.
+- **Why:** Neighbouring frames are near-duplicates and add little. Fewer frames make each training epoch about 6 times faster.
+- **Alternatives rejected:** All frames (about 110,000 near-duplicate images, much slower training); every 30th frame (too few examples of rare classes and distances).
+- **Related issue:** #16
+
+## D-10: Map labels to frames proportionally
+- **Date:** 2026-12-05
+- **Decision:** For frame i of a video with N frames and L labels, use label j = min(round(i × L / N), L − 1).
+- **Why:** In 83 clips the label list is a little longer or shorter than the video. Stretching the labels evenly keeps boxes on their targets, which was checked by eye on random frames.
+- **Alternatives rejected:** Matching by index (boxes drift off the target towards the end of the clip); dropping these clips (loses 83 clips).
+- **Related issue:** #17
+
+## D-11: Shift MATLAB boxes by half a pixel
+- **Date:** 2026-12-05
+- **Decision:** Convert boxes with x − 0.5 and y − 0.5 before scaling to YOLO format.
+- **Why:** MATLAB counts pixels from 1, Python and YOLO from 0.
+- **Alternatives rejected:** No shift (boxes off by half a pixel, which matters for targets only 3 to 5 pixels wide).
+- **Related issue:** #17

@@ -1,0 +1,85 @@
+# Dataset notes: Halmstad drone-detection dataset, thermal IR subset
+
+Written on 5 December 2026 from the run of `notebooks/01_data_preparation.ipynb` (issue #8).
+
+## Source
+
+- Svanström, Alonso-Fernandez and Englund (2021), *A dataset for multi-sensor drone detection*, Data in Brief.
+- GitHub: <https://github.com/DroneDetectionThesis/Drone-detection-dataset> (free to use).
+- The full dataset has 365 IR videos, 285 visible videos and 90 audio clips. This project uses only the 365 IR videos (66 MB), downloaded with a sparse `git clone` of `Data/Video_IR`.
+
+## From video to frames to boxes
+
+| Item | What it is |
+| --- | --- |
+| Video | `IR_<CLASS>_<NNN>.mp4`, for example `IR_DRONE_001.mp4`. 320 × 256 pixels, 30 fps, about 300 frames (10 seconds) |
+| Label file | `IR_<CLASS>_<NNN>_LABELS.mat`, one per video: a MATLAB `groundTruth` object made with the MATLAB Video Labeler |
+| Box | One box per frame, `(x, y, w, h)` in pixels: left edge, top edge, width, height. Empty (`None`) when no target is labelled |
+| Reading labels in Python | `mcos-decoder` 0.1.0: `load_groundtruth(path)` returns one entry per frame |
+| Pixel origin | MATLAB counts pixels from 1, Python from 0, so every box is shifted by −0.5 pixel when converted |
+
+Example: `IR_DRONE_001.mp4` has 301 frames and 301 labels. The first box is (26.8, 118.3, 28.6, 15.3): a drone 27 px from the left edge, 118 px from the top, 29 × 15 px in size.
+
+## How each clip is tagged
+
+`Data/Video_dataset_description.xlsx` has one row per video. Note that the column name `DISTANCE  BIN` contains two spaces.
+
+| Column | Meaning | Used for |
+| --- | --- | --- |
+| SENSOR | `IR` (thermal, 365 clips) or `V` (visible, 285 clips) | Keep IR only |
+| CLASS | AIRPLANE, BIRD, DRONE or HELICOPTER | The YOLO class |
+| NUMBER | Clip number: 1 is `IR_<CLASS>_001` | File name and split order |
+| DISTANCE BIN | CLOSE, MEDIUM or DISTANT | Split and F1 per distance |
+| INTER BIN NUMBER | Count of the clip within its class and bin | Not used |
+| DRONE TYPE / INTERNET SOURCE | Drone model: F450, Phantom 4 Pro or Hubsan H107D+ (empty for other classes) | Not used |
+
+The distance bins follow the Detect, Recognize, Identify (DRI) requirements built on the Johnson criteria (Svanström et al. 2020, ICPR, Section IV). They are set by the target's width in the 320 × 256 IR image:
+
+| Bin | Target width | What an operator can do |
+| --- | --- | --- |
+| Close | more than 15 px | Identify the model |
+| Medium | 5 to 15 px | Recognise it as a drone |
+| Distant | less than 5 px | Detect that something is there |
+
+## Why birds, airplanes and helicopters are included
+
+In a thermal image they look like drones: small warm objects against the sky. Labelling them as their own classes teaches the model to tell them apart from drones, which cuts false alarms.
+
+## Clips per class and distance bin
+
+All 365 IR clips:
+
+| Class | Close | Medium | Distant | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Airplane | 9 | 25 | 40 | 74 |
+| Bird | 10 | 23 | 46 | 79 |
+| Drone | 24 | 94 | 39 | 157 |
+| Helicopter | 15 | 20 | 20 | 55 |
+| **Total** | **58** | **162** | **145** | **365** |
+
+## Excluded clips
+
+Seven clips have several targets per frame (two drones, or flocks of birds). Their labels decode to no boxes at all, so they are left out (decision D-08):
+
+`IR_BIRD_007`, `IR_BIRD_038`, `IR_DRONE_143`, `IR_DRONE_144`, `IR_DRONE_145`, `IR_DRONE_146`, `IR_DRONE_147`
+
+That leaves **358 usable clips**: airplane 74, bird 77, drone 152, helicopter 55.
+
+In 83 of the 358 clips the label list is slightly longer or shorter than the video. Labels are mapped to frames proportionally (decision D-10).
+
+## Split
+
+Whole clips are split 70 / 15 / 15 inside each (class, distance bin) group (decision D-03). The clip lists are in `configs/splits/`.
+
+| Set | Clips |
+| --- | ---: |
+| Train | 250 |
+| Validation | 54 |
+| Test | 54 |
+| **Total** | **358** |
+
+## Frames
+
+Every 6th frame is kept (30 fps down to 5 fps, decision D-09): **18,811 frames**, of which 18,381 have a box and 430 are background frames with an empty label file. The YOLO dataset is about 395 MB zipped and is kept as the output of the Kaggle notebook, not in this repository.
+
+`results/figures/label_check.png` (from the Kaggle run) shows 20 random training frames with their converted boxes. Every box sits on its target.

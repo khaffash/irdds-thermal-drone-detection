@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large files: never commit
+data/
+datasets/
+runs/
+*.pt
+*.onnx
+*.mp4

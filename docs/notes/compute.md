@@ -43,3 +43,22 @@ See `requirements.txt`. Kaggle's PyTorch is the CUDA 13.0 build (`+cu130`); the 
 ## Google Colab (backup)
 
 Pay As You Go, $9.99 for 100 compute units, only if Kaggle's quota runs out.
+
+## Laptop (demo machine)
+
+- Intel Core i3-1315U (13th gen, 6 cores, 8 threads), 7.6 GB RAM, no GPU, Windows.
+- Python 3.13.17 (installed with `winget install -e --id Python.Python.3.13`), packages from `requirements.txt` in `.venv` in the repository folder. PyTorch is the CPU build (`2.11.0+cpu`).
+- The repository is cloned to `C:\Users\amjad\GitHub\`, outside OneDrive, so `.venv`, weights and videos are not synced.
+
+### First speed measurement (6 December 2026, issue #28)
+
+YOLO26n quick-test weights (EXP-01), PyTorch on the CPU, `yolo predict ... device=cpu` on the test clip `IR_DRONE_122.mp4` (312 frames, 320 × 256), laptop plugged in. Times are the averages Ultralytics prints at the end of a run. All runs are in `results/speed.csv`.
+
+| imgsz | Input to the network | Total per frame | FPS |
+|---|---|---|---|
+| 640 | 512 × 640 | 87.5 to 91.5 ms (runs 2 and 3) | 10.9 to 11.4 |
+| 320 | 256 × 320 | 40.0 to 41.3 ms | 24.2 to 25.0 |
+
+- At 640 the model alone is only just above the 10 FPS target, and the demo also has to read, draw and show each frame.
+- At 320 it is about 2.2 times faster. The IR frames are 320 × 256, so 320 keeps their native size, while 640 doubles it. Whether 320 loses accuracy on small, distant drones has to be checked on the test set (notebook 03).
+- Still to do for #28: ONNX Runtime (and OpenVINO if needed) on the laptop, the Kaggle T4 GPU, and the final trained model.

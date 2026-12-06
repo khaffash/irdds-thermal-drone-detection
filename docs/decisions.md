@@ -78,3 +78,10 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Why:** MATLAB counts pixels from 1, Python and YOLO from 0.
 - **Alternatives rejected:** No shift (boxes off by half a pixel, which matters for targets only 3 to 5 pixels wide).
 - **Related issue:** #17
+
+## D-12: Give every model the same training time, not the same epoch count
+- **Date:** 2026-12-06
+- **Decision:** Train each model for 1.25 hours on one Kaggle T4 (`time=1.25` in Ultralytics), with `patience=15` for early stopping. Ultralytics measures the first epoch and refits the number of epochs to fill the time.
+- **Why:** Equal compute makes the comparison of YOLO26n, YOLO11n and YOLOv8n fair, keeps the three runs to about 4.5 of the 30 weekly GPU hours, and lets the learning-rate schedule finish exactly at the limit instead of being cut off.
+- **Alternatives rejected:** A fixed epoch count (equal passes over the data, but slower models use more GPU time and the run length is unknown in advance); training until convergence (unknown length, too much GPU time).
+- **Related issue:** #20, #21, #22

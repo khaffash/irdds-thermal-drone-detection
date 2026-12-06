@@ -10,6 +10,13 @@ Set up on 5 December 2026 (issue #12).
 - Notebook 01 (data preparation) runs with **Accelerator: None**; only training and GPU speed tests use the GPU.
 - Interactive sessions stop after a while when idle. Files in `/tmp` and variables are lost, so re-run the notebook from cell 1.
 - Only a committed version (**Save Version > Save & Run All**) keeps its output files in `/kaggle/working`.
+- Training (notebook 02) uses one T4 at a time (`device=0`). A YOLO26n epoch on all 13,104 frames at 320 px, batch 16, takes about 85 s (quick test, 6 December 2026).
+
+## Kaggle problems met
+
+- **"Failed to save draft"** in the editor: the code typed since the last save exists only in the browser. Do not reload the page or stop the session: on 6 December 2026 a reload lost notebook 02's code. Keep a copy of the notebook (**File > Download notebook**, or the `.ipynb` in `notebooks/`) and restore it with **File > Import Notebook**.
+- **Version "Queued"**: the committed version waits for a free GPU. It starts by itself; queued time does not count against the quota. If it is still queued after about 30 minutes, cancel it and save the version again.
+- A Ray Tune warning (`get_trial_id ... Returning None`) appears after each training epoch because Kaggle has Ray installed. It is harmless.
 
 ## Package versions on Kaggle
 

@@ -1,0 +1,29 @@
+# Training settings for notebooks/02_training.ipynb (Ultralytics 8.4.227, Kaggle Tesla T4).
+# Cell 1 of the notebook holds the same values. The complete list of arguments
+# a run used is saved next to its results, e.g. results/training/<run>/args.yaml.
+# Anything not listed here is an Ultralytics default.
+
+models: [yolo26n, yolo11n, yolov8n]  # yolo26s is optional (issue #23)
+weights: COCO-pretrained             # <model>.pt from Ultralytics, then fine-tuned
+data: configs/data.yaml              # 4 classes: airplane, bird, drone, helicopter
+
+# Full runs (QUICK_TEST = False)
+imgsz: 640          # IR frames are 320x256; 640 enlarges tiny targets for the network
+time_hours: 1.25    # same training budget for every model (decision D-12)
+epochs: 60          # with time_hours set, Ultralytics refits the epoch count after epoch 1
+batch: 32
+patience: 15        # stop early if val mAP50-95 (the "fitness" that also picks best.pt) has not improved for 15 epochs
+seed: 0
+deterministic: true
+workers: 4
+device: 0           # one T4, although the session has two
+optimizer: auto     # Ultralytics picks it from the planned optimizer steps: 205 per epoch x 60 epochs
+                    # > 10,000, so MuSGD with lr0 0.01 (check the training log)
+
+# Quick test (QUICK_TEST = True): proves the pipeline before spending GPU hours
+quick_test:
+  imgsz: 320
+  time_hours: null
+  epochs: 1
+  batch: 16
+  # optimizer auto -> AdamW, lr0 0.00125 (205 planned steps < 10,000)

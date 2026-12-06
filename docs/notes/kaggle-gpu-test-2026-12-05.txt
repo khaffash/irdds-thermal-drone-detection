@@ -1,0 +1,49 @@
+Kaggle GPU check, notebook irdds-gpu-test (issue #12), Accelerator: GPU T4 x2
+Cells run: nvidia-smi; torch version, CUDA available, GPU count; pip freeze filtered to the project packages.
+
+Sat Dec  5 11:55:48 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   55C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   51C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.11.0+cu130 | CUDA: True | GPUs: 2
+mcos-decoder==0.1.0
+numpy==2.1.3
+onnx==1.23.2
+opencv-contrib-python==4.14.0.94
+opencv-python==4.14.0.94
+opencv-python-headless==4.14.0.94
+pytorch-ignite==0.5.5
+pytorch-lightning==2.6.6
+torch==2.11.0+cu130
+torchao==0.10.0
+torchaudio==2.11.0+cu130
+torchcodec==0.11.0+cu130
+torchdata==0.11.0
+torchinfo==1.8.0
+torchmetrics==1.9.0
+torchsummary==1.5.1
+torchtune==0.6.1
+torchvision==0.26.0+cu130
+ultralytics==8.4.227
+ultralytics-platform==0.1.135
+ultralytics-thop==2.2.5

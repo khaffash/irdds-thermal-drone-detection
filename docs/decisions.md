@@ -85,3 +85,10 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Why:** Equal compute makes the comparison of YOLO26n, YOLO11n and YOLOv8n fair, keeps the three runs to about 4.5 of the 30 weekly GPU hours, and lets the learning-rate schedule finish exactly at the limit instead of being cut off.
 - **Alternatives rejected:** A fixed epoch count (equal passes over the data, but slower models use more GPU time and the run length is unknown in advance); training until convergence (unknown length, too much GPU time).
 - **Related issue:** #20, #21, #22
+
+## D-13: Evaluate the early-stopped runs now, re-run all three with early stopping off afterwards
+- **Date:** 2026-12-07, before any model was scored on the test set
+- **Decision:** Notebook 03 evaluates the `best.pt` files of EXP-02 to EXP-04 as they are. After that, all three models are trained again with `PATIENCE = 0` (early stopping off in Ultralytics 8.4.227) and nothing else changed, logged as EXP-05 to EXP-07, and evaluated with the same notebook 03. The report shows both sets of runs.
+- **Why:** Early stopping ended EXP-02 to EXP-04 after 39 to 57 of the 75 minutes, before the last low-learning-rate, mosaic-off epochs, so the runs did not use the equal budget that D-12 intended. The re-run is fixed now, before seeing test results, so the test set is never used to choose training settings.
+- **Alternatives rejected:** Re-running before notebook 03 (delays the evaluation by about 4 GPU hours of runs); keeping only the early-stopped runs (the comparison would rest on unequal training time).
+- **Related issue:** #21, #22, #25, #51

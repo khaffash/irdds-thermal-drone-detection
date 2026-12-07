@@ -1,0 +1,4 @@
+model,run,precision,recall,mAP50,mAP50_95,AP50_airplane,AP50_bird,AP50_drone,AP50_helicopter,ms_preprocess,ms_inference,ms_postprocess
+yolo26n,early-stop,0.5483,0.5284,0.3882,0.1689,0.2972,0.4669,0.4889,0.2997,0.6128,3.6234,0.8313
+yolo11n,early-stop,0.4924,0.507,0.3906,0.1718,0.3159,0.2735,0.691,0.2821,0.6583,3.6732,0.8423
+yolov8n,early-stop,0.4132,0.3739,0.3005,0.1334,0.3972,0.201,0.4446,0.1591,0.6462,3.8228,0.8171

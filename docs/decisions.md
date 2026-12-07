@@ -91,4 +91,4 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Decision:** Notebook 03 evaluates the `best.pt` files of EXP-02 to EXP-04 as they are. After that, all three models are trained again with `PATIENCE = 0` (early stopping off in Ultralytics 8.4.227) and nothing else changed, logged as EXP-05 to EXP-07, and evaluated with the same notebook 03. The report shows both sets of runs.
 - **Why:** Early stopping ended EXP-02 to EXP-04 after 39 to 57 of the 75 minutes, before the last low-learning-rate, mosaic-off epochs, so the runs did not use the equal budget that D-12 intended. The re-run is fixed now, before seeing test results, so the test set is never used to choose training settings.
 - **Alternatives rejected:** Re-running before notebook 03 (delays the evaluation by about 4 GPU hours of runs); keeping only the early-stopped runs (the comparison would rest on unequal training time).
-- **Related issue:** #21, #22, #25
+- **Related issue:** #21, #22, #25, #51

@@ -95,3 +95,44 @@ Scores below are on the **validation** set; the test set is only used in noteboo
   - Confusion matrix (`best.pt`): 1,133 of 1,210 drones (94 %) correct and 23 (2 %) missed. Helicopters: 186 of 423 (44 %) correct, 188 (44 %) called birds, 41 missed. Birds: 403 of 581 (69 %) correct, 155 (27 %) called airplanes. Airplanes: 381 of 576 (66 %) correct, 114 called birds, 74 missed.
   - **Confidence threshold:** in `BoxF1_curve.png` the best F1 over all classes is 0.63 at confidence 0.389. Drone F1 stays at about 0.89 from confidence 0.38 to 0.50 and drops after 0.55 (read from the plot), so YOLO11n's drone scores are higher than YOLO26n's (whose drone F1 is about 0.65 at 0.5).
   - Epochs were faster than YOLO26n's (113 s against 128 s), although YOLO11n has more GFLOPs (6.4 against 5.4).
+
+## EXP-04: yolov8n, full training run (#22)
+- **Date:** 2026-12-06
+- **Commit:** ef8dd37 (notebook 02 as merged in #44, run with `QUICK_TEST = False` and `MODEL = "yolov8n"`)
+- **Where:** Kaggle notebook `irdds-02-training`, interactive editor session, one Tesla T4
+- **Model:** yolov8n, COCO-pretrained (3.01 M parameters, 8.2 GFLOPs, from the training log)
+- **Settings:** the same as EXP-02 and EXP-03 (`configs/train.yaml`): imgsz=640, time=1.25 h, batch=32, patience=15, seed=0, deterministic, close_mosaic=10, optimizer auto (MuSGD, lr0 0.01). All values are in `args.yaml`.
+- **Training time:** 2,336 s (38.9 min) for 23 epochs including validation, about 102 s per epoch. Stopped early, 36.1 min before the 1.25 h limit.
+- **Metrics:** P=0.708 R=0.572 mAP50=0.551 mAP50-95=0.282 (`best.pt`, from epoch 8, re-validated on a CPU in the Claude session as for EXP-03; `results.csv` for epoch 8 gives 0.706 / 0.572 / 0.550 / 0.281)
+
+| Class | Val boxes | P | R | AP50 | AP50-95 | AP50 in EXP-03 |
+|---|---|---|---|---|---|---|
+| airplane | 576 | 0.536 | 0.526 | 0.478 | 0.242 | 0.510 |
+| bird | 581 | 0.542 | 0.561 | 0.500 | 0.243 | 0.512 |
+| drone | 1,210 | 0.867 | 0.851 | 0.830 | 0.385 | 0.884 |
+| helicopter | 423 | 0.887 | 0.348 | 0.398 | 0.257 | 0.522 |
+| all | 2,790 | 0.708 | 0.572 | 0.551 | 0.282 | 0.607 |
+
+- **Files:** `results/training/yolov8n/` (`results.csv`, `args.yaml`, `results.png`, `BoxPR_curve.png`, `BoxF1_curve.png`, `confusion_matrix.png`, `confusion_matrix_normalized.png`)
+- **Observations:**
+  - **Why it stopped: early stopping.** The best mAP50-95 (0.2810) came at epoch 8, and epochs 9 to 23 did not beat it, so patience 15 ended the run after epoch 23.
+  - The most unstable of the three runs: mAP50 dropped to 0.111 at epoch 3 (after warm-up, as in the other runs), to 0.168 at epoch 6 and to 0.364 at epoch 11, each time with a val cls loss jump (4.47, 4.40, 2.89).
+  - **Overfitting, as in EXP-02 and EXP-03:** training losses kept falling (box 1.96 to 1.26, cls 1.88 to 0.65 from epoch 1 to 23), while val box loss stayed between 1.77 and 2.04 and ended at 1.95.
+  - Confusion matrix (`best.pt`): 1,141 of 1,210 drones (94 %) correct and 20 (2 %) missed. Helicopters: 153 of 423 (36 %) correct, 102 called birds, 95 called airplanes, **22 called drones** (YOLO26n: 1, YOLO11n: 0), 51 missed. Birds: 418 of 581 (72 %) correct, 136 (23 %) called airplanes. Airplanes: 360 of 576 (63 %) correct, 108 missed.
+  - **Confidence threshold:** in `BoxF1_curve.png` the best F1 over all classes is 0.61 at confidence 0.357. Drone F1 peaks at about 0.86 near 0.38 and is about 0.6 at 0.5 (read from the plot).
+  - The fastest epochs of the three (102 s), although it is the largest model (8.2 GFLOPs).
+
+## Full runs compared (validation set)
+
+All three models had the same data, settings and 1.25 h budget on one Kaggle T4 (D-12). Scores are for each run's `best.pt` on the 2,850 validation frames; the test set is used only in notebook 03.
+
+| Run | Model | Params (M) | Best epoch / last | Time used (min) | P | R | mAP50 | mAP50-95 | Drone AP50 | Best F1 (at conf) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EXP-02 | yolo26n | 2.39 | 12 / 27 | 57.4 | 0.692 | 0.601 | 0.557 | 0.273 | 0.862 | 0.61 (0.323) |
+| EXP-03 | yolo11n | 2.60 | 6 / 21 | 39.6 | 0.759 | 0.577 | **0.607** | **0.303** | **0.884** | **0.63** (0.389) |
+| EXP-04 | yolov8n | 3.01 | 8 / 23 | 38.9 | 0.708 | 0.572 | 0.551 | 0.282 | 0.830 | 0.61 (0.357) |
+
+- **First look (#22): YOLO11n has the best validation mAP50 (0.607)**, and it leads on every column above. YOLO26n and YOLOv8n are close to each other (mAP50 0.557 and 0.551).
+- The lead is not final. From one epoch to the next, each run's val mAP50 moved by up to 0.1 or more, and the val set has only 54 clips. The ranking that counts is on the test set, with Svanström's F1 per distance bin (notebook 03).
+- **Early stopping ended all three runs** after 39 to 57 of the 75 minutes, before the last low-learning-rate, mosaic-off epochs of the schedule. YOLO26n reached one mosaic-off epoch, the other two none. So the runs had the same budget but did not use it all.
+- All three find about 94 % of the val drones (confusion matrices). They differ most on helicopters (AP50 0.398 to 0.522) and on airplanes.

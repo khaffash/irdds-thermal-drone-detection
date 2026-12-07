@@ -1,0 +1,57 @@
+model,run,conf_rule,conf,classes,bin,precision,recall,f1
+yolov2 (Svanstrom),paper,paper,0.5,all classes,close,0.8985,0.8706,0.8844
+yolov2 (Svanstrom),paper,paper,0.5,all classes,medium,0.7962,0.7615,0.7785
+yolov2 (Svanstrom),paper,paper,0.5,all classes,distant,0.7561,0.5218,0.6175
+yolov2 (Svanstrom),paper,paper,0.5,all classes,mean,,,0.7601
+yolov2 (Svanstrom),paper,paper,0.5,drone,close,0.9159,0.879,0.8971
+yolov2 (Svanstrom),paper,paper,0.5,drone,medium,0.8951,0.8034,0.8468
+yolov2 (Svanstrom),paper,paper,0.5,drone,distant,0.8278,0.4836,0.6105
+yolov2 (Svanstrom),paper,paper,0.5,drone,mean,,,0.7848
+yolo26n,early-stop,paper,0.5,all classes,close,0.4223,0.2937,0.3464
+yolo26n,early-stop,paper,0.5,all classes,medium,0.6841,0.3877,0.4949
+yolo26n,early-stop,paper,0.5,all classes,distant,0.1525,0.2002,0.1732
+yolo26n,early-stop,paper,0.5,all classes,mean,,,0.3382
+yolo26n,early-stop,paper,0.5,drone,close,0.2273,0.0708,0.1079
+yolo26n,early-stop,paper,0.5,drone,medium,0.9508,0.3407,0.5016
+yolo26n,early-stop,paper,0.5,drone,distant,0.0,0.0,0.0
+yolo26n,early-stop,paper,0.5,drone,mean,,,0.2032
+yolo11n,early-stop,paper,0.5,all classes,close,0.2854,0.308,0.2962
+yolo11n,early-stop,paper,0.5,all classes,medium,0.5462,0.2842,0.3739
+yolo11n,early-stop,paper,0.5,all classes,distant,0.0538,0.0946,0.0686
+yolo11n,early-stop,paper,0.5,all classes,mean,,,0.2462
+yolo11n,early-stop,paper,0.5,drone,close,0.9702,0.7689,0.8579
+yolo11n,early-stop,paper,0.5,drone,medium,0.9587,0.6476,0.773
+yolo11n,early-stop,paper,0.5,drone,distant,0.0,0.0,0.0
+yolo11n,early-stop,paper,0.5,drone,mean,,,0.5436
+yolov8n,early-stop,paper,0.5,all classes,close,0.2735,0.1131,0.16
+yolov8n,early-stop,paper,0.5,all classes,medium,0.2911,0.189,0.2292
+yolov8n,early-stop,paper,0.5,all classes,distant,0.1247,0.1257,0.1252
+yolov8n,early-stop,paper,0.5,all classes,mean,,,0.1715
+yolov8n,early-stop,paper,0.5,drone,close,0.4035,0.1085,0.171
+yolov8n,early-stop,paper,0.5,drone,medium,0.8974,0.3084,0.459
+yolov8n,early-stop,paper,0.5,drone,distant,0.0,0.0,0.0
+yolov8n,early-stop,paper,0.5,drone,mean,,,0.21
+yolo26n,early-stop,chosen on val,0.05,all classes,close,0.5363,0.5183,0.5272
+yolo26n,early-stop,chosen on val,0.05,all classes,medium,0.6491,0.5632,0.6031
+yolo26n,early-stop,chosen on val,0.05,all classes,distant,0.1655,0.2992,0.2131
+yolo26n,early-stop,chosen on val,0.05,all classes,mean,,,0.4478
+yolo26n,early-stop,chosen on val,0.05,drone,close,0.6561,0.783,0.714
+yolo26n,early-stop,chosen on val,0.05,drone,medium,0.8623,0.4596,0.5996
+yolo26n,early-stop,chosen on val,0.05,drone,distant,0.0,0.0,0.0
+yolo26n,early-stop,chosen on val,0.05,drone,mean,,,0.4379
+yolo11n,early-stop,chosen on val,0.15,all classes,close,0.4954,0.578,0.5335
+yolo11n,early-stop,chosen on val,0.15,all classes,medium,0.6127,0.4369,0.5101
+yolo11n,early-stop,chosen on val,0.15,all classes,distant,0.1143,0.2123,0.1486
+yolo11n,early-stop,chosen on val,0.15,all classes,mean,,,0.3974
+yolo11n,early-stop,chosen on val,0.15,drone,close,0.9674,0.8396,0.899
+yolo11n,early-stop,chosen on val,0.15,drone,medium,0.9579,0.6681,0.7872
+yolo11n,early-stop,chosen on val,0.15,drone,distant,0.0,0.0,0.0
+yolo11n,early-stop,chosen on val,0.15,drone,mean,,,0.5621
+yolov8n,early-stop,chosen on val,0.15,all classes,close,0.4616,0.4882,0.4746
+yolov8n,early-stop,chosen on val,0.15,all classes,medium,0.579,0.3581,0.4425
+yolov8n,early-stop,chosen on val,0.15,all classes,distant,0.1599,0.2561,0.1969
+yolov8n,early-stop,chosen on val,0.15,all classes,mean,,,0.3713
+yolov8n,early-stop,chosen on val,0.15,drone,close,0.5219,0.5613,0.5409
+yolov8n,early-stop,chosen on val,0.15,drone,medium,0.8656,0.4728,0.6116
+yolov8n,early-stop,chosen on val,0.15,drone,distant,0.0,0.0,0.0
+yolov8n,early-stop,chosen on val,0.15,drone,mean,,,0.3842

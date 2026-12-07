@@ -136,3 +136,35 @@ All three models had the same data, settings and 1.25 h budget on one Kaggle T4 
 - The lead is not final. From one epoch to the next, each run's val mAP50 moved by up to 0.1 or more, and the val set has only 54 clips. The ranking that counts is on the test set, with Svanström's F1 per distance bin (notebook 03).
 - **Early stopping ended all three runs** after 39 to 57 of the 75 minutes, before the last low-learning-rate, mosaic-off epochs of the schedule. YOLO26n reached one mosaic-off epoch, the other two none. So the runs had the same budget but did not use it all.
 - All three find about 94 % of the val drones (confusion matrices). They differ most on helicopters (AP50 0.398 to 0.522) and on airplanes.
+
+## Test set: the early-stopped runs (notebook 03, #25 #26)
+- **Date:** 2026-12-07
+- **Commit:** d9c36d6 (notebook 03 as merged in #52), run with `RUN_TAG = "early-stop"`
+- **Where:** Kaggle notebook `irdds-03-evaluation`, interactive editor session, one Tesla T4. The same notebook on a CPU in the Claude session gave the same numbers to 4 decimals.
+- **Models:** the `best.pt` of EXP-02 (yolo26n), EXP-03 (yolo11n) and EXP-04 (yolov8n)
+- **Test set:** 54 clips, 2,857 frames, 2,790 labelled boxes (67 frames without a target)
+- **Files:** `results/metrics_overall.csv`, `results/f1_per_distance.csv`, `results/imgsz_check_val.csv`, `results/figures/f1_per_distance_early-stop.png`, `results/eval_settings_early-stop.json`. The strongest-box detections (`detections/` in the output zip, 3.4 MB) stay out of Git; they feed the error analysis (#27).
+
+**Standard metrics** (Ultralytics validation on the test split, `metrics_overall.csv`):
+
+| Model | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter | Inference (ms/image, T4) |
+|---|---|---|---|---|---|---|---|---|---|
+| yolo26n | 0.548 | 0.528 | 0.388 | 0.169 | 0.297 | 0.467 | 0.489 | 0.300 | 3.6 |
+| yolo11n | 0.492 | 0.507 | **0.391** | **0.172** | 0.316 | 0.274 | **0.691** | 0.282 | 3.7 |
+| yolov8n | 0.413 | 0.374 | 0.300 | 0.133 | 0.397 | 0.201 | 0.445 | 0.159 | 3.8 |
+
+**F1 per distance bin**, scored like Svanström et al. (2020): strongest box per frame, confidence 0.5, IoU 0.5, precision and recall averaged over the 4 classes in each bin (`f1_per_distance.csv`, rows `conf_rule = paper`). YOLOv2's values are from his Table III and come from his own 120 held-out clips, not from our 54.
+
+| Model | All: close | All: medium | All: distant | All: mean | Drone: close | Drone: medium | Drone: distant | Drone: mean |
+|---|---|---|---|---|---|---|---|---|
+| YOLOv2 (Svanström, his test clips) | 0.8844 | 0.7785 | 0.6175 | 0.7601 | 0.8971 | 0.8468 | 0.6105 | 0.7848 |
+| yolo26n (EXP-02) | 0.3464 | 0.4949 | 0.1732 | 0.3382 | 0.1079 | 0.5016 | 0.0000 | 0.2032 |
+| yolo11n (EXP-03) | 0.2962 | 0.3739 | 0.0686 | 0.2462 | 0.8579 | 0.7730 | 0.0000 | 0.5436 |
+| yolov8n (EXP-04) | 0.1600 | 0.2292 | 0.1252 | 0.1715 | 0.1710 | 0.4590 | 0.0000 | 0.2100 |
+
+- **Observations:**
+  - **Far below validation and below YOLOv2.** Test mAP50 is 0.30 to 0.39 (validation: 0.55 to 0.61). The best mean F1 over all classes is 0.338 (yolo26n), against 0.7601 for YOLOv2; the best drone-only mean is 0.544 (yolo11n), against 0.7848.
+  - **Main cause: one recording that training never saw.** The split (D-03) gives each set blocks of neighbouring clip numbers, so 14 test drone clips (138 to 141 and 148 to 157) come from one recording; the training drone clips stop at 124. In those 730 frames the strongest box is an "airplane" with confidence 0.5 or more in 91 % of frames for yolo26n, 68 % for yolo11n and 83 % for yolov8n. In clips 138 to 149 the models find the drone but call it an airplane (yolo26n median IoU 0.55 to 0.78). In clips 150 to 157 a bright, motionless blob in the sky, most likely a sunlit cloud, takes the strongest box, so the small drone never counts: drone F1 in the distant bin is 0 for all three models. Svanström also names sunlit clouds as the most common false alarm of his IR detector.
+  - **No single winner.** yolo26n leads on precision, recall and F1 over all classes; yolo11n on mAP50, drone AP50 and drone F1 (0.858 close, 0.773 medium). yolov8n is last on almost every column. The final choice waits for the full-time re-runs (D-13, #51).
+  - **Confidence chosen on the validation set** (rows `conf_rule = chosen on val`): 0.05 for yolo26n, 0.15 for yolo11n and yolov8n. With one box per frame, a lower threshold mostly turns misses into hits. Test mean F1 over all classes rises to 0.448, 0.397 and 0.371.
+  - **Image size 320 against 640** (validation set only, `imgsz_check_val.csv`): mean F1 over all classes is lower at 320 for all three (yolo26n 0.512 to 0.408, yolo11n 0.471 to 0.423, yolov8n 0.458 to 0.419). Drone-only mean F1 is about the same or higher at 320 (0.511 to 0.500, 0.818 to 0.839, 0.478 to 0.869), because at 320 the models call more objects drones: frames whose strongest box is a drone (confidence 0.5 or more) go from 628 to 788 for yolo26n, 1,074 to 1,100 for yolo11n and 585 to 1,173 for yolov8n. Relevant to the laptop speed (#28).

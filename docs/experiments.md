@@ -168,3 +168,52 @@ All three models had the same data, settings and 1.25 h budget on one Kaggle T4 
   - **No single winner.** yolo26n leads on precision, recall and F1 over all classes; yolo11n on mAP50, drone AP50 and drone F1 (0.858 close, 0.773 medium). yolov8n is last on almost every column. The final choice waits for the full-time re-runs (D-13, #51).
   - **Confidence chosen on the validation set** (rows `conf_rule = chosen on val`): 0.05 for yolo26n, 0.15 for yolo11n and yolov8n. With one box per frame, a lower threshold mostly turns misses into hits. Test mean F1 over all classes rises to 0.448, 0.397 and 0.371.
   - **Image size 320 against 640** (validation set only, `imgsz_check_val.csv`): mean F1 over all classes is lower at 320 for all three (yolo26n 0.512 to 0.408, yolo11n 0.471 to 0.423, yolov8n 0.458 to 0.419). Drone-only mean F1 is about the same or higher at 320 (0.511 to 0.500, 0.818 to 0.839, 0.478 to 0.869), because at 320 the models call more objects drones: frames whose strongest box is a drone (confidence 0.5 or more) go from 628 to 788 for yolo26n, 1,074 to 1,100 for yolo11n and 585 to 1,173 for yolov8n. Relevant to the laptop speed (#28).
+
+## EXP-05 to EXP-07: the three models again, early stopping off (#51, D-13)
+- **Date:** 2026-12-08
+- **Commit:** 8e2b6f0 (notebook 02 as merged in #44, with `PATIENCE = 0` set in cell 1; `QUICK_TEST = False`)
+- **Where:** Kaggle notebook `irdds-02-training`, interactive editor sessions, one Tesla T4
+- **Settings:** the same as EXP-02 to EXP-04 except `patience=0`, which turns early stopping off in Ultralytics 8.4.227 (the three `args.yaml` files differ from the earlier runs only in that line)
+- **Files:** `results/training/yolo26n_p0/`, `results/training/yolo11n_p0/`, `results/training/yolov8n_p0/` (same files as the earlier runs)
+- **Metrics:** `best.pt` re-validated on a CPU in the Claude session (the `results.csv` row of the best epoch agrees to 0.002)
+
+| Run | Model | Epochs (best) | Time (s) | s/epoch | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EXP-05 | yolo26n | 35 (9) | 4,513 | 129 | 0.699 | 0.612 | 0.575 | 0.287 | 0.424 | 0.577 | **0.896** | 0.404 |
+| EXP-06 | yolo11n | 41 (20) | 4,512 | 110 | **0.728** | **0.621** | **0.598** | **0.290** | **0.494** | 0.518 | 0.840 | **0.539** |
+| EXP-07 | yolov8n | 43 (13) | 4,512 | 105 | 0.723 | 0.541 | 0.560 | 0.278 | 0.376 | 0.486 | 0.862 | 0.515 |
+
+- **Observations:**
+  - **All three used the whole 1.25 h**, so the budget of D-12 is now met.
+  - **The extra epochs did not help.** The best epoch came early again (9, 20 and 13). In the last 10 epochs (mosaic off, lowest learning rate) the best mAP50-95 was 0.259, 0.252 and 0.256, below each run's best (0.287, 0.290, 0.278), and the last epoch was lower still (0.222, 0.244, 0.251).
+  - **Overfitting is the limit, not training time.** From epoch 1 to the last, train box loss fell from about 1.95 to 0.82 to 0.89 and train cls loss to 0.29 to 0.41, while val box loss rose from 1.84 to 1.93 at the best epoch to 2.04 to 2.18 at the end. More varied data (plan steps 2 to 4) is the next lever.
+  - **Against the early-stopped runs** (validation `best.pt`): mAP50-95 0.287 vs 0.273 (yolo26n), 0.290 vs 0.303 (yolo11n), 0.278 vs 0.282 (yolov8n). Epoch 1 is identical to the earlier runs (same losses and val scores), and the runs drift apart from epoch 2 on: the time limit refits the epoch count from the measured epoch times, and the epoch count sets the learning-rate schedule.
+
+## Test set: the full-time runs (notebook 03, #51)
+- **Date:** 2026-12-08
+- **Where:** notebook 03 (as merged in #52) with `RUN_TAG = "full-time"`, run on a CPU in the Claude session (4-core Xeon 2.1 GHz). For the early-stopped runs the same notebook gave identical numbers on the CPU and on Kaggle's T4.
+- **Files:** rows with `run = full-time` in `results/metrics_overall.csv`, `results/f1_per_distance.csv` and `results/imgsz_check_val.csv`; `results/figures/f1_per_distance_full-time.png`; `results/eval_settings_full-time.json`
+
+**Standard metrics** (test set):
+
+| Model | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter | mAP50 of the early-stopped run |
+|---|---|---|---|---|---|---|---|---|---|
+| yolo26n (EXP-05) | 0.597 | 0.495 | **0.499** | **0.223** | **0.647** | 0.414 | 0.540 | **0.395** | 0.388 |
+| yolo11n (EXP-06) | 0.556 | 0.446 | 0.368 | 0.163 | 0.541 | 0.352 | 0.383 | 0.196 | 0.391 |
+| yolov8n (EXP-07) | **0.622** | 0.447 | 0.469 | 0.210 | 0.476 | **0.528** | **0.583** | 0.287 | 0.300 |
+
+**F1 per distance bin**, Svanström's protocol (confidence 0.5, IoU 0.5):
+
+| Model | All: close | All: medium | All: distant | All: mean | Drone: close | Drone: medium | Drone: distant | Drone: mean |
+|---|---|---|---|---|---|---|---|---|
+| YOLOv2 (Svanström, his test clips) | 0.8844 | 0.7785 | 0.6175 | 0.7601 | 0.8971 | 0.8468 | 0.6105 | 0.7848 |
+| yolo26n (EXP-05) | 0.1687 | 0.5087 | 0.2696 | 0.3156 | 0.1811 | 0.7292 | 0.0000 | 0.3035 |
+| yolo11n (EXP-06) | 0.3919 | 0.4910 | 0.2589 | 0.3806 | 0.3510 | 0.7908 | 0.0000 | 0.3806 |
+| yolov8n (EXP-07) | 0.2820 | 0.4147 | 0.2206 | 0.3058 | 0.2857 | 0.6573 | 0.0000 | 0.3143 |
+
+- **Observations:**
+  - **Still far below YOLOv2.** The best mean F1 over all classes is 0.381 (yolo11n), against 0.7601. Drone F1 in the distant bin is still 0 for all three: the unseen recording (clips 150 to 157) fails as before.
+  - **Large run-to-run swings on the test set.** Between the two runs of the same model, test mAP50 moved by -0.02 to +0.17 (yolov8n 0.300 to 0.469) while validation mAP50 moved by -0.01 to +0.02. One run per model is not enough to rank the models on the test set; the choice is made on validation (D-14).
+  - **Confidence chosen on validation:** 0.05, 0.35 and 0.25; test mean F1 over all classes becomes 0.477, 0.399 and 0.396.
+  - **Validation, image size 640, mean F1 (all classes / drones):** yolo26n 0.512 / 0.554, yolo11n **0.606** / 0.757, yolov8n 0.511 / 0.614. The early-stopped runs had 0.512 / 0.511, 0.471 / **0.818** and 0.458 / 0.478.
+  - **Image size 320 on validation:** mean F1 over all classes drops for yolo26n (0.512 to 0.402) and yolo11n (0.606 to 0.529) and rises for yolov8n (0.511 to 0.550); drone-only F1 rises for all three (to 0.723, 0.849 and 0.874).

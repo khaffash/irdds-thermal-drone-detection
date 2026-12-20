@@ -22,7 +22,8 @@ tools and the live demo on the CPU.
 
 ## Repository layout
 
-- `notebooks/`: Kaggle notebooks. 01 = data preparation, 02 = training, 03 = evaluation (planned).
+- `notebooks/`: Kaggle notebooks. 01 = data preparation, 02 = training, 03 = evaluation,
+  04 = Anti-UAV extra training frames (EXP-09, not kept).
 - `configs/`: `data.yaml`, `settings.yaml`, `train.yaml`, and the clip splits in `configs/splits/`.
 - `src/`: reusable Python code (evaluation helpers, demo).
 - `demo/`: the live demo script and its README.
@@ -39,7 +40,8 @@ tools and the live demo on the CPU.
 - The dataset is the IR part of the Halmstad drone-detection dataset
   (github.com/DroneDetectionThesis/Drone-detection-dataset, branch `master`, `Data/Video_IR/`).
   Test clips are listed in `configs/splits/test.txt`. Classes: 0 airplane, 1 bird, 2 drone, 3 helicopter.
-- Models compared: YOLO26n (main), YOLO11n, YOLOv8n, all with Ultralytics 8.4.227.
+- Models compared: YOLO26n, YOLO11n, YOLOv8n (EXP-02 to EXP-07), all with Ultralytics 8.4.227.
+  YOLO11n is the main model since decision D-14.
 - Demo target: at least 10 frames per second on this laptop's CPU. When measuring speed, report
   preprocess, inference and postprocess times in ms and the CPU model.
 - Write plainly and briefly. Use exact numbers and say where each number comes from.

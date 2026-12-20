@@ -94,3 +94,13 @@ From EXP-08 on (D-15), the training clips keep every 2nd frame (15 fps) and the 
 The val and test frames and labels are the same files as before, and the stride-6 training frames are exactly the stride-2 frames whose frame number is a multiple of 6 (13,104 of the 39,050), so no frame changed split. The zip is about 895 MB. Both versions are kept as outputs of the Kaggle notebook, not in this repository. The counts come from a run of `notebooks/01_data_preparation.ipynb` in the Claude session (19 December 2026).
 
 `results/figures/label_check.png` (from the Kaggle run) shows 20 random training frames with their converted boxes. Every box sits on its target.
+
+## Extra data tried: Anti-UAV infrared videos (EXP-09, not kept)
+
+The infrared videos of the Anti-UAV benchmark were added to the training set in EXP-09 and dropped afterwards (D-17), so the final model does not use them.
+
+- **Source:** [Anti-UAV paper](https://arxiv.org/abs/2101.08466) (318 RGB-infrared video pairs, released for academic research); [GitHub](https://github.com/ucas-vg/Anti-UAV). Used through the Kaggle copy `huseyincavus/anti-uav-rgbt-300`: 318 infrared videos in the benchmark's train, val and test folders (160, 67 and 91), each with `infrared.mp4` and `infrared.json` (per frame `exist` and `gt_rect` = [x, y, w, h]).
+- **Videos:** 640×512 at 20 fps (first video, 1,000 frames; the paper says 25 fps), with on-screen text, filmed in mid-wave infrared; the Halmstad IR camera is long-wave, 320×256 ([cross-dataset comparison](https://arxiv.org/abs/2611.16724), Table 1).
+- **Conversion** (`notebooks/04_anti_uav_data.ipynb`, Kaggle CPU): every 50th infrared frame (one every 2.5 s), shrunk to 320×256 with `cv2.INTER_AREA`; each drone box becomes class 2 (drone); frames with the drone out of view stay as empty background frames; frames with the drone in view but no usable box are skipped. The ucas-vg repository notes that sequence `20190925_130434_1_2` starts at frame 16, so its earlier frames are skipped. All 318 videos go to the training split only; val and test stay Halmstad.
+- **Result:** 5,972 frames: 5,899 with a drone, 73 background, 5 skipped. Drone box width at 320×256: median 24 px; 5,123 boxes wider than 15 px, 772 from 5 to 15 px, 4 under 5 px. So the videos add mostly large drones and new backgrounds (buildings, clouds), and almost no small, distant drones. Zip 95 MB.
+- **Label check:** 20 random frames with their boxes; every box sits where the label says. In one of them (`20190925_133630_1_6`, frame 200) the drone is not visible at 320×256 against a warm roof.

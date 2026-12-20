@@ -115,3 +115,10 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Why:** The system's job is to detect drones. Drone-only F1 already counts every bird, airplane or helicopter that is called a drone as a false alarm, and every drone called something else as a miss (`counts()` in `src/metrics.py`), so it measures what the system is for. The other classes stay in training: they show the model what is not a drone. The guard keeps the comparison with Svanström's main table, the 4-class average, from getting worse unnoticed. EXP-08 also passes this rule (drone-only 0.757 to 0.817, all-class -0.005), so D-15 stands.
 - **Alternatives rejected:** All-class mean F1 alone (the old rule), which weighs mix-ups between airplanes and birds as much as missed drones; drone-only F1 with no guard, which could hide a collapse of the other classes that a paper comparing with Svanström's main table would have to report; a one-class drone model, which would change the dataset and every earlier run and lose the all-class comparison.
 - **Related issue:** none; the improvement plan
+
+## D-17: Do not add the Anti-UAV videos to the training set
+- **Date:** 2026-12-20
+- **Decision:** The next runs and the final model train on the Halmstad frames only (the 39,050 stride-2 training frames of D-15). Notebook 02 keeps the `EXTRA_DATA` option, set to `False`; notebook 04 stays in the repository as the record of EXP-09.
+- **Why:** EXP-09 failed both parts of D-16, which was set before its result was seen: drone-only mean F1 on the validation set fell from 0.817 to 0.804, and all-class mean F1 fell to 0.559, below the floor of 0.581.
+- **Alternatives rejected:** Keeping it because its drone F1 at the best confidence threshold is higher (0.846 against 0.833), which would change the rule after seeing the result; more frames per Anti-UAV video, which mostly repeat the same scenes, as EXP-08 showed for Halmstad; only the small Anti-UAV drones, of which there are too few (4 frames under 5 px wide, 772 at 5 to 15 px).
+- **Related issue:** none; step 3 of the improvement plan

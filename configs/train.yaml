@@ -18,6 +18,7 @@ patience: 0         # no early stopping (D-13, from EXP-05; EXP-02 to EXP-04 use
 close_mosaic: 3     # mosaic off for the last 3 epochs (from EXP-08; before: the default 10). On every 2nd
                     # frame only about 15 epochs fit in 1.25 h
 final: false        # true only for the final run: train + val for exactly `epochs` epochs, model = last.pt
+extra_data: false   # true only in EXP-09: + 5,972 Anti-UAV frames from notebook 04 (dropped, D-17)
 seed: 0
 deterministic: true
 workers: 4

@@ -11,7 +11,8 @@ training clips give every 2nd frame (39,050 train frames, D-15). Val (2,850 fram
 (2,857 frames) keep every 6th frame in all runs, so their scores stay comparable.
 Scores below are on the **validation** set; the test set is only used in notebook 03.
 From EXP-09 on, a change is kept if it raises the drone-only mean F1 on the validation set
-and lowers the all-class mean F1 by no more than 0.02 (D-16).
+and lowers the all-class mean F1 by no more than 0.02 (D-16). A bigger model (YOLO11s) must
+raise the drone-only mean F1 by at least 0.03.
 
 ## EXP-01: yolo26n, quick test of the training pipeline (#20)
 - **Date:** 2026-12-06
@@ -254,3 +255,33 @@ All three models had the same data, settings and 1.25 h budget on one Kaggle T4 
   - **Mosaic off did not help**, as in EXP-05 to EXP-07: val mAP50-95 was 0.234 to 0.242 in epochs 13 to 15, against 0.301 at epoch 6.
   - **`last.pt` is much worse than `best.pt`** (all-class mean F1 0.551 against 0.601, mAP50-95 0.241 against 0.301). The final run (plan step 6) trains on train + val and keeps `last.pt`, with no fair val set to choose an epoch, so its epoch count has to be set from curves like these rather than left to the time limit.
   - **Kept (D-15):** training stays on every 2nd frame, because drones are the class the system is built for. The next steps are measured against EXP-08's validation scores: 0.601 over all classes, 0.817 for drones.
+
+## EXP-09: yolo11n on every 2nd frame plus Anti-UAV infrared videos (plan step 3, D-17)
+- **Date:** 2026-12-20
+- **Commit:** the notebooks as run are added in the same pull request as this entry: `notebooks/04_anti_uav_data.ipynb` (new: converts the Anti-UAV videos) and notebook 02 with `EXTRA_DATA = True` and `RUN_NAME = "yolo11n_s2_auav"` in cell 1. The Kaggle notebooks were made or edited by hand from part 5 of the build guide.
+- **Where:** Kaggle notebook `irdds-04-anti-uav-data` (CPU) for the frames, then `irdds-02-training` on one Tesla T4
+- **Data:** the 39,050 stride-2 training frames of EXP-08 plus 5,972 Anti-UAV frames, 45,022 in all; val and test unchanged. The Anti-UAV frames are every 50th frame of all 318 infrared videos of the Anti-UAV benchmark (Kaggle copy `huseyincavus/anti-uav-rgbt-300`), shrunk from 640×512 to 320×256, each drone box labelled class 2: 5,899 frames with a drone, 73 background frames, 5 skipped (drone in view but no usable box). See `docs/notes/dataset.md`.
+- **Settings:** the same as EXP-08. `args.yaml` differs from `yolo11n_s2` only in `data` (`data_run.yaml`, whose train line lists both folders), `name` and `save_dir`.
+- **Training time:** 13 epochs in 4,512 s, about 358 s per epoch (EXP-08: 316 s); the time limit stopped epoch 13 after 161 s. Mosaic was off in epochs 11 to 13. Best epoch 8 (val mAP50-95 0.281).
+- **Files:** `results/training/yolo11n_s2_auav/` (same files as EXP-08); validation scores in `results/val_scores.csv`
+- **Metrics:** `best.pt` scored on the validation set as for EXP-08. `last.pt` was not scored, because the run is not kept.
+
+| Run | Weights | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter |
+|---|---|---|---|---|---|---|---|---|---|
+| EXP-08 (stride 2) | `best.pt`, epoch 6 | **0.776** | 0.528 | **0.596** | **0.301** | **0.441** | **0.586** | **0.847** | 0.510 |
+| EXP-09 (stride 2 + Anti-UAV) | `best.pt`, epoch 8 | 0.713 | **0.570** | 0.573 | 0.281 | 0.374 | 0.516 | 0.836 | **0.565** |
+
+**F1 per distance bin on the validation set**, Svanström's protocol (confidence 0.5, IoU 0.5, image size 640). The last column is the confidence that gives the best drone-only mean F1 on the validation set (grid 0.05 to 0.95), with that F1.
+
+| Run | Drone: close | Drone: medium | Drone: distant | Drone: mean | All: close | All: medium | All: distant | All: mean | Best conf for drones (drone: mean) |
+|---|---|---|---|---|---|---|---|---|---|
+| EXP-08 `best.pt` | **0.7667** | 0.8669 | **0.8179** | **0.8172** | **0.5913** | **0.7682** | **0.4428** | **0.6008** | 0.20 (0.8330) |
+| EXP-09 `best.pt` | 0.7464 | **0.8697** | 0.7949 | 0.8037 | 0.5139 | 0.7606 | 0.4015 | 0.5587 | 0.05 (0.8460) |
+
+- **Observations:**
+  - **Not kept, by both parts of D-16.** Drone-only mean F1 fell from 0.817 to 0.804 (it had to rise), and all-class mean F1 fell from 0.601 to 0.559 (the floor was 0.581). The rule was set before this result was seen.
+  - **Where it lost:** drone recall fell in the close (0.776 to 0.729) and distant (0.732 to 0.693) bins while drone precision stayed about the same; all-class F1 fell most in the close bin (0.591 to 0.514). Airplane and bird AP50 fell, helicopter AP50 rose.
+  - **Likely reasons, not tested:** the Anti-UAV drones are mostly large (median width 24 px at 320×256; 5,123 of the 5,899 are wider than 15 px), so they add few small, distant drones; they come from a different infrared camera, with on-screen text and other backgrounds; and drone videos now give half of the training frames (22,539 of 45,022, against 16,567 of 39,050), which may cost the other classes.
+  - **Small next to run-to-run swings.** Two YOLO11n runs on the same data differed by 0.061 in drone-only F1 (0.818 in EXP-03, 0.757 in EXP-06), so one run cannot show whether the extra data hurts a little or does nothing. It does not help.
+  - **At each run's best threshold the runs are close.** With the confidence chosen on the validation set for drone F1, drone-only mean F1 is 0.858 for EXP-06 (at 0.35), 0.833 for EXP-08 (0.20) and 0.846 for EXP-09 (0.05). So the differences at confidence 0.5 come partly from how confident each model is. D-16 uses 0.5, as Svanström does; the test set will report both.
+  - **Next (D-17):** the following runs train on the 39,050 stride-2 frames only (`EXTRA_DATA = False`).

@@ -3,22 +3,27 @@
 # a run used is saved next to its results, e.g. results/training/<run>/args.yaml.
 # Anything not listed here is an Ultralytics default.
 
-models: [yolo26n, yolo11n, yolov8n]  # yolo26s is optional (issue #23)
+model: yolo11n                       # D-14. EXP-02 to EXP-07 compared yolo26n, yolo11n and yolov8n; yolo11s next (#23)
+run_name: yolo11n_s2                 # names the output <run_name>_run.zip and results/training/<run_name>/
 weights: COCO-pretrained             # <model>.pt from Ultralytics, then fine-tuned
 data: configs/data.yaml              # 4 classes: airplane, bird, drone, helicopter
 
 # Full runs (QUICK_TEST = False)
 imgsz: 640          # IR frames are 320x256; 640 enlarges tiny targets for the network
 time_hours: 1.25    # same training budget for every model (decision D-12)
-epochs: 60          # with time_hours set, Ultralytics refits the epoch count after epoch 1
+epochs: 60          # with time_hours set, Ultralytics refits the epoch count after every epoch
 batch: 32
-patience: 15        # stop early if val mAP50-95 (the "fitness" that also picks best.pt) has not improved for 15 epochs
+patience: 0         # no early stopping (D-13, from EXP-05; EXP-02 to EXP-04 used 15). best.pt is still the epoch
+                    # with the best val mAP50-95 (Ultralytics' "fitness")
+close_mosaic: 3     # mosaic off for the last 3 epochs (from EXP-08; before: the default 10). On every 2nd
+                    # frame only about 15 epochs fit in 1.25 h
+final: false        # true only for the final run: train + val for exactly `epochs` epochs, model = last.pt
 seed: 0
 deterministic: true
 workers: 4
 device: 0           # one T4, although the session has two
-optimizer: auto     # Ultralytics picks it from the planned optimizer steps: 205 per epoch x 60 epochs
-                    # > 10,000, so MuSGD with lr0 0.01 (check the training log)
+optimizer: auto     # Ultralytics picks it from the planned optimizer steps: 611 per epoch (39,050 frames / 64)
+                    # x 60 epochs > 10,000, so MuSGD with lr0 0.01 (on 13,104 frames: 205 x 60, the same choice)
 
 # Quick test (QUICK_TEST = True): proves the pipeline before spending GPU hours
 quick_test:
@@ -26,4 +31,4 @@ quick_test:
   time_hours: null
   epochs: 1
   batch: 16
-  # optimizer auto -> AdamW, lr0 0.00125 (205 planned steps < 10,000)
+  # optimizer auto -> AdamW, lr0 0.00125 (611 planned steps < 10,000)

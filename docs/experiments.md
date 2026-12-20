@@ -5,8 +5,10 @@ Settings are in `configs/train.yaml`; each run's full argument list, curves and
 plots are in `results/training/<run>/`. Weights (`*.pt`) stay out of Git and are
 kept in the Kaggle version's output and in Google Drive.
 
-All runs use the dataset from `notebooks/01_data_preparation.ipynb`:
-13,104 train, 2,850 val and 2,857 test frames (see `docs/notes/dataset.md`).
+All runs use the dataset from `notebooks/01_data_preparation.ipynb` (see `docs/notes/dataset.md`).
+EXP-01 to EXP-07 trained on every 6th frame (13,104 train frames, D-09); from EXP-08 on, the
+training clips give every 2nd frame (39,050 train frames, D-15). Val (2,850 frames) and test
+(2,857 frames) keep every 6th frame in all runs, so their scores stay comparable.
 Scores below are on the **validation** set; the test set is only used in notebook 03.
 
 ## EXP-01: yolo26n, quick test of the training pipeline (#20)
@@ -217,3 +219,36 @@ All three models had the same data, settings and 1.25 h budget on one Kaggle T4 
   - **Confidence chosen on validation:** 0.05, 0.35 and 0.25; test mean F1 over all classes becomes 0.477, 0.399 and 0.396.
   - **Validation, image size 640, mean F1 (all classes / drones):** yolo26n 0.512 / 0.554, yolo11n **0.606** / 0.757, yolov8n 0.511 / 0.614. The early-stopped runs had 0.512 / 0.511, 0.471 / **0.818** and 0.458 / 0.478.
   - **Image size 320 on validation:** mean F1 over all classes drops for yolo26n (0.512 to 0.402) and yolo11n (0.606 to 0.529) and rises for yolov8n (0.511 to 0.550); drone-only F1 rises for all three (to 0.723, 0.849 and 0.874).
+
+## EXP-08: yolo11n on every 2nd training frame (plan step 2, D-15)
+- **Date:** 2026-12-20
+- **Commit:** the notebooks as run are added in the same pull request as this entry: notebook 01 with `FRAME_STRIDE = {"train": 2, "val": 6, "test": 6}`, notebook 02 with `RUN_NAME`, `CLOSE_MOSAIC` and `FINAL` in cell 1. The Kaggle notebooks were edited by hand to the same cells (part 4 of the build guide).
+- **Where:** Kaggle notebook `irdds-02-training`, one Tesla T4
+- **Data:** 39,050 training frames (every 2nd frame of the 250 training clips, 3 times the 13,104 of EXP-01 to EXP-07); val 2,850 and test 2,857 frames as before
+- **Settings:** the same as EXP-06 except `close_mosaic=3` (default 10): on 3 times the frames only about 15 epochs fit in 1.25 h, and the default would have turned mosaic off for most of them. `args.yaml` differs from `yolo11n_p0` only in `name`, `close_mosaic` and `save_dir`.
+- **Training time:** 15 epochs in 4,513 s, about 316 s per epoch (EXP-06: 110 s); the time limit stopped epoch 15 after 46 s. Mosaic was off in epochs 13 to 15.
+- **Files:** `results/training/yolo11n_s2/` (same files as EXP-06); validation F1 in `results/val_scores.csv`
+- **Metrics:** `best.pt` (epoch 6, best val mAP50-95) and `last.pt` (epoch 15) scored on the validation set on a CPU in the Claude session, with `src/metrics.py` (the code of notebook 03). The EXP-06 row was scored again the same way and matches its earlier numbers.
+
+| Run | Weights | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter |
+|---|---|---|---|---|---|---|---|---|---|
+| EXP-06 (every 6th frame) | `best.pt`, epoch 20 | 0.728 | **0.621** | **0.598** | 0.290 | **0.494** | 0.518 | 0.840 | **0.539** |
+| EXP-08 (every 2nd frame) | `best.pt`, epoch 6 | **0.776** | 0.528 | 0.596 | **0.301** | 0.441 | **0.586** | **0.847** | 0.510 |
+| EXP-08 | `last.pt`, epoch 15 | 0.699 | 0.561 | 0.490 | 0.241 | 0.403 | 0.379 | 0.811 | 0.366 |
+
+**F1 per distance bin on the validation set**, Svanström's protocol (strongest box per frame, confidence 0.5, IoU 0.5, image size 640). The last column is the confidence chosen on the validation set (grid 0.05 to 0.95) with its all-class mean F1.
+
+| Run | All: close | All: medium | All: distant | All: mean | Drone: close | Drone: medium | Drone: distant | Drone: mean | Chosen conf (all: mean) |
+|---|---|---|---|---|---|---|---|---|---|
+| EXP-06 `best.pt` | **0.6025** | **0.8089** | 0.4062 | **0.6059** | 0.6364 | 0.8922 | 0.7432 | 0.7572 | 0.35 (0.6308) |
+| EXP-08 `best.pt` | 0.5913 | 0.7682 | **0.4428** | 0.6008 | **0.7667** | 0.8669 | **0.8179** | **0.8172** | 0.05 (0.6144) |
+| EXP-08 `last.pt` | 0.5258 | 0.7712 | 0.3556 | 0.5509 | 0.6391 | **0.9119** | 0.6895 | 0.7469 | 0.15 (0.5595) |
+
+- **Observations:**
+  - **A tie on the measure that decides.** All-class mean F1 is 0.601 against 0.606 for EXP-06, so the plan's rule (keep a change only if this rises) is not met, by 0.005. That gap is small next to the difference between two YOLO11n runs that differed only in early stopping (0.471 in EXP-03, 0.606 in EXP-06).
+  - **Drones clearly better.** Drone-only mean F1 rose from 0.757 to 0.817: close 0.636 to 0.767, distant 0.743 to 0.818, medium 0.892 to 0.867. Over all classes, F1 rose in the distant bin (0.406 to 0.443) and fell in the close (0.603 to 0.591) and medium (0.809 to 0.768) bins.
+  - **Higher precision, lower recall** (0.776 and 0.528, against 0.728 and 0.621). Bird AP50 rose (0.518 to 0.586), airplane (0.494 to 0.441) and helicopter (0.539 to 0.510) fell, drone stayed about the same (0.840 to 0.847).
+  - **The same overfitting, reached sooner.** The best epoch, 6, came after 234,300 training images, about as many as EXP-06's best epoch (20 epochs of 13,104 = 262,080). After it, val box loss rose from 1.86 to 2.08 while train box loss kept falling (1.82 in epoch 1, 0.89 at the end). Frames 1/15 s apart are near-duplicates (D-09), so 3 times the frames from the same 250 clips mostly shows the model the same scenes again. New scenes (Anti-UAV videos, plan step 3) are the next test.
+  - **Mosaic off did not help**, as in EXP-05 to EXP-07: val mAP50-95 was 0.234 to 0.242 in epochs 13 to 15, against 0.301 at epoch 6.
+  - **`last.pt` is much worse than `best.pt`** (all-class mean F1 0.551 against 0.601, mAP50-95 0.241 against 0.301). The final run (plan step 6) trains on train + val and keeps `last.pt`, with no fair val set to choose an epoch, so its epoch count has to be set from curves like these rather than left to the time limit.
+  - **Kept (D-15):** training stays on every 2nd frame, because drones are the class the system is built for. The next steps are measured against EXP-08's validation scores: 0.601 over all classes, 0.817 for drones.

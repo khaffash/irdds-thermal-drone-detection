@@ -1,5 +1,8 @@
-# Shared settings for all IRDDS notebooks (decisions D-03, D-07, D-09)
+# Shared settings for all IRDDS notebooks (decisions D-03, D-07, D-09, D-15)
 seed: 0
-frame_stride: 6          # keep every 6th frame: 30 fps -> 5 fps
+frame_stride:              # keep every n-th frame of the 30 fps videos
+  train: 2                 # 15 fps, from EXP-08 (D-15); EXP-01 to EXP-07 used 6
+  val: 6                   # 5 fps (D-09), unchanged so val scores stay comparable
+  test: 6                  # 5 fps (D-09), unchanged so test scores stay comparable
 split: [0.70, 0.15, 0.15]  # train / val / test, by whole clips, per (class, distance bin)
 classes: [airplane, bird, drone, helicopter]   # YOLO class ids 0-3

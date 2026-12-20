@@ -80,6 +80,17 @@ Whole clips are split 70 / 15 / 15 inside each (class, distance bin) group (deci
 
 ## Frames
 
-Every 6th frame is kept (30 fps down to 5 fps, decision D-09): **18,811 frames**, of which 18,381 have a box and 430 are background frames with an empty label file. The YOLO dataset is about 395 MB zipped and is kept as the output of the Kaggle notebook, not in this repository.
+Up to EXP-07, every 6th frame was kept in all clips (30 fps down to 5 fps, decision D-09): **18,811 frames** (13,104 train, 2,850 val, 2,857 test), of which 18,381 have a box and 430 are background frames with an empty label file. That dataset is about 395 MB zipped.
+
+From EXP-08 on (D-15), the training clips keep every 2nd frame (15 fps) and the validation and test clips still keep every 6th:
+
+| Split | Frame stride | Frames | Background frames (empty label file) |
+|---|---|---|---|
+| train | 2 | 39,050 | 807 |
+| val | 6 | 2,850 | 60 |
+| test | 6 | 2,857 | 67 |
+| all | | 44,757 | 934 |
+
+The val and test frames and labels are the same files as before, and the stride-6 training frames are exactly the stride-2 frames whose frame number is a multiple of 6 (13,104 of the 39,050), so no frame changed split. The zip is about 895 MB. Both versions are kept as outputs of the Kaggle notebook, not in this repository. The counts come from a run of `notebooks/01_data_preparation.ipynb` in the Claude session (19 December 2026).
 
 `results/figures/label_check.png` (from the Kaggle run) shows 20 random training frames with their converted boxes. Every box sits on its target.

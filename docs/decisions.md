@@ -100,3 +100,11 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Alternatives rejected:** YOLO26n, the main model so far (validation F1 0.512); YOLO11n from EXP-03, which has the best drone-only validation F1 (0.818 against 0.757) but a lower F1 over all classes (0.471); ranking by test-set results, which would use the test set to choose a model and which moved by up to 0.17 mAP50 between two runs of the same model.
 - **Open point:** YOLO11n needs 6.4 GFLOPs against 5.4 for YOLO26n, and its laptop speed is not measured yet (#28). If it falls below 10 FPS, the demo uses image size 320 or an ONNX/OpenVINO export.
 - **Related issue:** #51, #22, #28
+
+## D-15: Train on every 2nd frame, keep val and test at every 6th
+- **Date:** 2026-12-20
+- **Decision:** Notebook 01 keeps every 2nd frame of the training clips (30 fps down to 15 fps: 39,050 frames) and every 6th frame of the validation and test clips (2,850 and 2,857 frames, the same files as before). This changes D-09 for the training clips only. The next steps start from EXP-08 (YOLO11n on these frames) and are measured against its validation scores: all-class mean F1 0.601, drone-only mean F1 0.817.
+- **Why:** In EXP-08 the all-class mean F1 on the validation set tied with EXP-06 (0.601 against 0.606), while drone-only mean F1 rose from 0.757 to 0.817, with higher F1 for close and distant drones. Drones are the class the system is built for. Keeping val and test at every 6th frame keeps their scores comparable with every earlier run. The stride-6 training frames are a subset of the stride-2 ones (13,104 of the 39,050), so no frame changed split.
+- **Alternatives rejected:** Going back to every 6th frame for training: the plan's rule (keep a change only if the all-class mean F1 rises) was missed by 0.005, which is small next to run-to-run differences, and epochs are 3 times faster there. Every frame for training: still more near-duplicates and about 6 times the stride-6 epoch time.
+- **Cost:** An epoch takes about 316 s instead of 110 s, so a 1.25 h run fits 15 epochs instead of 41. The dataset zip grows from 395 MB to about 895 MB.
+- **Related issue:** none; step 2 of the improvement plan that follows #51

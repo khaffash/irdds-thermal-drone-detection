@@ -29,6 +29,7 @@ These versions are the ones pinned in `requirements.txt`.
 - Interactive sessions stop after a while when idle. Files in `/tmp` and variables are lost, so re-run the notebook from cell 1.
 - Only a committed version (**Save Version > Save & Run All**) keeps its output files in `/kaggle/working`.
 - Training (notebook 02) uses one T4 at a time (`device=0`). A YOLO26n epoch on all 13,104 frames at 320 px, batch 16, takes about 85 s (quick test, 6 December 2026). At 640 px, batch 32, an epoch takes about 128 s including validation (full YOLO26n run, EXP-02: 27 epochs in 3,447 s).
+  YOLO11n takes about 110 s per epoch on the 13,104 stride-6 frames (EXP-06: 41 epochs in 4,512 s) and about 316 s on the 39,050 stride-2 frames (EXP-08: 15 epochs in 4,513 s), so the 1.25 h budget of D-12 now fits about 15 epochs instead of 41.
 
 ## Kaggle problems met
 

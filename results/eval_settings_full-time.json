@@ -1,0 +1,23 @@
+{
+ "models": [
+  "yolo26n",
+  "yolo11n",
+  "yolov8n"
+ ],
+ "run": "full-time",
+ "imgsz": 640,
+ "conf": 0.5,
+ "iou_min": 0.5,
+ "chosen_conf": {
+  "yolo26n": 0.05,
+  "yolo11n": 0.35,
+  "yolov8n": 0.25
+ },
+ "weights": {
+  "yolo26n": "/kaggle/input/irdds-weights/yolo26n_best.pt",
+  "yolo11n": "/kaggle/input/irdds-weights/yolo11n_best.pt",
+  "yolov8n": "/kaggle/input/irdds-weights/yolov8n_best.pt"
+ },
+ "ultralytics": "8.4.227",
+ "device": "cpu"
+}

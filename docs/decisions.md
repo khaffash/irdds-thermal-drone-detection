@@ -92,3 +92,11 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Why:** Early stopping ended EXP-02 to EXP-04 after 39 to 57 of the 75 minutes, before the last low-learning-rate, mosaic-off epochs, so the runs did not use the equal budget that D-12 intended. The re-run is fixed now, before seeing test results, so the test set is never used to choose training settings.
 - **Alternatives rejected:** Re-running before notebook 03 (delays the evaluation by about 4 GPU hours of runs); keeping only the early-stopped runs (the comparison would rest on unequal training time).
 - **Related issue:** #21, #22, #25, #51
+
+## D-14: Continue with YOLO11n (EXP-06) for the improvement steps
+- **Date:** 2026-12-08
+- **Decision:** The steps that follow the re-runs (more frames, extra data, bigger model, final training on train + validation) use YOLO11n with the settings of EXP-06 as the starting point. YOLO26n and YOLOv8n are not trained again. This replaces D-04's choice of YOLO26n as the main model.
+- **Why:** The choice is made on the validation set only, with the measure the project is judged by: mean F1 over the three distance bins and all 4 classes, Svanström's protocol (confidence 0.5, IoU 0.5, image size 640). YOLO11n from EXP-06 scores 0.606; every other run scores 0.458 to 0.512. It also has the best validation mAP50 (0.598) and mAP50-95 (0.290) of the full-time runs. Training only one model saves about 2.5 GPU hours per step.
+- **Alternatives rejected:** YOLO26n, the main model so far (validation F1 0.512); YOLO11n from EXP-03, which has the best drone-only validation F1 (0.818 against 0.757) but a lower F1 over all classes (0.471); ranking by test-set results, which would use the test set to choose a model and which moved by up to 0.17 mAP50 between two runs of the same model.
+- **Open point:** YOLO11n needs 6.4 GFLOPs against 5.4 for YOLO26n, and its laptop speed is not measured yet (#28). If it falls below 10 FPS, the demo uses image size 320 or an ONNX/OpenVINO export.
+- **Related issue:** #51, #22, #28

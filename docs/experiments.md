@@ -10,6 +10,8 @@ EXP-01 to EXP-07 trained on every 6th frame (13,104 train frames, D-09); from EX
 training clips give every 2nd frame (39,050 train frames, D-15). Val (2,850 frames) and test
 (2,857 frames) keep every 6th frame in all runs, so their scores stay comparable.
 Scores below are on the **validation** set; the test set is only used in notebook 03.
+From EXP-09 on, a change is kept if it raises the drone-only mean F1 on the validation set
+and lowers the all-class mean F1 by no more than 0.02 (D-16).
 
 ## EXP-01: yolo26n, quick test of the training pipeline (#20)
 - **Date:** 2026-12-06

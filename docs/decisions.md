@@ -118,7 +118,7 @@ Every important choice, with its reason. The report's methodology section is bui
 
 ## D-17: Do not add the Anti-UAV videos to the training set
 - **Date:** 2026-12-20
-- **Decision:** The next runs and the final model train on the Halmstad frames only (the 39,050 stride-2 training frames of D-15). Notebook 02 keeps the `EXTRA_DATA` option, set to `False`; notebook 04 stays in the repository as the record of EXP-09.
+- **Decision:** The next runs and the final model train on the Halmstad frames only (the 39,050 stride-2 training frames of D-15). Notebook 02 keeps the `EXTRA_DATA` option, but the copy in this repository is the EXP-09 run, with `EXTRA_DATA = True`, and the notebook does not read `configs/train.yaml`. Every run after EXP-09 must set `EXTRA_DATA = False`. Notebook 04 stays in the repository as the record of EXP-09.
 - **Why:** EXP-09 failed both parts of D-16, which was set before its result was seen: drone-only mean F1 on the validation set fell from 0.817 to 0.804, and all-class mean F1 fell to 0.559, below the floor of 0.581.
 - **Alternatives rejected:** Keeping it because its drone F1 at the best confidence threshold is higher (0.846 against 0.833), which would change the rule after seeing the result; more frames per Anti-UAV video, which mostly repeat the same scenes, as EXP-08 showed for Halmstad; only the small Anti-UAV drones, of which there are too few (4 frames under 5 px wide, 772 at 5 to 15 px).
 - **Related issue:** none; step 3 of the improvement plan

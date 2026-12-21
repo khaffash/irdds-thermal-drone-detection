@@ -229,3 +229,9 @@ runs/
 *.pt
 *.onnx
 *.mp4
+*.avi
+*.mov
+*.zip
+
+# Claude Code settings on this computer
+.claude/settings.local.json

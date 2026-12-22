@@ -36,6 +36,7 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Decision:** Besides mAP, report precision, recall and F1 per distance bin at confidence 0.5 and IoU 0.5, as in Svanström et al. (2020). Their YOLOv2 IR result is the baseline: F1 0.8845 close, 0.7786 medium, 0.6176 distant, mean 0.7601.
 - **Why:** It is the only published result on the same data, and it shows how accuracy drops with distance.
 - **Alternatives rejected:** mAP only (no published number to compare with on this dataset).
+- **Correction (2026-12-22):** We counted one box per frame, the most confident, but Svanström counts every box. The journal version of his paper also has mAP values. See D-22.
 - **Related issue:** #26
 
 ## D-06: Compute on Kaggle, with Google Colab as backup
@@ -160,7 +161,7 @@ Every important choice, with its reason. The report's methodology section is bui
   - **Test clips:** 60, 5 from each class and distance group, picked at random (seed 0) and listed in `configs/splits/test_paper.txt` (the MD5 of the sorted names starts with `9bcda259`). The old validation clips were left out of the draw, because they chose the recipe. The other 298 clips are for training.
   - **Recipe:** D-19 unchanged: YOLO11n, every 2nd frame, stopped after epoch 6, `last.pt`. `TIME_H = 1.313` is EXP-08's 1.25 h scaled to 41,009 frames.
   - **Score:** once, and every box with confidence 0.5 or more counts. A box is right if its class is right and its IoU with the label is at least 0.5. If several boxes are right on the same target, only the one with the highest IoU is used. Every other box is a false alarm. The main numbers are the drone-only and all-class mean F1, against 0.785 and 0.760 for YOLOv2.
-  - **Beside it:** the same rule at confidence 0.30 (drones) and 0.40 (all classes), EXP-08's best values on the validation clips under this rule, and the rule used until now (one box per frame, the most confident).
+  - **Beside it:** the same rule at confidence 0.30 (drones) and 0.40 (all classes), EXP-08's best values on the validation clips under this rule; the rule used until now (one box per frame, the most confident); and the mAP50 per distance bin, which he reports in the journal version (Table 5: 0.870 close, 0.715 medium, 0.509 distant, mean 0.710). `src/score.py` computes all of them.
 - **Why:** The first test set is much harder than Svanström's (D-20, D-21), so it cannot show how the model compares with YOLOv2. Reading his papers again also showed that our scoring rule was not his:
   - He computes precision with MATLAB's `bboxPrecisionRecall`, which divides by all the boxes the detector draws. We counted one box per frame. His Figure 12 ([journal version](https://arxiv.org/abs/2207.01927)) confirms it: his mean F1 falls from 0.76 at threshold 0.5 to 0.46 at 0.1. With one box per frame it could not fall much below his recall at 0.5, which is 0.72. His sentence about "the strongest" box, the one with the highest IoU, is about several boxes on the same object.
   - This was found after the final model's test score was seen. Under his rule EXP-11 gets 0.533 for drones instead of 0.501, and 0.555 over all classes instead of 0.553, so YOLOv2 stays ahead on the first test set.

@@ -409,7 +409,7 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
 - **Metrics:** the test scores follow.
 - **Observations:** the training box loss at epoch 6 is 1.426 (EXP-11: 1.441, EXP-08: 1.429), so the run repeated the same schedule.
 
-## Second test set: EXP-12 on 60 clips picked like Svanström's (D-22, D-23)
+## Second test set: EXP-12 on 60 clips with Svanström's mix of classes and distances (D-22, D-23)
 - **Date:** 2026-12-22. Scored once. The clips, the thresholds and the counting rule were fixed in D-22 before the run.
 - **Where:** `src/score.py` on a CPU in the Claude session (4-core Xeon 2.1 GHz). A second script, written apart from it, gives the same F1 scores.
 - **Labels:** the false alarms of this test showed that our label files missed targets (D-23). They were corrected after the first score was seen, so both scores are given. The corrected labels make the fair comparison, because they are all the labels Svanström published. The drone scores are the same with both.
@@ -451,4 +451,4 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
   - **Close drones lose on the size of the box.** In 54 of the 79 missed close frames there is a box on the drone, but it is about 1.5 times as wide as the label (IR_DRONE_024) or 0.6 to 0.7 times (095, 129).
   - **The other classes:** three distant airplanes of a few pixels (IR_AIRPLANE_040, 057, 058) are called birds in 137 of 159 frames, and IR_HELICOPTER_049 is missed in all 55 frames, as on the first test set.
   - **The choice of test clips moves the drone score by 0.33** with the same recipe, more than any model or setting we tried. Every drone clip of the second set shows a camera view that 16 to 49 training clips show too, and none shows the field that decides the first set (D-20). The draw was random: on average it would hold 1.6 clips of the field, and none in 16 % of the draws. So the second test says how the model does in places it knows, the first how it does in a new place.
-  - **Still not the same test as Svanström's:** he does not list his clips, he trained on 120 clips and we on 298, and we score every 6th frame.
+  - **Still not the same test as Svanström's:** he chose "five representative videos" for each group and does not list them, ours are random; he trained on 120 clips and we on 298; and we score every 6th frame.

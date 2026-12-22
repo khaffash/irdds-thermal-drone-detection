@@ -7,7 +7,8 @@ The project is software only: training runs in Kaggle notebooks, and the demo ru
 
 ## Status (22 December 2026)
 
-On 60 test clips picked like Svanström's, YOLO11n beats his YOLOv2. On our first, harder test set it does not:
+On 60 random test clips with the same mix of classes and distances as Svanström's, YOLO11n beats his YOLOv2.
+On our first, harder test set it does not:
 
 | Mean F1 | Test clips | Drones | All classes |
 | --- | --- | --- | --- |

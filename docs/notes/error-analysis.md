@@ -3,7 +3,8 @@
 The final model (EXP-11, `last.pt`) on the 54 test clips: 2,857 frames, of which 1,209 show a drone.
 As in the F1 scores, each frame counts one box, the one with the highest confidence. A box counts from
 confidence 0.5 and is right if its class is right and its IoU with the label is at least 0.5.
-The numbers come from `src/score.py`, the pictures from `src/error_figures.py`.
+The numbers come from `src/score.py`, the pictures from `src/error_figures.py`. Svanström counts every box of
+a frame (D-22); by his rule the drone found by a second box also counts, in 117 of the frames missed below.
 
 ## Confusion matrix
 

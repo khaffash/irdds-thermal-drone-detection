@@ -4,14 +4,15 @@
 
 --data is the unzipped irdds_yolo_dataset.zip from notebook 01 (data.yaml, images/, labels/).
 Files written to --out (default runs/score/<run>, which Git ignores):
-    metrics.json     Ultralytics precision, recall, mAP, AP50 per class and times per image
+    metrics.json     Ultralytics precision, recall, mAP, AP50 per class and times per image, and mAP50 per bin
     f1_rows.csv      F1 per distance bin with Svanstrom's protocol, as rows of results/f1_per_distance.csv
     per_clip.csv     what happened to the frames of each clip, at confidence 0.5
     frames.csv       one row per frame: label, strongest box, IoU, outcome (used by src/error_figures.py)
-    detections.json  the strongest box of every frame, at any confidence
+    detections.json  every box of every frame, from confidence 0.001 up
 
-The thresholds are fixed, never chosen from the test result: 0.5 as in the paper, then 0.05 (all
-classes) and 0.20 (drones), the best values of EXP-08 on the validation clips.
+F1 is counted by two rules (D-22). "every box" is Svanstrom's: all boxes of a frame count. "paper" is the
+rule used before D-22: one box per frame, the most confident. The thresholds are fixed, never chosen from
+the test result: 0.5 as in the paper, then the best values of EXP-08 on the validation clips.
 """
 import argparse
 import csv
@@ -21,11 +22,13 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
-from metrics import (BINS, CLASSES, clip_of, counts, iou, mean_f1, read_labels, scores_per_bin,
-                     strongest_boxes)
+from metrics import (BINS, CLASSES, all_boxes, average_precision, clip_of, counts, counts_every_box, iou,
+                     mean_f1, read_labels, scores_per_bin, strongest_boxes)
 
 REPO = Path(__file__).resolve().parents[1]
-THRESHOLDS = [("paper", 0.5, "all classes"), ("paper", 0.5, "drone"),
+THRESHOLDS = [("every box", 0.5, "all classes"), ("every box", 0.5, "drone"),
+              ("every box, chosen on val", 0.40, "all classes"), ("every box, chosen on val", 0.30, "drone"),
+              ("paper", 0.5, "all classes"), ("paper", 0.5, "drone"),
               ("chosen on val", 0.05, "all classes"), ("chosen on val", 0.20, "drone")]
 CLASS_SETS = {"all classes": None, "drone": [CLASSES.index("drone")]}
 YOLOV2 = {"all classes": 0.7601, "drone": 0.7848}  # Svanstrom's Table III, mean of the three bins
@@ -47,9 +50,11 @@ def outcome(label, box, conf=0.5):
 
 def f1_rows(model, run, labels, boxes, clip_bin):
     """The rows of results/f1_per_distance.csv for this model."""
-    rows = []
+    rows, strongest = [], strongest_boxes(boxes)
     for rule, conf, classes in THRESHOLDS:
-        per_bin = scores_per_bin(counts(labels, boxes, clip_bin, conf=conf), CLASS_SETS[classes])
+        n = (counts_every_box(labels, boxes, clip_bin, conf=conf) if rule.startswith("every box")
+             else counts(labels, strongest, clip_bin, conf=conf))
+        per_bin = scores_per_bin(n, CLASS_SETS[classes])
         start = {"model": model, "run": run, "conf_rule": rule, "conf": conf, "classes": classes}
         rows += [{**start, "bin": b, "precision": round(p, 4), "recall": round(r, 4), "f1": round(f, 4)}
                  for b, (p, r, f) in per_bin.items()]
@@ -89,25 +94,29 @@ def main():
                "mAP50": m.box.map50, "mAP50_95": m.box.map,
                **{f"AP50_{c}": ap50.get(i) for i, c in enumerate(CLASSES)},
                **{f"ms_{k}": m.speed[k] for k in ("preprocess", "inference", "postprocess")}}
+
+    # 2. F1 and mAP per distance bin, as in Svanstrom's papers
+    boxes = all_boxes(YOLO(args.weights), data / "images" / args.split, imgsz=640, device=args.device)
+    json.dump(boxes, open(out / "detections.json", "w"))
+    for b in BINS:
+        ap = [average_precision(labels, boxes, clip_bin, b, c) for c in range(len(CLASSES))]
+        metrics[f"mAP50_{b}"], metrics[f"AP50_drone_{b}"] = sum(ap) / len(ap), ap[CLASSES.index("drone")]
     json.dump(metrics, open(out / "metrics.json", "w"), indent=1)
     print({k: round(float(v), 4) if isinstance(v, float) else v for k, v in metrics.items()})
-
-    # 2. Svanstrom's protocol: the strongest box of each frame
-    boxes = strongest_boxes(YOLO(args.weights), data / "images" / args.split, imgsz=640, device=args.device)
-    json.dump(boxes, open(out / "detections.json", "w"))
     rows = f1_rows(args.model, args.run, labels, boxes, clip_bin)
     write_csv(out / "f1_rows.csv", rows)
-    print(f"\nF1 on the {args.split} clips\n{'conf':>5s} {'classes':12s}"
+    print(f"\nF1 on the {args.split} clips\n{'rule':25s}{'conf':>5s} {'classes':12s}"
           + "".join(f"{b:>9s}" for b in BINS + ["mean"]) + "   YOLOv2 mean")
     for rule, conf, classes in THRESHOLDS:
         f = [r["f1"] for r in rows if (r["conf_rule"], r["classes"]) == (rule, classes)]
-        print(f"{conf:5.2f} {classes:12s}" + "".join(f"{v:9.4f}" for v in f) + f"   {YOLOV2[classes]:.4f}")
+        print(f"{rule:25s}{conf:5.2f} {classes:12s}" + "".join(f"{v:9.4f}" for v in f) + f"   {YOLOV2[classes]:.4f}")
 
-    # 3. The same boxes frame by frame and clip by clip, at confidence 0.5
+    # 3. The most confident box frame by frame and clip by clip, at confidence 0.5
+    strongest = strongest_boxes(boxes)
     frames, per_clip = [], defaultdict(lambda: dict.fromkeys(OUTCOMES, 0))
     confusion = {c: dict.fromkeys(CLASSES + ["no box"], 0) for c in CLASSES + ["empty"]}
     for name, label in sorted(labels.items()):
-        box, clip = boxes.get(name), clip_of(name)
+        box, clip = strongest.get(name), clip_of(name)
         result = outcome(label, box)
         true_class = CLASSES[label[0]] if label else "empty"
         per_clip[clip][result] += 1

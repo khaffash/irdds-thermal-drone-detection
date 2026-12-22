@@ -368,3 +368,30 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
   - **The field decides the drone score.** In its 14 test clips the final model is right in 355 of 730 frames (49 %), in the 9 clips of the tree line in 349 of 479 (73 %). On the tree line it puts a box on the drone in 94 % of the frames, but in 21 % the box fails the IoU rule, mostly because the label is much bigger than the drone.
   - **The two tests are not like for like.** Svanström picked 5 clips per class and distance group for his test set and does not mention keeping recordings apart. Our split puts blocks of clip numbers into each set (D-03), so most of our drone test clips come from a place that training barely shows.
   - Causes and pictures of the errors: `docs/notes/error-analysis.md`.
+
+## Test set: the same models, every box counted (D-22)
+- **Date:** 2026-12-22, after the test scores above were known. No model was trained or chosen again.
+- **Why:** Svanström counts every box with confidence 0.5 or more. The tables above count one box per frame, the most confident (D-22).
+- **Where:** the functions of `src/score.py` on a CPU in the Claude session, from new predictions with the same weights. All rows of the old rule come out the same as before.
+- **Files:** rows `conf_rule = every box` in `results/f1_per_distance.csv`. The rows `paper` keep the old rule.
+
+**F1 per distance bin**, every box counted, confidence 0.5, IoU 0.5:
+
+| Model | All: close | All: medium | All: distant | All: mean | Drone: close | Drone: medium | Drone: distant | Drone: mean |
+|---|---|---|---|---|---|---|---|---|
+| YOLOv2 (Svanström, his test clips) | 0.8844 | 0.7785 | 0.6175 | 0.7601 | 0.8971 | 0.8468 | 0.6105 | 0.7848 |
+| yolo26n (EXP-02) | 0.3390 | 0.4904 | 0.1732 | 0.3342 | 0.1079 | 0.5016 | 0.0000 | 0.2032 |
+| yolo11n (EXP-03) | 0.2893 | 0.4144 | 0.0639 | 0.2559 | 0.8500 | 0.9026 | 0.0000 | 0.5842 |
+| yolov8n (EXP-04) | 0.1614 | 0.2286 | 0.1190 | 0.1697 | 0.1778 | 0.4707 | 0.0000 | 0.2162 |
+| yolo26n (EXP-05) | 0.1780 | 0.5101 | 0.2670 | 0.3183 | 0.1765 | 0.7240 | 0.0000 | 0.3002 |
+| yolo11n (EXP-06) | 0.3812 | 0.4978 | 0.2540 | 0.3777 | 0.3427 | 0.7938 | 0.0031 | 0.3799 |
+| yolov8n (EXP-07) | 0.3107 | 0.4312 | 0.2188 | 0.3202 | 0.3846 | 0.7672 | 0.0000 | 0.3840 |
+| **Final model (EXP-11)** | 0.5094 | 0.6131 | 0.5427 | 0.5551 | 0.3389 | 0.8626 | 0.3980 | 0.5332 |
+| Check: EXP-08 `best.pt` | 0.2675 | 0.4652 | 0.2534 | 0.3287 | 0.5174 | 0.7995 | 0.0000 | 0.4389 |
+
+- **Observations:**
+  - **YOLOv2 stays ahead.** The final model gets 0.533 for drones (0.501 by the old rule) and 0.555 over all classes (0.553).
+  - **The drone score rises because of the still spots** (`docs/notes/error-analysis.md`): in 117 drone frames the most confident box is wrong, in 103 of them a drone box elsewhere in the frame, but another box is right on the drone. That box now counts, and the wrong one still counts as a false alarm.
+  - The best runs stay the same: EXP-03 for drones (0.584), the final model over all classes.
+  - On the validation clips the rule hardly matters: EXP-08 keeps 0.817 for drones and goes from 0.601 to 0.600 over all classes, because only 3 of the 2,850 frames have more than one box at confidence 0.5. The other validation scores were not computed again.
+  - **mAP50 per distance bin**, which he also reports (journal version, Table 5): the final model has 0.590 close, 0.524 medium and 0.489 distant, mean 0.534. YOLOv2 has 0.870, 0.715 and 0.509, mean 0.710. Each is measured on its own test clips. The gap is small on distant targets and large on close ones.

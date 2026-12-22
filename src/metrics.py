@@ -1,16 +1,20 @@
 """Detection scores per distance bin, the way Svanstrom et al. (ICPR 2020) report them.
 
-Used by notebooks/03_evaluation.ipynb (issue #26). The notebook holds a copy of these
-functions because Kaggle cannot import from this private repository.
+Used by src/score.py. notebooks/03_evaluation.ipynb (issue #26) holds an older copy with
+the one-box rule only, because Kaggle cannot import from this private repository.
 
-Protocol (Svanstrom et al., Sections III-C and V-A):
-- Each frame gives one detection: the box with the highest confidence.
-- It counts only if its confidence is at least `conf` (0.5 in the paper).
+What is the same in both rules below:
+- A box counts only if its confidence is at least `conf` (0.5 in the paper).
 - It is a true positive (TP) if its class is right and its IoU with the labelled
-  box is at least 0.5. Every other counted detection is a false positive (FP) for
-  the class it names. A labelled target without a TP is a false negative (FN).
+  box is at least 0.5. Every other counted box is a false positive (FP) for the
+  class it names. A labelled target without a TP is a false negative (FN).
 - Precision and recall are computed per class, then averaged over the 4 classes in
   each distance bin. F1 comes from the averaged precision and recall.
+
+Which boxes of a frame count:
+- `counts_every_box`: all of them, as in Svanstrom's papers (D-22). If several boxes
+  are right on the same target, one TP is counted and the others are not used.
+- `counts`: only the most confident one. All scores before D-22 use this rule.
 
 All boxes are (x1, y1, x2, y2) in normalised image coordinates (0 to 1). IoU does
 not change when x and y are scaled to pixels, so no image size is needed.
@@ -49,29 +53,29 @@ def read_labels(label_dir):
     return truth
 
 
-def strongest_boxes(model, image_dir, imgsz=640, device="cpu", batch=32):
-    """{frame: (class_id, confidence, (x1, y1, x2, y2))} for the most confident box; None if no box.
+def all_boxes(model, image_dir, imgsz=640, device="cpu", batch=32):
+    """{frame: [(class_id, confidence, (x1, y1, x2, y2)), ...]}, the most confident box first.
 
-    Predicts once at confidence 0.001, so any threshold can be applied afterwards:
-    the strongest box is the same box whatever the threshold.
+    Predicts once at confidence 0.001, so any threshold can be applied afterwards.
     """
     images = sorted(str(p) for p in Path(image_dir).glob("*.jpg"))
     out = {}
     for i in range(0, len(images), batch):
         for r in model.predict(images[i:i + batch], imgsz=imgsz, conf=0.001, device=device,
                                verbose=False):
-            frame = Path(r.path).stem
-            if len(r.boxes) == 0:
-                out[frame] = None
-                continue
-            k = int(r.boxes.conf.argmax())
-            out[frame] = (int(r.boxes.cls[k]), float(r.boxes.conf[k]),
-                          tuple(float(v) for v in r.boxes.xyxyn[k]))
+            boxes = [(int(c), float(s), tuple(float(v) for v in xyxy))
+                     for c, s, xyxy in zip(r.boxes.cls, r.boxes.conf, r.boxes.xyxyn)]
+            out[Path(r.path).stem] = sorted(boxes, key=lambda b: -b[1])
     return out
 
 
+def strongest_boxes(boxes):
+    """{frame: the most confident box, or None}, from the output of all_boxes()."""
+    return {frame: b[0] if b else None for frame, b in boxes.items()}
+
+
 def counts(truth, dets, clip_bin, conf=0.5, iou_min=0.5):
-    """{(bin, class_id): [TP, FP, FN]} for every distance bin and class."""
+    """{(bin, class_id): [TP, FP, FN]}, one box per frame. `dets` comes from strongest_boxes()."""
     n = {(b, c): [0, 0, 0] for b in BINS for c in range(len(CLASSES))}
     for frame, gt in truth.items():
         b = clip_bin[clip_of(frame)]
@@ -88,6 +92,50 @@ def counts(truth, dets, clip_bin, conf=0.5, iou_min=0.5):
             if gt is not None:
                 n[(b, gt[0])][2] += 1
     return n
+
+
+def counts_every_box(truth, boxes, clip_bin, conf=0.5, iou_min=0.5):
+    """{(bin, class_id): [TP, FP, FN]}, every box counted. `boxes` comes from all_boxes()."""
+    n = {(b, c): [0, 0, 0] for b in BINS for c in range(len(CLASSES))}
+    for frame, gt in truth.items():
+        b = clip_bin[clip_of(frame)]
+        hit = False
+        for c, s, box in boxes.get(frame, []):
+            if s < conf:
+                continue
+            if gt is not None and c == gt[0] and iou(box, gt[1]) >= iou_min:
+                hit = True
+            else:
+                n[(b, c)][1] += 1
+        if gt is not None:
+            n[(b, gt[0])][0 if hit else 2] += 1
+    return n
+
+
+def average_precision(truth, boxes, clip_bin, bin_, class_id, iou_min=0.5):
+    """Area under the precision-recall curve of one class in one distance bin, every box counted.
+
+    The mean over the 4 classes is the mAP of Svanstrom's Table 5 (journal version, 2022).
+    """
+    targets, ranked = 0, []
+    for frame, gt in truth.items():
+        if clip_bin[clip_of(frame)] != bin_:
+            continue
+        gt_box = gt[1] if gt is not None and gt[0] == class_id else None
+        targets += gt_box is not None
+        for c, s, box in boxes.get(frame, []):
+            if c == class_id:
+                hit = gt_box is not None and iou(box, gt_box) >= iou_min
+                ranked.append((s, hit))
+                if hit:
+                    gt_box = None  # one hit per target
+    ranked.sort(key=lambda r: -r[0])
+    hits = area = 0
+    for k, (_, hit) in enumerate(ranked, 1):
+        if hit:
+            hits += 1
+            area += hits / k
+    return area / targets if targets else 0.0
 
 
 def precision_recall(tp, fp, fn):

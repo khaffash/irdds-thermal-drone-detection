@@ -31,7 +31,9 @@ Example: `IR_DRONE_001.mp4` has 301 frames and 301 labels. The first box is (26.
 | NUMBER | Clip number: 1 is `IR_<CLASS>_001` | File name and split order |
 | DISTANCE BIN | CLOSE, MEDIUM or DISTANT | Split and F1 per distance |
 | INTER BIN NUMBER | Count of the clip within its class and bin | Not used |
-| DRONE TYPE / INTERNET SOURCE | Drone model: F450, Phantom 4 Pro or Hubsan H107D+ (empty for other classes) | Not used |
+| DRONE TYPE / INTERNET SOURCE | Drone clips: the model (F450, Phantom 4 Pro or Hubsan H107D+). 49 other clips: the YouTube channel they come from | Not used |
+
+The papers say that 11 airplane and 38 helicopter clips come from the YouTube channel "Virtual Airfield operated by SK678387". In this file all 49 are visible-light clips (V_AIRPLANE 038 to 048 and V_HELICOPTER 019 to 056), so none of the IR clips used here comes from YouTube.
 
 The distance bins follow the Detect, Recognize, Identify (DRI) requirements built on the Johnson criteria (Svanström et al. 2020, ICPR, Section IV). They are set by the target's width in the 320 × 256 IR image:
 

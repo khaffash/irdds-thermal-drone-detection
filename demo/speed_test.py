@@ -5,7 +5,7 @@ preprocess, inference and postprocess times in ms, the frames per second they al
 Each image size is timed `--runs` times; every run adds one row to results/speed.csv.
 
 Run it from the repository folder with the virtual environment active (see demo/README.md):
-    python demo/speed_test.py --source clips/IR_DRONE_157.mp4
+    python demo/speed_test.py --source clips/IR_DRONE_128.mp4
     python demo/speed_test.py --model weights/yolo11n_s2_final_320.onnx --imgsz 320
 """
 import argparse
@@ -56,7 +56,7 @@ def main():
     ap.add_argument("--model", default="weights/yolo11n_s2_final.onnx", help=".onnx or .pt weights")
     ap.add_argument("--imgsz", type=int, default=640, help="network input size for .pt weights; an .onnx file keeps its own")
     ap.add_argument("--arch", default="yolo11n", help="for the model column")
-    ap.add_argument("--source", default="clips/IR_DRONE_157.mp4", help="the video to time")
+    ap.add_argument("--source", default="clips/IR_DRONE_128.mp4", help="the video to time")
     ap.add_argument("--runs", type=int, default=3, help="how many times to time the whole clip")
     ap.add_argument("--machine", default="laptop", help="for the machine column, e.g. laptop or school PC")
     ap.add_argument("--power", default="plugged in", help="for the power column, e.g. plugged in or battery")

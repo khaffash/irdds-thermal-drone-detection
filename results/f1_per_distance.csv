@@ -103,3 +103,35 @@ yolov8n,full-time,chosen on val,0.25,drone,close,0.3307,0.3962,0.3605
 yolov8n,full-time,chosen on val,0.25,drone,medium,0.8853,0.6461,0.747
 yolov8n,full-time,chosen on val,0.25,drone,distant,0.0,0.0,0.0
 yolov8n,full-time,chosen on val,0.25,drone,mean,,,0.3692
+yolo11n,final,paper,0.5,all classes,close,0.627,0.429,0.5094
+yolo11n,final,paper,0.5,all classes,medium,0.6309,0.5922,0.611
+yolo11n,final,paper,0.5,all classes,distant,0.666,0.4507,0.5376
+yolo11n,final,paper,0.5,all classes,mean,,,0.5527
+yolo11n,final,paper,0.5,drone,close,0.343,0.3349,0.3389
+yolo11n,final,paper,0.5,drone,medium,0.8125,0.7827,0.7973
+yolo11n,final,paper,0.5,drone,distant,0.4329,0.3165,0.3656
+yolo11n,final,paper,0.5,drone,mean,,,0.5006
+yolo11n,final,chosen on val,0.05,all classes,close,0.5858,0.5997,0.5927
+yolo11n,final,chosen on val,0.05,all classes,medium,0.6225,0.646,0.634
+yolo11n,final,chosen on val,0.05,all classes,distant,0.6374,0.5867,0.611
+yolo11n,final,chosen on val,0.05,all classes,mean,,,0.6126
+yolo11n,final,chosen on val,0.2,drone,close,0.3514,0.4292,0.3864
+yolo11n,final,chosen on val,0.2,drone,medium,0.8053,0.7959,0.8006
+yolo11n,final,chosen on val,0.2,drone,distant,0.4257,0.462,0.4431
+yolo11n,final,chosen on val,0.2,drone,mean,,,0.5434
+yolo11n,EXP-08,paper,0.5,all classes,close,0.3636,0.2121,0.2679
+yolo11n,EXP-08,paper,0.5,all classes,medium,0.6337,0.375,0.4712
+yolo11n,EXP-08,paper,0.5,all classes,distant,0.2813,0.236,0.2567
+yolo11n,EXP-08,paper,0.5,all classes,mean,,,0.3319
+yolo11n,EXP-08,paper,0.5,drone,close,0.4857,0.5613,0.5208
+yolo11n,EXP-08,paper,0.5,drone,medium,0.8389,0.8488,0.8438
+yolo11n,EXP-08,paper,0.5,drone,distant,0.0,0.0,0.0
+yolo11n,EXP-08,paper,0.5,drone,mean,,,0.4549
+yolo11n,EXP-08,chosen on val,0.05,all classes,close,0.5762,0.3792,0.4574
+yolo11n,EXP-08,chosen on val,0.05,all classes,medium,0.634,0.4625,0.5348
+yolo11n,EXP-08,chosen on val,0.05,all classes,distant,0.2654,0.2776,0.2713
+yolo11n,EXP-08,chosen on val,0.05,all classes,mean,,,0.4212
+yolo11n,EXP-08,chosen on val,0.2,drone,close,0.3894,0.6557,0.4886
+yolo11n,EXP-08,chosen on val,0.2,drone,medium,0.8092,0.8781,0.8423
+yolo11n,EXP-08,chosen on val,0.2,drone,distant,0.0,0.0,0.0
+yolo11n,EXP-08,chosen on val,0.2,drone,mean,,,0.4436

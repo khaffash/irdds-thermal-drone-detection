@@ -1,11 +1,51 @@
-# IRDDS: drone detection in thermal video with YOLO
+<p align="center">
+  <img src="docs/assets/hero.png" width="100%" alt="IRDDS, real-time drone detection in thermal video. A thermal camera frame where YOLO has drawn a box labelled drone around a small drone above a tree line.">
+</p>
+
+<p align="center">
+  <a href="requirements.txt"><img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-2b659b?logo=python&logoColor=white&labelColor=172635"></a>
+  <a href="https://docs.ultralytics.com/"><img alt="Ultralytics 8.4.227" src="https://img.shields.io/badge/Ultralytics-8.4.227-2b659b?logo=ultralytics&logoColor=white&labelColor=172635"></a>
+  <a href="notebooks/"><img alt="Trained on a Kaggle T4 GPU" src="https://img.shields.io/badge/Kaggle-T4%20GPU-2b659b?logo=kaggle&logoColor=white&labelColor=172635"></a>
+  <a href="LICENSE"><img alt="Code license: MIT" src="https://img.shields.io/badge/License-MIT-2b659b?labelColor=172635"></a>
+</p>
 
 Senior design project (MCHT497). A YOLO model finds drones in thermal (infrared) video and tells them
 apart from birds, airplanes and helicopters. It is trained on the infrared videos of the Halmstad
 drone-detection dataset and compared with the YOLOv2 detector of Svanström et al. (ICPR 2020).
 The project is software only: training runs in Kaggle notebooks, and the demo runs on a laptop.
+The trained models and recordings of the demo are in the
+[v1.0 release](https://github.com/khaffash/irdds-thermal-drone-detection/releases/tag/v1.0).
 
-## Status (22 December 2026)
+<p align="center">
+  <img src="docs/assets/demo.gif" width="642" alt="Thermal video of a drone in the sky above a tree line; YOLO11n with ByteTrack draws a box labelled drone with its confidence and track ID on every frame, and a zoom panel shows the drone 3 times larger.">
+  <br>
+  <sub>The final model with ByteTrack on the first 6 seconds of test clip <code>IR_DRONE_130</code>, which it never saw in
+  training. This is what the live demo shows: class, confidence and track ID on each box. The zoom panel shows the drone
+  3 times larger. The model does well on this clip; its scores on all test clips are under <a href="#results">Results</a>.</sub>
+</p>
+
+## How it works
+
+```mermaid
+flowchart LR
+    video["Thermal video<br/>320×256 px"] --> frame["Frames<br/>read with OpenCV"]
+    frame --> model["YOLO11n<br/>4 classes"]
+    model --> det["Detections<br/>box, class and<br/>confidence"]
+    det --> track["ByteTrack<br/>one ID per object"]
+    track --> view["Live view<br/>boxes, IDs, FPS"]
+    classDef step fill:#1b2d3e,stroke:#000000,color:#ffffff
+    classDef yolo fill:#00c7cb,stroke:#000000,color:#080c11
+    class video,frame,det,track,view step
+    class model yolo
+```
+
+Each frame of the thermal video goes through the detector on its own. The model draws a box around
+each object it finds and labels it drone, bird, airplane or helicopter with a confidence score. All the
+scores in this README are for these single-frame detections. The live demo then links the boxes from
+frame to frame with ByteTrack, so each object keeps one ID. A new track needs a detection with
+confidence 0.5 or more; weaker boxes, down to 0.1, only keep an existing track alive.
+
+## Results
 
 On 60 random test clips with the same mix of classes and distances as Svanström's, YOLO11n beats his YOLOv2.
 On our first, harder test set it does not:
@@ -20,6 +60,23 @@ F1 is the mean over the close, medium and distant bins, at confidence 0.5 and Io
 as in Svanström's papers (D-22, `src/metrics.py`). Both models use the same recipe. In the first test set, 14 of
 the 23 drone clips show a place that the training clips barely show (D-20), so it says more about new places.
 Its errors and their causes are in [`docs/notes/error-analysis.md`](docs/notes/error-analysis.md).
+
+The drone scores at each distance, from [`results/f1_per_distance.csv`](results/f1_per_distance.csv):
+
+<p align="center">
+  <img src="results/figures/f1_vs_yolov2.png" width="100%" alt="Bar chart of drone F1 at close, medium and distant range and their mean. YOLOv2: 0.897, 0.847, 0.611, mean 0.785. YOLO11n on 60 random test clips: 0.741, 0.934, 0.910, mean 0.862. YOLO11n on the first test set: 0.339, 0.863, 0.398, mean 0.533.">
+</p>
+
+On the 60 random clips, YOLO11n is ahead of YOLOv2 on medium and distant drones and behind on close ones, mostly
+because its box is larger or smaller than the label. That test says how the model does in places it knows: every
+drone clip in it shows a place that the training clips show too. The two detectors were not tested on the same
+clips: Svanström chose his 60 as representative of each group, and ours are random.
+
+The final model on one clip per class from the first test set:
+
+<p align="center">
+  <img src="results/figures/sample_detections.png" width="100%" alt="Four thermal test frames with YOLO11n detections: a drone, a bird, an airplane and a helicopter.">
+</p>
 
 The recipe was chosen on the validation set:
 
@@ -43,22 +100,28 @@ The notebooks run on Kaggle, in this order:
 2. `notebooks/02_training.ipynb` (T4 GPU): trains one model and saves `<run>_run.zip`. The copy here is set
    for the final run (`FINAL = True`); set `FINAL = False` to train on the training clips only, and keep
    `EXTRA_DATA = False` (D-17).
-3. `notebooks/03_evaluation.ipynb`: compares the three baselines on the test set with Svanström's protocol.
+3. `notebooks/03_evaluation.ipynb`: scored the three baselines on the first test set with the old counting rule,
+   one box per frame (D-22). New scores come from `src/score.py`, which runs on a CPU.
 
-`src/score.py` scored EXP-11 and EXP-12 on a CPU, and `src/error_figures.py` drew the errors of EXP-11.
+`src/score.py` scored EXP-11 and EXP-12, and `src/error_figures.py` drew the errors of EXP-11.
 
 `notebooks/04_anti_uav_data.ipynb` made the extra Anti-UAV frames for EXP-09; they are not used.
 Settings are in `configs/`, and the package versions are pinned in `requirements.txt`.
+
+The live demo runs on a laptop CPU, on test clips the model never saw: see [`demo/README.md`](demo/README.md).
+On an Intel Core i3-1315U laptop without a GPU it runs at 21.2 frames per second, with tracking, drawing and the
+window; the target was at least 10. The model alone takes 40.8 ms per frame at image size 640 with ONNX Runtime:
+3.4 ms preprocess, 36.4 ms inference and 1.1 ms postprocess ([`docs/notes/compute.md`](docs/notes/compute.md)).
 
 ## Repository layout
 
 ```
 configs/    dataset, split and training settings (clip lists in configs/splits/)
 notebooks/  the Kaggle notebooks, numbered in run order
-src/        score.py and metrics.py: scores per distance bin; error_figures.py: pictures of the errors
+src/        scores per distance bin (score.py, metrics.py) and error pictures (error_figures.py)
 results/    score tables (CSV), figures, and one folder per training run
-docs/       experiments, decisions, dataset and compute notes, literature notes
-demo/       the live demo (in progress)
+docs/       experiments, decisions, dataset and compute notes, literature notes, README images
+demo/       the live demo (detection and tracking) and the CPU speed test
 ```
 
 ## Data
@@ -66,8 +129,11 @@ demo/       the live demo (in progress)
 The infrared videos come from the Halmstad drone-detection dataset
 (Svanström et al., Data in Brief, 2021):
 [github.com/DroneDetectionThesis/Drone-detection-dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset).
-Frames, videos, zip files and model weights are not stored in this repository.
+The videos, zip files and model weights are not stored in this repository, and the only frames in it are those
+in the images of this README and in `results/figures/`. The banner shows frame 60 of validation clip
+`IR_DRONE_120`, with the box found by the EXP-08 model.
 
 ## License
 
-The code is under the MIT License. The dataset keeps its own terms.
+The code is under the MIT License. The models were trained with Ultralytics YOLO11 and carry its license,
+AGPL-3.0. The dataset is in the public domain (CC0 1.0), and its authors ask to be cited.

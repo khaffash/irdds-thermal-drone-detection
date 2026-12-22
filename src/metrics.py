@@ -1,20 +1,18 @@
 """Detection scores per distance bin, the way Svanstrom et al. (ICPR 2020) report them.
 
 Used by src/score.py. notebooks/03_evaluation.ipynb (issue #26) holds an older copy with
-the one-box rule only, because Kaggle cannot import from this private repository.
+one box and one target per frame, because Kaggle cannot import from this private repository.
 
-What is the same in both rules below:
 - A box counts only if its confidence is at least `conf` (0.5 in the paper).
-- It is a true positive (TP) if its class is right and its IoU with the labelled
-  box is at least 0.5. Every other counted box is a false positive (FP) for the
-  class it names. A labelled target without a TP is a false negative (FN).
+- It is a true positive (TP) if its class is right and its IoU with a labelled
+  target is at least 0.5. If several boxes are right on the same target, one TP is
+  counted and the others are not used. Every other counted box is a false positive
+  (FP) for the class it names. A target without a TP is a false negative (FN).
 - Precision and recall are computed per class, then averaged over the 4 classes in
   each distance bin. F1 comes from the averaged precision and recall.
 
-Which boxes of a frame count:
-- `counts_every_box`: all of them, as in Svanstrom's papers (D-22). If several boxes
-  are right on the same target, one TP is counted and the others are not used.
-- `counts`: only the most confident one. All scores before D-22 use this rule.
+Every box of a frame counts, as in Svanstrom's papers (D-22). Scores before D-22 count
+only the most confident box: pass the boxes through `strongest_boxes` first.
 
 All boxes are (x1, y1, x2, y2) in normalised image coordinates (0 to 1). IoU does
 not change when x and y are scaled to pixels, so no image size is needed.
@@ -41,15 +39,13 @@ def clip_of(frame):
 
 
 def read_labels(label_dir):
-    """{frame: (class_id, (x1, y1, x2, y2))} from YOLO .txt files; None for empty frames."""
+    """{frame: [(class_id, (x1, y1, x2, y2)), ...]} from YOLO .txt files, one entry per target."""
     truth = {}
     for path in sorted(Path(label_dir).glob("*.txt")):
-        text = path.read_text().split()
-        if not text:
-            truth[path.stem] = None
-            continue
-        c, xc, yc, w, h = map(float, text[:5])  # one box per frame in this dataset
-        truth[path.stem] = (int(c), (xc - w / 2, yc - h / 2, xc + w / 2, yc + h / 2))
+        truth[path.stem] = []
+        for line in path.read_text().splitlines():
+            c, xc, yc, w, h = map(float, line.split())
+            truth[path.stem].append((int(c), (xc - w / 2, yc - h / 2, xc + w / 2, yc + h / 2)))
     return truth
 
 
@@ -70,72 +66,67 @@ def all_boxes(model, image_dir, imgsz=640, device="cpu", batch=32):
 
 
 def strongest_boxes(boxes):
-    """{frame: the most confident box, or None}, from the output of all_boxes()."""
-    return {frame: b[0] if b else None for frame, b in boxes.items()}
+    """Only the most confident box of each frame, from the output of all_boxes()."""
+    return {frame: b[:1] for frame, b in boxes.items()}
 
 
-def counts(truth, dets, clip_bin, conf=0.5, iou_min=0.5):
-    """{(bin, class_id): [TP, FP, FN]}, one box per frame. `dets` comes from strongest_boxes()."""
+def match(targets, boxes, iou_min=0.5):
+    """The found targets and the right boxes of one frame, as two sets of indices.
+
+    Each target is paired with one box of its class, the highest IoU first. A second right box on a
+    found target is in the set of right boxes too, so it is no false positive.
+    """
+    pairs = sorted(((iou(box, target), i, j) for i, (c, _, box) in enumerate(boxes)
+                    for j, (t, target) in enumerate(targets) if c == t), reverse=True)
+    pairs = [p for p in pairs if p[0] >= iou_min]
+    used, found = set(), set()
+    for _, i, j in pairs:
+        if i not in used and j not in found:
+            used.add(i)
+            found.add(j)
+    return found, {i for _, i, _ in pairs}
+
+
+def counts(truth, boxes, clip_bin, conf=0.5, iou_min=0.5):
+    """{(bin, class_id): [TP, FP, FN]}. `boxes` comes from all_boxes()."""
     n = {(b, c): [0, 0, 0] for b in BINS for c in range(len(CLASSES))}
-    for frame, gt in truth.items():
+    for frame, targets in truth.items():
         b = clip_bin[clip_of(frame)]
-        det = dets.get(frame)
-        if det is not None and det[1] < conf:
-            det = None
-        hit = (det is not None and gt is not None and det[0] == gt[0]
-               and iou(det[2], gt[1]) >= iou_min)
-        if hit:
-            n[(b, gt[0])][0] += 1
-        else:
-            if det is not None:
-                n[(b, det[0])][1] += 1
-            if gt is not None:
-                n[(b, gt[0])][2] += 1
-    return n
-
-
-def counts_every_box(truth, boxes, clip_bin, conf=0.5, iou_min=0.5):
-    """{(bin, class_id): [TP, FP, FN]}, every box counted. `boxes` comes from all_boxes()."""
-    n = {(b, c): [0, 0, 0] for b in BINS for c in range(len(CLASSES))}
-    for frame, gt in truth.items():
-        b = clip_bin[clip_of(frame)]
-        hit = False
-        for c, s, box in boxes.get(frame, []):
-            if s < conf:
-                continue
-            if gt is not None and c == gt[0] and iou(box, gt[1]) >= iou_min:
-                hit = True
-            else:
+        shown = [box for box in boxes.get(frame, []) if box[1] >= conf]
+        found, right = match(targets, shown, iou_min)
+        for j, (c, _) in enumerate(targets):
+            n[(b, c)][0 if j in found else 2] += 1
+        for i, (c, _, _) in enumerate(shown):
+            if i not in right:
                 n[(b, c)][1] += 1
-        if gt is not None:
-            n[(b, gt[0])][0 if hit else 2] += 1
     return n
 
 
 def average_precision(truth, boxes, clip_bin, bin_, class_id, iou_min=0.5):
-    """Area under the precision-recall curve of one class in one distance bin, every box counted.
+    """Area under the precision-recall curve of one class in one distance bin.
 
     The mean over the 4 classes is the mAP of Svanstrom's Table 5 (journal version, 2022).
     """
-    targets, ranked = 0, []
-    for frame, gt in truth.items():
+    n_targets, ranked = 0, []
+    for frame, targets in truth.items():
         if clip_bin[clip_of(frame)] != bin_:
             continue
-        gt_box = gt[1] if gt is not None and gt[0] == class_id else None
-        targets += gt_box is not None
-        for c, s, box in boxes.get(frame, []):
+        left = [target for c, target in targets if c == class_id]
+        n_targets += len(left)
+        for c, s, box in boxes.get(frame, []):  # the most confident first
             if c == class_id:
-                hit = gt_box is not None and iou(box, gt_box) >= iou_min
+                best = max(left, key=lambda target: iou(box, target), default=None)
+                hit = best is not None and iou(box, best) >= iou_min
                 ranked.append((s, hit))
                 if hit:
-                    gt_box = None  # one hit per target
+                    left.remove(best)  # one hit per target
     ranked.sort(key=lambda r: -r[0])
     hits = area = 0
     for k, (_, hit) in enumerate(ranked, 1):
         if hit:
             hits += 1
             area += hits / k
-    return area / targets if targets else 0.0
+    return area / n_targets if n_targets else 0.0
 
 
 def precision_recall(tp, fp, fn):

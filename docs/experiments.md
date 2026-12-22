@@ -10,7 +10,8 @@ EXP-01 to EXP-07 trained on every 6th frame (13,104 train frames, D-09); from EX
 training clips give every 2nd frame (39,050 train frames, D-15). Val (2,850 frames) and test
 (2,857 frames) keep every 6th frame in all runs, so their scores stay comparable.
 Scores below are on the **validation** set, except in the sections named "Test set": the baselines were
-scored there in notebook 03, and the final model (EXP-11) once at the end.
+scored there in notebook 03, and the final model (EXP-11) once at the end. EXP-12 is scored on a second
+test set (D-22). All scores above the section "Second test set" use the labels from before D-23.
 From EXP-09 on, a change is kept if it raises the drone-only mean F1 on the validation set
 and lowers the all-class mean F1 by no more than 0.02 (D-16). A bigger model (YOLO11s) must
 raise the drone-only mean F1 by at least 0.03.
@@ -395,3 +396,59 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
   - The best runs stay the same: EXP-03 for drones (0.584), the final model over all classes.
   - On the validation clips the rule hardly matters: EXP-08 keeps 0.817 for drones and goes from 0.601 to 0.600 over all classes, because only 3 of the 2,850 frames have more than one box at confidence 0.5. The other validation scores were not computed again.
   - **mAP50 per distance bin**, which he also reports (journal version, Table 5): the final model has 0.590 close, 0.524 medium and 0.489 distant, mean 0.534. YOLOv2 has 0.870, 0.715 and 0.509, mean 0.710. Each is measured on its own test clips. The gap is small on distant targets and large on close ones.
+
+## EXP-12: the final recipe with 60 other test clips (D-22)
+- **Date:** 2026-12-22
+- **Commit:** notebook 02 as merged in #59 (`MODEL = "yolo11n"`, `RUN_NAME = "yolo11n_s2_paper"`, `TIME_H = 1.313`, `FINAL = True`, `STOP_EPOCH = 6`), entered by hand in the Kaggle notebook from part 8 of the build guide
+- **Where:** Kaggle notebook `irdds-02-training`, one Tesla T4
+- **Data:** 41,009 training frames from the 298 clips that are not in `configs/splits/test_paper.txt`: every 2nd frame of 244 clips (38,159) and every 6th of the 54 old validation clips (2,850). The labels are those from before D-23: 40,225 boxes, and 784 frames (1.9 %) that show a target but have an empty label file.
+- **Settings:** the same as EXP-11. `args.yaml` differs only in `time`, `name` and `save_dir`.
+- **Training time:** 6 epochs in 1,978 s, about 330 s per epoch, then the notebook stopped the run as planned.
+- **Files:** `results/training/yolo11n_s2_paper/` (same files as EXP-11). Its curves and validation scores are measured on clips the model trained on, so they say nothing about new clips.
+- **Model:** `last.pt` (epoch 6). SHA-256 starts with `9684368e07f6`.
+- **Metrics:** the test scores follow.
+- **Observations:** the training box loss at epoch 6 is 1.426 (EXP-11: 1.441, EXP-08: 1.429), so the run repeated the same schedule.
+
+## Second test set: EXP-12 on 60 clips with Svanström's mix of classes and distances (D-22, D-23)
+- **Date:** 2026-12-22. Scored once. The clips, the thresholds and the counting rule were fixed in D-22 before the run.
+- **Where:** `src/score.py` on a CPU in the Claude session (4-core Xeon 2.1 GHz). A second script, written apart from it, gives the same F1 scores.
+- **Labels:** the false alarms of this test showed that our label files missed targets (D-23). They were corrected after the first score was seen, so both scores are given. The corrected labels make the fair comparison, because they are all the labels Svanström published. The drone scores are the same with both.
+- **Files:** rows with `run = EXP-12 (test_paper)` in `results/f1_per_distance.csv` and `results/metrics_overall.csv`. In the column `labels`, `one per frame` means before D-23 and `all targets` after it. The rows with `all targets` also cover the eight earlier models on the first test set.
+
+**F1 per distance bin**, every box counted, confidence 0.5, IoU 0.5:
+
+| Model | Test clips | All: close | All: medium | All: distant | All: mean | Drone: close | Drone: medium | Drone: distant | Drone: mean |
+|---|---|---|---|---|---|---|---|---|---|
+| YOLOv2 (Svanström) | his 60 | 0.8844 | 0.7785 | 0.6175 | 0.7601 | 0.8971 | 0.8468 | 0.6105 | 0.7848 |
+| **EXP-12** | second set, 60 | 0.8095 | 0.8361 | 0.7104 | **0.7853** | 0.7407 | 0.9336 | 0.9102 | **0.8615** |
+| EXP-12, labels before D-23 (the first score) | second set, 60 | 0.7696 | 0.8057 | 0.7035 | 0.7596 | 0.7407 | 0.9336 | 0.9102 | 0.8615 |
+| Final model (EXP-11) | first set, 54 | 0.5081 | 0.6141 | 0.5516 | 0.5579 | 0.3389 | 0.8626 | 0.3980 | 0.5332 |
+
+**The other numbers D-22 asks for**, EXP-12 on the second test set:
+
+| Number | Labels before D-23 | All targets | YOLOv2 |
+|---|---|---|---|
+| Mean F1, all classes, confidence 0.40 | 0.7752 | 0.7984 | |
+| Mean F1, drones, confidence 0.30 | 0.8867 | 0.8867 | |
+| Mean F1, all classes, one box per frame, confidence 0.5 | 0.7817 | | |
+| Mean F1, drones, one box per frame, confidence 0.5 | 0.8615 | | |
+| mAP50: close / medium / distant / mean | 0.677 / 0.831 / 0.600 / 0.703 | 0.739 / 0.870 / 0.613 / 0.741 | 0.870 / 0.715 / 0.509 / 0.710 |
+| Drone AP50: close / medium / distant / mean | 0.609 / 0.959 / 0.875 / 0.814 | the same | 0.87 / 0.82 / 0.51 / 0.73 |
+
+**Standard metrics** (Ultralytics):
+
+| Model | Test set, labels | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter |
+|---|---|---|---|---|---|---|---|---|---|
+| **EXP-12** | second, all targets | 0.801 | 0.789 | 0.785 | 0.369 | 0.853 | 0.573 | 0.829 | 0.884 |
+| EXP-12 | second, before D-23 | 0.740 | 0.775 | 0.731 | 0.352 | 0.853 | 0.356 | 0.829 | 0.884 |
+| Final model (EXP-11) | first, all targets | 0.630 | 0.673 | 0.642 | 0.312 | 0.738 | 0.528 | 0.675 | 0.628 |
+
+- **Observations:**
+  - **For drones, EXP-12 beats YOLOv2 on this test set:** 0.862 against 0.785. It is ahead on medium (+0.087) and distant drones (+0.300) and behind on close ones (0.741 against 0.897).
+  - **Over all classes it is ahead with the corrected labels** (0.785 against 0.760) and level with the first ones (0.7596 against 0.7601).
+  - **How much the clips matter:** drawing the five clips of every group again with replacement, 5,000 times, gives a 95 % range of 0.78 to 0.94 for drones and 0.73 to 0.84 over all classes. The draw is above YOLOv2's score in 96.5 % of the cases for drones and in 85 % over all classes. YOLOv2's own score depends on its clips in the same way, which cannot be computed.
+  - **No drone box is away from a drone.** All 736 drone boxes lie on one: 655 are right and 81 have an IoU between 0.2 and 0.5. No airplane, bird or helicopter is called a drone. The model draws a drone box in 736 of the 786 drone frames.
+  - **Close drones lose on the size of the box.** In 54 of the 79 missed close frames there is a box on the drone, but it is about 1.5 times as wide as the label (IR_DRONE_024) or 0.6 to 0.7 times (095, 129).
+  - **The other classes:** three distant airplanes of a few pixels (IR_AIRPLANE_040, 057, 058) are called birds in 137 of 159 frames, and IR_HELICOPTER_049 is missed in all 55 frames, as on the first test set.
+  - **The choice of test clips moves the drone score by 0.33** with the same recipe, more than any model or setting we tried. Every drone clip of the second set shows a camera view that 16 to 49 training clips show too, and none shows the field that decides the first set (D-20). The draw was random: on average it would hold 1.6 clips of the field, and none in 16 % of the draws. So the second test says how the model does in places it knows, the first how it does in a new place.
+  - **Still not the same test as Svanström's:** he chose "five representative videos" for each group and does not list them, ours are random; he trained on 120 clips and we on 298; and we score every 6th frame.

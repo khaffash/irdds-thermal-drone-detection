@@ -39,7 +39,8 @@ tools and the live demo on the CPU.
 - Follow the templates in `docs/templates/` when adding to `experiments.md` or `decisions.md`.
 - The dataset is the IR part of the Halmstad drone-detection dataset
   (github.com/DroneDetectionThesis/Drone-detection-dataset, branch `master`, `Data/Video_IR/`).
-  Test clips are listed in `configs/splits/test.txt`. Classes: 0 airplane, 1 bird, 2 drone, 3 helicopter.
+  Test clips are listed in `configs/splits/test.txt`, those of EXP-12 in `configs/splits/test_paper.txt`.
+  Classes: 0 airplane, 1 bird, 2 drone, 3 helicopter.
 - Models compared: YOLO26n, YOLO11n, YOLOv8n (EXP-02 to EXP-07), all with Ultralytics 8.4.227.
   YOLO11n is the main model since decision D-14.
 - Demo target: at least 10 frames per second on this laptop's CPU. When measuring speed, report

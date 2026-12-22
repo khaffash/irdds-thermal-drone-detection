@@ -1,6 +1,7 @@
 # Dataset notes: Halmstad drone-detection dataset, thermal IR subset
 
-Written on 5 December 2026 from the run of `notebooks/01_data_preparation.ipynb` (issue #8).
+Written on 5 December 2026 from the run of `notebooks/01_data_preparation.ipynb` (issue #8). The label
+facts were corrected on 22 December 2026 (D-23).
 
 ## Source
 
@@ -14,8 +15,9 @@ Written on 5 December 2026 from the run of `notebooks/01_data_preparation.ipynb`
 | --- | --- |
 | Video | `IR_<CLASS>_<NNN>.mp4`, for example `IR_DRONE_001.mp4`. 320 × 256 pixels, 30 fps, about 300 frames (10 seconds) |
 | Label file | `IR_<CLASS>_<NNN>_LABELS.mat`, one per video: a MATLAB `groundTruth` object made with the MATLAB Video Labeler |
-| Box | One box per frame, `(x, y, w, h)` in pixels: left edge, top edge, width, height. Empty (`None`) when no target is labelled |
-| Reading labels in Python | `mcos-decoder` 0.1.0: `load_groundtruth(path)` returns one entry per frame |
+| Label row | One row per video frame, in all 365 files: a time stamp and one table of boxes for each class (airplane, bird, drone, helicopter). 4 of the 114,095 frames have no target; 4,598 have two or more, up to 7 birds |
+| Box | `(x, y, w, h)` in pixels: left edge, top edge, width, height |
+| Reading labels in Python | `read_labels()` in notebook 01, on top of the file walker of `mcos-decoder` 0.1.0. The package's own `load_groundtruth()` loses every frame with more than one target (D-23) |
 | Pixel origin | MATLAB counts pixels from 1, Python from 0, so every box is shifted by −0.5 pixel when converted |
 
 Example: `IR_DRONE_001.mp4` has 301 frames and 301 labels. The first box is (26.8, 118.3, 28.6, 15.3): a drone 27 px from the left edge, 118 px from the top, 29 × 15 px in size.
@@ -61,13 +63,13 @@ All 365 IR clips:
 
 ## Excluded clips
 
-Seven clips have several targets per frame (two drones, or flocks of birds). Their labels decode to no boxes at all, so they are left out (decision D-08):
+Seven clips show two birds or two drones in every frame. Our first label reader found no boxes in them, so they were left out (decision D-08). They stay out, so that the split does not change:
 
 `IR_BIRD_007`, `IR_BIRD_038`, `IR_DRONE_143`, `IR_DRONE_144`, `IR_DRONE_145`, `IR_DRONE_146`, `IR_DRONE_147`
 
 That leaves **358 usable clips**: airplane 74, bird 77, drone 152, helicopter 55.
 
-In 83 of the 358 clips the label list is slightly longer or shorter than the video. Labels are mapped to frames proportionally (decision D-10).
+18 of the 358 clips have frames with several targets: 15 bird clips, and the drone clips 096, 101 and 104, where a bird flies past the drone.
 
 ## Split
 
@@ -82,18 +84,20 @@ Whole clips are split 70 / 15 / 15 inside each (class, distance bin) group (deci
 
 ## Frames
 
-Up to EXP-07, every 6th frame was kept in all clips (30 fps down to 5 fps, decision D-09): **18,811 frames** (13,104 train, 2,850 val, 2,857 test), of which 18,381 have a box and 430 are background frames with an empty label file. That dataset is about 395 MB zipped.
+Up to EXP-07, every 6th frame was kept in all clips (30 fps down to 5 fps, decision D-09): **18,811 frames** (13,104 train, 2,850 val, 2,857 test), of which 18,381 have a box and 430 have an empty label file (labels from before D-23). That dataset is about 395 MB zipped.
 
 From EXP-08 on (D-15), the training clips keep every 2nd frame (15 fps) and the validation and test clips still keep every 6th:
 
-| Split | Frame stride | Frames | Background frames (empty label file) |
-|---|---|---|---|
-| train | 2 | 39,050 | 807 |
-| val | 6 | 2,850 | 60 |
-| test | 6 | 2,857 | 67 |
-| all | | 44,757 | 934 |
+| Split | Frame stride | Frames | Boxes | Frames without a target | Empty label files before D-23 |
+|---|---|---|---|---|---|
+| train | 2 | 39,050 | 40,227 | 2 | 807 |
+| val | 6 | 2,850 | 2,938 | 0 | 60 |
+| test | 6 | 2,857 | 2,913 | 0 | 67 |
+| all | | 44,757 | 46,078 | 2 | 934 |
 
-The val and test frames and labels are the same files as before, and the stride-6 training frames are exactly the stride-2 frames whose frame number is a multiple of 6 (13,104 of the 39,050), so no frame changed split. The zip is about 895 MB. Both versions are kept as outputs of the Kaggle notebook, not in this repository. The counts come from a run of `notebooks/01_data_preparation.ipynb` in the Claude session (19 December 2026).
+The second test set (EXP-12, D-22) has 60 clips: 3,150 frames with 3,353 boxes, and 38,159 training frames with 38,896 boxes; the validation clips are the same. Set `SECOND_TEST = True` in notebook 01 to make it. All runs so far (EXP-01 to EXP-12) trained on the label files from before D-23.
+
+The val and test frames are the same files as before, and the stride-6 training frames are exactly the stride-2 frames whose frame number is a multiple of 6 (13,104 of the 39,050), so no frame changed split. The zip is about 895 MB. Both versions are kept as outputs of the Kaggle notebook, not in this repository. The counts come from runs of `notebooks/01_data_preparation.ipynb` in the Claude session (19 December 2026, and 22 December 2026 for the boxes).
 
 `results/figures/label_check.png` (from the Kaggle run) shows 20 random training frames with their converted boxes. Every box sits on its target.
 

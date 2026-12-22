@@ -7,17 +7,19 @@ The project is software only: training runs in Kaggle notebooks, and the demo ru
 
 ## Status (22 December 2026)
 
-The final model (EXP-11, YOLO11n) was scored once on the test set. It does not beat YOLOv2:
+On 60 random test clips with the same mix of classes and distances as Svanström's, YOLO11n beats his YOLOv2.
+On our first, harder test set it does not:
 
-| Mean F1 on the test set | Drones | All classes |
-| --- | --- | --- |
-| YOLOv2 (Svanström, on his own test clips) | 0.785 | 0.760 |
-| **Final model (EXP-11)** | **0.501** | **0.553** |
-| Best run before it | 0.544 (EXP-03) | 0.381 (EXP-06) |
+| Mean F1 | Test clips | Drones | All classes |
+| --- | --- | --- | --- |
+| YOLOv2 (Svanström) | his own 60, not listed in his papers | 0.785 | 0.760 |
+| **YOLO11n (EXP-12)** | 60 random clips, 5 from each class and distance group | **0.862** | **0.785** |
+| YOLO11n, final model (EXP-11) | first test set, 54 clips | 0.533 | 0.558 |
 
-F1 is the mean over the close, medium and distant bins, at confidence 0.5 and IoU 0.5 (Svanström's
-protocol, `src/metrics.py`). 14 of our 23 drone test clips show a place that the training clips barely
-show (D-20). The errors and their causes are in [`docs/notes/error-analysis.md`](docs/notes/error-analysis.md).
+F1 is the mean over the close, medium and distant bins, at confidence 0.5 and IoU 0.5, with every box counted
+as in Svanström's papers (D-22, `src/metrics.py`). Both models use the same recipe. In the first test set, 14 of
+the 23 drone clips show a place that the training clips barely show (D-20), so it says more about new places.
+Its errors and their causes are in [`docs/notes/error-analysis.md`](docs/notes/error-analysis.md).
 
 The recipe was chosen on the validation set:
 
@@ -28,6 +30,7 @@ The recipe was chosen on the validation set:
 | EXP-09 | plus Anti-UAV infrared videos | 0.804 | 0.559 | no (D-17) |
 | EXP-10 | YOLO11s instead of YOLO11n | 0.402 | 0.418 | no (D-18) |
 
+These scores are from before the labels were corrected (D-23); with the full labels every choice stays the same.
 EXP-11 repeats EXP-08 on the training and validation clips (D-19). Every run is in
 [`docs/experiments.md`](docs/experiments.md), and every choice in [`docs/decisions.md`](docs/decisions.md).
 
@@ -36,13 +39,13 @@ EXP-11 repeats EXP-08 on the training and validation clips (D-19). Every run is 
 The notebooks run on Kaggle, in this order:
 
 1. `notebooks/01_data_preparation.ipynb` (CPU): downloads the infrared videos, splits them by clip and
-   writes the frames and labels as `irdds_yolo_dataset.zip`.
+   writes the frames and labels as `irdds_yolo_dataset.zip`. `SECOND_TEST = True` makes the split of EXP-12.
 2. `notebooks/02_training.ipynb` (T4 GPU): trains one model and saves `<run>_run.zip`. The copy here is set
    for the final run (`FINAL = True`); set `FINAL = False` to train on the training clips only, and keep
    `EXTRA_DATA = False` (D-17).
 3. `notebooks/03_evaluation.ipynb`: compares the three baselines on the test set with Svanström's protocol.
 
-`src/score.py` scored the final model on a CPU, and `src/error_figures.py` drew its errors.
+`src/score.py` scored EXP-11 and EXP-12 on a CPU, and `src/error_figures.py` drew the errors of EXP-11.
 
 `notebooks/04_anti_uav_data.ipynb` made the extra Anti-UAV frames for EXP-09; they are not used.
 Settings are in `configs/`, and the package versions are pinned in `requirements.txt`.

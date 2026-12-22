@@ -42,10 +42,12 @@ def video_list(source):
     return [path]
 
 
-def draw(result, zoom, fps, title):
+def draw(result, zoom, fps, title, tracking):
     """The frame enlarged `zoom` times, with each box, its label and a status bar."""
     img = cv2.resize(result.orig_img, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_NEAREST)
     boxes = result.boxes
+    if tracking and boxes.id is None:  # no active track: Ultralytics leaves the raw weak boxes here
+        boxes = boxes[:0]
     ids = boxes.id.int().tolist() if boxes.id is not None else [None] * len(boxes)
     for (x1, y1, x2, y2), c, conf, i in zip(boxes.xyxy.tolist(), boxes.cls.int().tolist(),
                                             boxes.conf.tolist(), ids):
@@ -101,7 +103,7 @@ def main():
         stream = model.track(tracker=str(TRACKER), **options) if track else model.predict(**options)
         fps, start = 0.0, time.perf_counter()
         for n, result in enumerate(stream):
-            img = draw(result, args.zoom, fps, title)
+            img = draw(result, args.zoom, fps, title, track)
             if args.save:
                 if writer is None:
                     Path(args.save).parent.mkdir(parents=True, exist_ok=True)

@@ -146,3 +146,10 @@ Every important choice, with its reason. The report's methodology section is bui
   - So 22 of the 23 validation drone clips share a view with training clips, but 14 of the 23 test clips do not. The validation drone F1 is therefore optimistic. This fits the drop from validation to test of the earlier runs: EXP-06 has a drone-only mean F1 of 0.757 on the validation set and 0.381 on the test set, both at confidence 0.5.
 - **Alternatives rejected:** A new split by scene, which would change the test set after the baselines were scored and would need every run again; leaving clip 142 out of the final run, which would change D-19's recipe after it was set and still leave the tree line in training.
 - **Related issue:** none; found while writing the report
+
+## D-21: Keep the final model and its first test score as the result
+- **Date:** 2026-12-22, after the final model's test score
+- **Decision:** EXP-11 is the final model and its score the final result: on our 54 test clips, a drone-only mean F1 of 0.501 and an all-class mean F1 of 0.553, against 0.785 and 0.760 for YOLOv2 on Svanström's clips. No further training run and no second test set. The README, the demo and the report use EXP-11.
+- **Why:** The test set was fixed before the first run (D-03), the recipe was chosen on the validation set, and the final model was scored once, so nothing was tuned to the test clips. The score comes with its main cause: 14 of the 23 drone test clips show a place that training barely shows (D-20), and 375 of the 505 missed drone frames are in those clips (`docs/notes/error-analysis.md`).
+- **Alternatives rejected:** One more run with the same recipe on a split made like Svanström's: 60 test clips, 5 picked at random from each class and distance group. He keeps whole clips apart but does not mention recordings, so his test clips very likely share recordings with his training clips, and that test would be closer to his. It would also be a second test set chosen after seeing the first score.
+- **Related issue:** none; step 6 of the improvement plan

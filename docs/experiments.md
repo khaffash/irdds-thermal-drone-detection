@@ -159,7 +159,7 @@ All three models had the same data, settings and 1.25 h budget on one Kaggle T4 
 | yolo11n | 0.492 | 0.507 | **0.391** | **0.172** | 0.316 | 0.274 | **0.691** | 0.282 | 3.7 |
 | yolov8n | 0.413 | 0.374 | 0.300 | 0.133 | 0.397 | 0.201 | 0.445 | 0.159 | 3.8 |
 
-**F1 per distance bin**, scored like Svanström et al. (2020): strongest box per frame, confidence 0.5, IoU 0.5, precision and recall averaged over the 4 classes in each bin (`f1_per_distance.csv`, rows `conf_rule = paper`). YOLOv2's values are from his Table III and come from his own 120 held-out clips, not from our 54.
+**F1 per distance bin**, scored like Svanström et al. (2020): strongest box per frame, confidence 0.5, IoU 0.5, precision and recall averaged over the 4 classes in each bin (`f1_per_distance.csv`, rows `conf_rule = paper`). YOLOv2's values are from his Table III and come from his own 60 held-out infrared clips, 5 per class and distance group, not from our 54. (The journal version of the paper, arXiv 2207.01927, says 60; the ICPR paper says 120, for infrared and visible clips each.)
 
 | Model | All: close | All: medium | All: distant | All: mean | Drone: close | Drone: medium | Drone: distant | Drone: mean |
 |---|---|---|---|---|---|---|---|---|

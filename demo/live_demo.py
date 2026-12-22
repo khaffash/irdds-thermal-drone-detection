@@ -6,7 +6,7 @@ box with its class, confidence and track ID, the frames per second, and the time
 
 Run it from the repository folder with the virtual environment active (see demo/README.md):
     python demo/live_demo.py --source clips
-    python demo/live_demo.py --source clips/IR_DRONE_157.mp4 --save videos/IR_DRONE_157.mp4 --no-show
+    python demo/live_demo.py --source clips/IR_DRONE_128.mp4 --save videos/IR_DRONE_128.mp4 --no-show
 
 Keys in the window: Space pauses, N goes to the next clip, Q or Esc quits.
 """
@@ -42,7 +42,7 @@ def video_list(source):
     return [path]
 
 
-def draw(result, zoom, fps, title, tracking):
+def draw(result, zoom, fps, title, tracking, cpu):
     """The frame enlarged `zoom` times, with each box, its label and a status bar."""
     img = cv2.resize(result.orig_img, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_NEAREST)
     boxes = result.boxes
@@ -61,7 +61,7 @@ def draw(result, zoom, fps, title, tracking):
         cv2.putText(img, label, (p1[0] + 3, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
     s = result.speed
     status = (f"{title} | {fps:4.1f} FPS | preprocess {s['preprocess']:.1f} ms, "
-              f"inference {s['inference']:.1f} ms, postprocess {s['postprocess']:.1f} ms")
+              f"inference {s['inference']:.1f} ms, postprocess {s['postprocess']:.1f} ms | {cpu}")
     cv2.rectangle(img, (0, 0), (img.shape[1], 22), BAR, -1)
     cv2.putText(img, status, (6, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
     return img
@@ -87,9 +87,8 @@ def main():
     track = not args.no_track
     # ByteTrack also needs the weak boxes (0.1 to 0.5) to keep tracks alive; new tracks need 0.5 (TRACKER)
     conf = 0.1 if track else 0.5
-    model = YOLO(args.model, task="detect")
-    print(f"Model {args.model} | image size {args.imgsz} | tracking {'ByteTrack' if track else 'off'} | "
-          f"CPU {cpu_name()}")
+    model, cpu = YOLO(args.model, task="detect"), cpu_name()
+    print(f"Model {args.model} | image size {args.imgsz} | tracking {'ByteTrack' if track else 'off'} | CPU {cpu}")
 
     totals, frames, work = {"preprocess": 0.0, "inference": 0.0, "postprocess": 0.0}, 0, 0.0
     writer, quit_all = None, False
@@ -103,7 +102,7 @@ def main():
         stream = model.track(tracker=str(TRACKER), **options) if track else model.predict(**options)
         fps, start = 0.0, time.perf_counter()
         for n, result in enumerate(stream):
-            img = draw(result, args.zoom, fps, title, track)
+            img = draw(result, args.zoom, fps, title, track, cpu)
             if args.save:
                 if writer is None:
                     Path(args.save).parent.mkdir(parents=True, exist_ok=True)

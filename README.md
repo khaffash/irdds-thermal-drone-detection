@@ -6,6 +6,7 @@
   <a href="requirements.txt"><img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-2b659b?logo=python&logoColor=white&labelColor=172635"></a>
   <a href="https://docs.ultralytics.com/"><img alt="Ultralytics 8.4.227" src="https://img.shields.io/badge/Ultralytics-8.4.227-2b659b?logo=ultralytics&logoColor=white&labelColor=172635"></a>
   <a href="notebooks/"><img alt="Trained on a Kaggle T4 GPU" src="https://img.shields.io/badge/Kaggle-T4%20GPU-2b659b?logo=kaggle&logoColor=white&labelColor=172635"></a>
+  <a href="https://claude.com/claude-code"><img alt="Built with Claude" src="https://img.shields.io/badge/Built%20with-Claude-2b659b?logo=claude&logoColor=white&labelColor=172635"></a>
   <a href="LICENSE"><img alt="Code license: MIT" src="https://img.shields.io/badge/License-MIT-2b659b?labelColor=172635"></a>
 </p>
 

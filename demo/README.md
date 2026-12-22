@@ -35,6 +35,10 @@ These are the clips of each kind where the final model is right most often: in 7
 the frames at confidence 0.5. They are not typical: over all test clips it is right in 58 % of the drone
 frames. The clips it fails on are in [`docs/notes/error-analysis.md`](../docs/notes/error-analysis.md).
 
+Two mistakes show in these clips. In the last two seconds of IR_DRONE_156, a bright shape that looks like a cloud
+also gets an "airplane" box (confidence 0.50 to 0.57). Near the end of IR_DRONE_128 the recording stands still for
+0.8 seconds and the drone then jumps by 10 pixels, so ByteTrack gives it a new ID.
+
 ## Run the demo
 
 ```powershell
@@ -63,3 +67,7 @@ python demo\speed_test.py --model weights\yolo11n_s2_final_320.onnx --source cli
 Each command times the model on every frame of the clip three times and adds three rows to
 `results\speed.csv`: preprocess, inference and postprocess times in ms, frames per second, the CPU
 and its RAM. The target is at least 10 frames per second on the laptop's CPU.
+
+On the project's laptop (Intel Core i3-1315U, plugged in, 22 December 2026) the final model runs at 23 to 27
+frames per second at size 640 and 81 to 87 at size 320. The live demo runs at 21, with tracking and drawing.
+The details are in [`docs/notes/compute.md`](../docs/notes/compute.md).

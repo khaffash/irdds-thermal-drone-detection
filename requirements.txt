@@ -11,3 +11,6 @@ onnx==1.23.2
 pandas==2.3.3
 openpyxl==3.1.5
 matplotlib==3.10.0
+# Used by the demo (demo/): ByteTrack needs lap; ONNX Runtime runs the .onnx model
+lap==0.5.14
+onnxruntime==1.32.0

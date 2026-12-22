@@ -5,6 +5,8 @@ As in the F1 scores, each frame counts one box, the one with the highest confide
 confidence 0.5 and is right if its class is right and its IoU with the label is at least 0.5.
 The numbers come from `src/score.py`, the pictures from `src/error_figures.py`. Svanström counts every box of
 a frame (D-22); by his rule the drone found by a second box also counts, in 117 of the frames missed below.
+The 67 frames "without a label" do show birds: our label reader lost them (D-23). With the full labels no
+number about drones below changes. The errors on the second test set are in `docs/experiments.md` (EXP-12).
 
 ## Confusion matrix
 
@@ -59,7 +61,7 @@ the IoU rule and 27 have a box of another class.
   (helicopter). Both show one small bright streak.
 - **A target without a label:** IR_BIRD_071 and IR_BIRD_072 have 57 frames without a label. In 44 of them the
   model draws a box, and in each of the 44 a small bright target is visible in the box. The score counts them
-  as false alarms.
+  as false alarms. The mistake was in our labels, not in the model: these frames show one or two birds (D-23).
 - **Too faint:** the helicopter of IR_HELICOPTER_049 is 18 grey levels brighter than the sky, and the model
   misses it in all 55 frames.
 

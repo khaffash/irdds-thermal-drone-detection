@@ -69,6 +69,9 @@ def panel(ax, r, images, target):
 
 
 def figure(path, title, rows, images, target):
+    if not rows:
+        print(path, "not drawn: there is no such frame")
+        return
     columns = 5
     lines = -(-len(rows) // columns)
     fig, axes = plt.subplots(lines, columns, figsize=(12.5, 2.85 * lines + 0.5), squeeze=False,

@@ -58,6 +58,7 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Decision:** Leave out IR_BIRD_007, IR_BIRD_038 and IR_DRONE_143 to IR_DRONE_147. 358 clips remain.
 - **Why:** These clips have several targets per frame, and their labels decode to no boxes. Kept as empty background frames, they would teach the model to ignore real targets.
 - **Alternatives rejected:** Keeping them as background (wrong labels); labelling them by hand (no time).
+- **Correction (2026-12-22):** The labels are fine: two targets in every frame. Our reader took them for empty frames. The clips stay out so that the split does not change. See D-23.
 - **Related issue:** #16
 
 ## D-09: Keep every 6th frame
@@ -72,6 +73,7 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Decision:** For frame i of a video with N frames and L labels, use label j = min(round(i × L / N), L − 1).
 - **Why:** In 83 clips the label list is a little longer or shorter than the video. Stretching the labels evenly keeps boxes on their targets, which was checked by eye on random frames.
 - **Alternatives rejected:** Matching by index (boxes drift off the target towards the end of the clip); dropping these clips (loses 83 clips).
+- **Correction (2026-12-22):** Wrong. Every label file has one row per video frame; our reader lost rows. Replaced by D-23.
 - **Related issue:** #17
 
 ## D-11: Shift MATLAB boxes by half a pixel
@@ -168,3 +170,15 @@ Every important choice, with its reason. The report's methodology section is bui
   - Two differences stay. His test clips are "five representative videos" of each group (his thesis, section 3) and he does not list them; ours are random. He trained on 120 clips, we train on 298.
 - **Alternatives rejected:** Counting only the box with the highest IoU in each frame, another way to read his sentence: it needs the label to pick the box, it hides false alarms (EXP-11 would get 0.813 for drones at confidence 0.05), and it does not fit his Figure 12. Training on 120 clips as he did: it would separate the effect of the model from that of the data, but the recipe was never checked on so few clips.
 - **Related issue:** none
+
+## D-23: Read every target of a frame, and score all models again
+- **Date:** 2026-12-22, after EXP-12's first score
+- **Decision:** Notebook 01 reads the label files with its own `read_labels()` instead of `load_groundtruth()` of `mcos-decoder`. Each frame gets all its targets, each with its own class, and label row i belongs to video frame i. This replaces D-10. The seven clips of D-08 stay out, so the clips of every set stay the same. All models are scored again with the full labels on both test sets; the earlier scores stay in the tables (column `labels`). EXP-01 to EXP-12 were trained on the old labels and are not trained again.
+- **Why:** On IR_BIRD_027, EXP-12's false alarms were real birds without a label. A label file has one row per frame with one table of boxes per class. `load_groundtruth()` takes a table of two boxes for an empty frame and skips the rows with three or more, so targets went missing and the later boxes landed on the wrong frames. Read in full, all 365 files have exactly one row per video frame; with the old reader 85 did not, and D-10 stretched the labels to hide it. In eight clips checked by eye, every box sits on its target.
+- **What was wrong:** 18 of the 358 clips (15 bird, 3 drone) have frames with 2 to 7 targets. In 2,817 of the 111,922 video frames the label was missing or off the target (IoU below 0.5), 2,516 of them in bird clips. In the drone clips 096, 101 and 104 a passing bird was read as a drone.
+- **Effect:**
+  - **Test:** no drone score changes. The all-class mean F1 goes from 0.760 to 0.785 for EXP-12 and from 0.555 to 0.558 for EXP-11.
+  - **Validation:** every choice stays the same (one box per frame, confidence 0.5). EXP-06 is still the best of the six baselines over all classes (0.618; the others 0.461 to 0.525, D-14). Drones / all classes: EXP-08 0.851 / 0.612, EXP-06 0.788 / 0.618 (D-15), EXP-09 0.840 / 0.577 (D-17), EXP-10 0.423 / 0.438 (D-18).
+  - **Training:** about 2 % of the training frames of EXP-11 and EXP-12 show birds but were labelled as empty.
+- **Alternatives rejected:** Keeping the old labels as the main result: they are wrong, and Svanström scored on all his labels. Scoring only EXP-12 again: a correction has to reach every model and both test sets.
+- **Related issue:** #16, #17

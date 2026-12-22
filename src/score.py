@@ -22,8 +22,8 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
-from metrics import (BINS, CLASSES, all_boxes, average_precision, clip_of, counts, counts_every_box, iou,
-                     mean_f1, read_labels, scores_per_bin, strongest_boxes)
+from metrics import (BINS, CLASSES, all_boxes, average_precision, clip_of, counts, iou, mean_f1, read_labels,
+                     scores_per_bin, strongest_boxes)
 
 REPO = Path(__file__).resolve().parents[1]
 THRESHOLDS = [("every box", 0.5, "all classes"), ("every box", 0.5, "drone"),
@@ -35,25 +35,25 @@ YOLOV2 = {"all classes": 0.7601, "drone": 0.7848}  # Svanstrom's Table III, mean
 OUTCOMES = ["hit", "wrong class", "wrong place", "missed", "false alarm", "empty, no box"]
 
 
-def outcome(label, box, conf=0.5):
+def outcome(targets, box, conf=0.5):
     """What the strongest box of one frame is worth at this confidence."""
     if box is not None and box[1] < conf:
         box = None
-    if label is None:
+    if not targets:
         return "empty, no box" if box is None else "false alarm"
     if box is None:
         return "missed"
-    if box[0] != label[0]:
+    ious = [iou(box[2], target) for c, target in targets if c == box[0]]
+    if not ious:
         return "wrong class"
-    return "hit" if iou(box[2], label[1]) >= 0.5 else "wrong place"
+    return "hit" if max(ious) >= 0.5 else "wrong place"
 
 
 def f1_rows(model, run, labels, boxes, clip_bin):
     """The rows of results/f1_per_distance.csv for this model."""
     rows, strongest = [], strongest_boxes(boxes)
     for rule, conf, classes in THRESHOLDS:
-        n = (counts_every_box(labels, boxes, clip_bin, conf=conf) if rule.startswith("every box")
-             else counts(labels, strongest, clip_bin, conf=conf))
+        n = counts(labels, boxes if rule.startswith("every box") else strongest, clip_bin, conf=conf)
         per_bin = scores_per_bin(n, CLASS_SETS[classes])
         start = {"model": model, "run": run, "conf_rule": rule, "conf": conf, "classes": classes}
         rows += [{**start, "bin": b, "precision": round(p, 4), "recall": round(r, 4), "f1": round(f, 4)}
@@ -115,9 +115,10 @@ def main():
     strongest = strongest_boxes(boxes)
     frames, per_clip = [], defaultdict(lambda: dict.fromkeys(OUTCOMES, 0))
     confusion = {c: dict.fromkeys(CLASSES + ["no box"], 0) for c in CLASSES + ["empty"]}
-    for name, label in sorted(labels.items()):
-        box, clip = strongest.get(name), clip_of(name)
-        result = outcome(label, box)
+    for name, targets in sorted(labels.items()):
+        box, clip = next(iter(strongest[name]), None), clip_of(name)
+        result = outcome(targets, box)
+        label = max(targets, key=lambda t: iou(box[2], t[1]) if box else 0, default=None)  # the target nearest the box
         true_class = CLASSES[label[0]] if label else "empty"
         per_clip[clip][result] += 1
         confusion[true_class][CLASSES[box[0]] if box and box[1] >= 0.5 else "no box"] += 1

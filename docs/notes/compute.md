@@ -62,4 +62,20 @@ YOLO26n quick-test weights (EXP-01), PyTorch on the CPU, `yolo predict ... devic
 
 - At 640 the model alone is only just above the 10 FPS target, and the demo also has to read, draw and show each frame.
 - At 320 it is about 2.2 times faster. The IR frames are 320 × 256, so 320 keeps their native size, while 640 doubles it. Whether 320 loses accuracy on small, distant drones has to be checked on the test set (notebook 03).
-- Still to do for #28: ONNX Runtime (and OpenVINO if needed) on the laptop, the Kaggle T4 GPU, and the final trained model.
+- The final model and ONNX Runtime are measured below.
+
+### Final model (22 December 2026, issue #28)
+
+`demo/speed_test.py` with the final model (EXP-11) in ONNX Runtime 1.32.0 on the test clip `IR_DRONE_128.mp4` (321 frames, 320 × 256), laptop plugged in, Balanced power plan. Each size was timed three times; the times are the means of the three runs. The rows are in `results/speed.csv`.
+
+| imgsz | Preprocess | Inference | Postprocess | Total per frame | FPS, runs 1 to 3 |
+|---|---|---|---|---|---|
+| 640 | 3.4 ms | 36.4 ms | 1.1 ms | 40.8 ms | 26.6, 24.1, 23.0 |
+| 320 | 0.7 ms | 10.2 ms | 0.9 ms | 11.8 ms | 87.1, 85.3, 81.2 |
+
+- **The target of 10 FPS is met.** The live demo at 640, with tracking, drawing and its window, ran at 21.2 FPS from start to end over the four demo clips (1,245 frames; 2.6 + 40.3 + 1.1 ms for the model). The clips have 30 frames per second, so the demo plays them a little slower than real time.
+- The demo stays at 640. The final model was not scored at 320, and the baselines had a lower mean F1 over all classes at 320 (`results/imgsz_check_val.csv`).
+- Each run was a little slower than the one before. The processor getting warm is a likely cause; it was not measured.
+- OpenVINO was not tried, because ONNX Runtime meets the target.
+
+**Kaggle T4 GPU:** YOLO11n (EXP-03) took 5.2 ms per frame at 640 in batches of 32 (0.7 + 3.7 + 0.8 ms, notebook 03, 7 December 2026), so about 193 frames per second. The target was 25. Single frames were not timed on the GPU.

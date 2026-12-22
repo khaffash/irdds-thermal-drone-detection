@@ -109,6 +109,9 @@ The notebooks run on Kaggle, in this order:
 Settings are in `configs/`, and the package versions are pinned in `requirements.txt`.
 
 The live demo runs on a laptop CPU, on test clips the model never saw: see [`demo/README.md`](demo/README.md).
+On an Intel Core i3-1315U laptop without a GPU it runs at 21.2 frames per second, with tracking, drawing and the
+window; the target was at least 10. The model alone takes 40.8 ms per frame at image size 640 with ONNX Runtime:
+3.4 ms preprocess, 36.4 ms inference and 1.1 ms postprocess ([`docs/notes/compute.md`](docs/notes/compute.md)).
 
 ## Repository layout
 

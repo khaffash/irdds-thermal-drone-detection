@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.png" width="100%" alt="IRDDS, real-time drone detection in thermal video. A thermal camera frame where YOLO has drawn a box labelled drone around a small drone above a tree line.">
+  <img src="docs/assets/hero.png" width="100%" alt="IRDDS, real-time drone detection in thermal video. Six thermal frames in three columns, close, medium and distant, over a tree line and over a field with clouds; in each, the model has drawn a box labelled drone with its confidence.">
 </p>
 
 <p align="center">
@@ -130,8 +130,10 @@ The infrared videos come from the Halmstad drone-detection dataset
 (Svanström et al., Data in Brief, 2021):
 [github.com/DroneDetectionThesis/Drone-detection-dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset).
 The videos, zip files and model weights are not stored in this repository, and the only frames in it are those
-in the images of this README and in `results/figures/`. The banner shows frame 60 of validation clip
-`IR_DRONE_120`, with the box found by the EXP-08 model.
+in the images of this README and in `results/figures/`. The banner shows six frames of the first test set,
+which the final model never trained on: clips `IR_DRONE_157` and `137` (close), `150` and `132` (medium), and
+`156` and `155` (distant), with the boxes of the final model. The frames were picked among its correct
+detections, to show different distances and backgrounds.
 
 ## License
 

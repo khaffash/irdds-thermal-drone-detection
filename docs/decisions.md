@@ -22,6 +22,7 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Why:** Neighbouring frames are almost identical. A frame-level split would put near-copies of training frames in the test set and inflate the scores. Neighbouring clip numbers were cut from the same recording, so contiguous blocks keep them in the same set. Splitting per group gives every set all classes and distances.
 - **Alternatives rejected:** Random frame-level split (leakage); random clip-level split (neighbouring clips from one recording could land in train and test).
 - **Related issue:** #18
+- **Correction (2026-12-22):** The blocks keep neighbouring clips together only inside one class and distance group, so clips from one recording can still land in different sets. See D-20.
 
 ## D-04: Models YOLO26n, YOLO11n and YOLOv8n
 - **Date:** 2026-12-05
@@ -136,3 +137,10 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Why:** With the validation clips in training, no validation set is left to choose an epoch. In EXP-08 the validation score peaked at epoch 6 of 15 and then fell (drone-only F1 0.817 for `best.pt`, 0.747 for `last.pt`). Repeating EXP-08's schedule and stopping at its best epoch gives the model the validation set chose, trained on 54 more clips.
 - **Alternatives rejected:** A fixed `EPOCHS = 6` with no time limit, which changes the learning-rate schedule (down to 1 % of its start by epoch 6) and turns mosaic off for epochs 4 to 6, a recipe never checked on validation; a full 1.34 h run, whose `last.pt` would overfit as in EXP-08; EXP-08's `best.pt` as the final model, which leaves out the 2,850 validation frames.
 - **Related issue:** none; step 6 of the improvement plan
+
+## D-20: Keep the test set although its scenes also appear in training, and measure the effect
+- **Date:** 2026-12-22, before the final model's test score
+- **Decision:** No new split. The final test score is reported together with the fact that every test drone clip shows a scene that a training or validation clip also shows. To measure how much this matters, EXP-08's `best.pt` (the same recipe, trained without the validation clips) is also scored once on the test set, after the final model. That score decides nothing: the final model stays the one of D-19.
+- **Why:** D-03 cuts the clips into blocks inside each class and distance group, so clips from one recording can land in different sets. Of the 23 test drone clips, 9 (IR_DRONE_122, 127 to 132, 136 and 137; 479 of the 1,209 test drone frames) show the tree line of training clips 123 and 124. The other 14 (138 to 141 and 148 to 157; 730 frames) show the field with the pole of validation clip 142. No model before the final run trained on the field; the final run trains on the 51 frames of clip 142. The flights differ, but the camera view and the background are the same, so the test score says more about new flights than about new places.
+- **Alternatives rejected:** A new split by scene, which would change the test set after the baselines were scored and would need every run again; leaving clip 142 out of the final run, which would change D-19's recipe after it was set and still leave the tree line in training.
+- **Related issue:** none; found while writing the report

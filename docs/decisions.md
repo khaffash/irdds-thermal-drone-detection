@@ -118,7 +118,21 @@ Every important choice, with its reason. The report's methodology section is bui
 
 ## D-17: Do not add the Anti-UAV videos to the training set
 - **Date:** 2026-12-20
-- **Decision:** The next runs and the final model train on the Halmstad frames only (the 39,050 stride-2 training frames of D-15). Notebook 02 keeps the `EXTRA_DATA` option, but the copy in this repository is the EXP-09 run, with `EXTRA_DATA = True`, and the notebook does not read `configs/train.yaml`. Every run after EXP-09 must set `EXTRA_DATA = False`. Notebook 04 stays in the repository as the record of EXP-09.
+- **Decision:** The next runs and the final model train on the Halmstad frames only (the 39,050 stride-2 training frames of D-15). Notebook 02 keeps the `EXTRA_DATA` option, and every run after EXP-09 sets `EXTRA_DATA = False` in its first cell (the notebook does not read `configs/train.yaml`). Notebook 04 stays in the repository as the record of EXP-09.
 - **Why:** EXP-09 failed both parts of D-16, which was set before its result was seen: drone-only mean F1 on the validation set fell from 0.817 to 0.804, and all-class mean F1 fell to 0.559, below the floor of 0.581.
 - **Alternatives rejected:** Keeping it because its drone F1 at the best confidence threshold is higher (0.846 against 0.833), which would change the rule after seeing the result; more frames per Anti-UAV video, which mostly repeat the same scenes, as EXP-08 showed for Halmstad; only the small Anti-UAV drones, of which there are too few (4 frames under 5 px wide, 772 at 5 to 15 px).
 - **Related issue:** none; step 3 of the improvement plan
+
+## D-18: Do not use YOLO11s
+- **Date:** 2026-12-22
+- **Decision:** The final model stays YOLO11n (D-14). YOLO11s (EXP-10) is not kept, and YOLO11m is not trained.
+- **Why:** EXP-10 failed both parts of D-16, which was set before its result was seen: on the validation set, `best.pt` (epoch 4) reached a drone-only mean F1 of 0.402 (it needed 0.847) and an all-class mean F1 of 0.418 (floor 0.581). Its `last.pt` (epoch 18) reached 0.774 and 0.585, still short on drones. The plan trains YOLO11m only if YOLO11s passes.
+- **Alternatives rejected:** Keeping YOLO11s for its drone F1 at the best validation threshold (0.873 at confidence 0.25, against 0.833 at 0.20 for EXP-08), which would change the rule after seeing the result; a longer YOLO11s run: after 18 epochs its `last.pt` stays below 0.847 at every threshold (best 0.793, at 0.25).
+- **Related issue:** #23
+
+## D-19: Final run: EXP-08 on the training and validation clips, stopped after epoch 6
+- **Date:** 2026-12-22
+- **Decision:** The final model is `last.pt` of one run with EXP-08's settings (YOLO11n, the stride-2 training frames, seed 0) on the training and validation clips together (41,900 frames), stopped after epoch 6 (`FINAL = True`, `STOP_EPOCH = 6` in notebook 02). `TIME_H = 1.34`, EXP-08's 1.25 h scaled by the 7 % more frames, keeps the learning rate at each epoch close to EXP-08's. The model is scored once on the test set with Svanström's protocol at confidence 0.5, and beside that at the thresholds EXP-08's validation set chose: 0.20 for drone-only and 0.05 for all-class F1. This is set before the final run and before any test result.
+- **Why:** With the validation clips in training, no validation set is left to choose an epoch. In EXP-08 the validation score peaked at epoch 6 of 15 and then fell (drone-only F1 0.817 for `best.pt`, 0.747 for `last.pt`). Repeating EXP-08's schedule and stopping at its best epoch gives the model the validation set chose, trained on 54 more clips.
+- **Alternatives rejected:** A fixed `EPOCHS = 6` with no time limit, which changes the learning-rate schedule (down to 1 % of its start by epoch 6) and turns mosaic off for epochs 4 to 6, a recipe never checked on validation; a full 1.34 h run, whose `last.pt` would overfit as in EXP-08; EXP-08's `best.pt` as the final model, which leaves out the 2,850 validation frames.
+- **Related issue:** none; step 6 of the improvement plan

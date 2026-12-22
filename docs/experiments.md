@@ -285,3 +285,42 @@ All three models had the same data, settings and 1.25 h budget on one Kaggle T4 
   - **Small next to run-to-run swings.** Two YOLO11n runs on the same data differed by 0.061 in drone-only F1 (0.818 in EXP-03, 0.757 in EXP-06), so one run cannot show whether the extra data hurts a little or does nothing. It does not help.
   - **At each run's best threshold the runs are close.** With the confidence chosen on the validation set for drone F1, drone-only mean F1 is 0.858 for EXP-06 (at 0.35), 0.833 for EXP-08 (0.20) and 0.846 for EXP-09 (0.05). So the differences at confidence 0.5 come partly from how confident each model is. D-16 uses 0.5, as Svanström does; the test set will report both.
   - **Next (D-17):** the following runs train on the 39,050 stride-2 frames only (`EXTRA_DATA = False`).
+
+## EXP-10: yolo11s on every 2nd training frame (plan step 5, #23, D-18)
+- **Date:** 2026-12-21
+- **Commit:** Kaggle notebook `irdds-02-training` with cell 1 edited by hand from part 6 of the build guide: `MODEL = "yolo11s"`, `RUN_NAME = "yolo11s_s2"`, `EXTRA_DATA = False`, `TIME_H = 2.5`, everything else as in EXP-08. The copy of notebook 02 in this pull request is already the version for the final run (D-19).
+- **Where:** Kaggle notebook `irdds-02-training`, one Tesla T4
+- **Data:** the 39,050 stride-2 training frames of EXP-08; val 2,850 and test 2,857 frames as before
+- **Settings:** the same as EXP-08 with YOLO11s (9.4 M parameters, 21.4 GFLOPs, against 2.6 M and 6.4 for YOLO11n) and twice the time. `args.yaml` differs from `yolo11n_s2` only in `model`, `time`, `name` and `save_dir`. Batch 32 fit in the T4's memory.
+- **Training time:** 18 epochs in 9,018 s, about 507 s per epoch: 1.6 times YOLO11n's 316 s, so 18 epochs fit where the guide expected about 10. The time limit stopped epoch 18 after 348 s. Mosaic was off in epochs 16 to 18. Best epoch 4 (val mAP50-95 0.285).
+- **Files:** `results/training/yolo11s_s2/` (same files as EXP-08); validation scores in `results/val_scores.csv`
+- **Metrics:** `best.pt` (epoch 4) and `last.pt` (epoch 18) scored on the validation set as for EXP-08.
+
+| Run | Weights | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter |
+|---|---|---|---|---|---|---|---|---|---|
+| EXP-08 (YOLO11n) | `best.pt`, epoch 6 | **0.776** | 0.528 | **0.596** | **0.301** | **0.441** | **0.586** | **0.847** | 0.510 |
+| EXP-10 (YOLO11s) | `best.pt`, epoch 4 | 0.639 | 0.568 | 0.561 | 0.286 | 0.438 | 0.479 | 0.813 | **0.513** |
+| EXP-10 | `last.pt`, epoch 18 | 0.693 | **0.594** | 0.515 | 0.245 | 0.410 | 0.482 | 0.791 | 0.374 |
+
+**F1 per distance bin on the validation set**, Svanström's protocol (confidence 0.5, IoU 0.5, image size 640). The last column is the confidence that gives the best drone-only mean F1 on the validation set (grid 0.05 to 0.95), with that F1.
+
+| Run | Drone: close | Drone: medium | Drone: distant | Drone: mean | All: close | All: medium | All: distant | All: mean | Best conf for drones (drone: mean) |
+|---|---|---|---|---|---|---|---|---|---|
+| EXP-08 `best.pt` | **0.7667** | 0.8669 | **0.8179** | **0.8172** | 0.5913 | **0.7682** | **0.4428** | **0.6008** | 0.20 (0.8330) |
+| EXP-10 `best.pt` | 0.0268 | 0.4221 | 0.7575 | 0.4021 | 0.3062 | 0.5738 | 0.3751 | 0.4183 | 0.25 (**0.8726**) |
+| EXP-10 `last.pt` | 0.6539 | **0.9168** | 0.7518 | 0.7742 | **0.6345** | 0.7462 | 0.3740 | 0.5849 | 0.25 (0.7930) |
+
+**The strongest box on the validation drone frames**, at any confidence: how often it is the right box (class drone, IoU at least 0.5), its median confidence, and how often it is right with confidence 0.5 or more.
+
+| Bin (drone frames) | Right box: EXP-08 | Right box: EXP-10 | Median conf: EXP-08 | Median conf: EXP-10 | Right at conf ≥ 0.5: EXP-08 | Right at conf ≥ 0.5: EXP-10 |
+|---|---|---|---|---|---|---|
+| close (214) | 0.897 | 0.897 | 0.620 | 0.379 | 0.776 | 0.014 |
+| medium (683) | 0.946 | 0.960 | 0.611 | 0.467 | 0.854 | 0.274 |
+| distant (313) | 0.799 | 0.773 | 0.561 | 0.553 | 0.732 | 0.649 |
+
+- **Observations:**
+  - **Not kept, by both parts of D-16 (D-18).** `best.pt` reaches a drone-only mean F1 of 0.402 (it needed 0.847) and an all-class mean F1 of 0.418 (floor 0.581). `last.pt` does better at confidence 0.5 (0.774 and 0.585) but also misses the drone target.
+  - **Right boxes, low confidence.** Epoch 4 finds the right drone box as often as EXP-08 (table above), but gives it less confidence: on close drones the median is 0.38 against 0.62, so at confidence 0.5 only 1.4 % of close drones count, against 77.6 %. At its best validation threshold for drones (0.25) it reaches 0.873, the highest of all runs, but D-16 judges at 0.5, as Svanström does.
+  - **Best epoch by mAP50-95 is not best at confidence 0.5.** Ultralytics picks `best.pt` by mAP50-95, which depends only on how the boxes are ranked, not on whether their confidence reaches 0.5. Here the later, more confident `last.pt` scores higher at 0.5 although its mAP50-95 is lower (0.245 against 0.286). For YOLO11n in EXP-08 the two measures agreed (`best.pt` 0.817 against 0.747 for `last.pt`).
+  - **Overfitting even sooner.** Val box loss was lowest at epoch 4 (1.80) and rose to 2.13 by epoch 18 while train box loss fell from 1.78 to 0.68. Mosaic off did not help again: val mAP50-95 was 0.244 to 0.247 in epochs 16 to 18.
+  - **Next (D-19):** the final run uses YOLO11n with EXP-08's settings on the training and validation clips, stopped after epoch 6. YOLO11m is not trained (D-18).

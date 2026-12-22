@@ -1,0 +1,10 @@
+# ByteTrack settings for demo/live_demo.py: Ultralytics' bytetrack.yaml (8.4.227) with one change.
+# A new track starts only from a detection with confidence 0.5 or more, the threshold of the evaluation
+# (Svanstrom's protocol). Weaker boxes, down to 0.1, only keep an existing track alive for a few frames.
+tracker_type: bytetrack
+track_high_thresh: 0.5  # first-stage match (default 0.25)
+track_low_thresh: 0.1   # second-stage match for weaker boxes
+new_track_thresh: 0.5   # start a new track (default 0.25)
+track_buffer: 30        # frames a lost track is kept: 1 s at 30 fps
+match_thresh: 0.8
+fuse_score: True

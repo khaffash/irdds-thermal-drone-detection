@@ -9,7 +9,8 @@ All runs use the dataset from `notebooks/01_data_preparation.ipynb` (see `docs/n
 EXP-01 to EXP-07 trained on every 6th frame (13,104 train frames, D-09); from EXP-08 on, the
 training clips give every 2nd frame (39,050 train frames, D-15). Val (2,850 frames) and test
 (2,857 frames) keep every 6th frame in all runs, so their scores stay comparable.
-Scores below are on the **validation** set; the test set is only used in notebook 03.
+Scores below are on the **validation** set, except in the sections named "Test set": the baselines were
+scored there in notebook 03, and the final model (EXP-11) once at the end.
 From EXP-09 on, a change is kept if it raises the drone-only mean F1 on the validation set
 and lowers the all-class mean F1 by no more than 0.02 (D-16). A bigger model (YOLO11s) must
 raise the drone-only mean F1 by at least 0.03.
@@ -324,3 +325,46 @@ All three models had the same data, settings and 1.25 h budget on one Kaggle T4 
   - **Best epoch by mAP50-95 is not best at confidence 0.5.** Ultralytics picks `best.pt` by mAP50-95, which depends only on how the boxes are ranked, not on whether their confidence reaches 0.5. Here the later, more confident `last.pt` scores higher at 0.5 although its mAP50-95 is lower (0.245 against 0.286). For YOLO11n in EXP-08 the two measures agreed (`best.pt` 0.817 against 0.747 for `last.pt`).
   - **Overfitting even sooner.** Val box loss was lowest at epoch 4 (1.80) and rose to 2.13 by epoch 18 while train box loss fell from 1.78 to 0.68. Mosaic off did not help again: val mAP50-95 was 0.244 to 0.247 in epochs 16 to 18.
   - **Next (D-19):** the final run uses YOLO11n with EXP-08's settings on the training and validation clips, stopped after epoch 6. YOLO11m is not trained (D-18).
+
+## EXP-11: final run, yolo11n on the training and validation clips (plan step 6, D-19)
+- **Date:** 2026-12-22
+- **Commit:** notebook 02 as merged in #59 (`MODEL = "yolo11n"`, `RUN_NAME = "yolo11n_s2_final"`, `TIME_H = 1.34`, `FINAL = True`, `STOP_EPOCH = 6`), entered by hand in the Kaggle notebook from part 7 of the build guide
+- **Where:** Kaggle notebook `irdds-02-training`, one Tesla T4
+- **Data:** 41,900 training frames: the 39,050 of EXP-08 plus the 2,850 validation frames. Test 2,857 frames as before.
+- **Settings:** the same as EXP-08. `args.yaml` differs from `yolo11n_s2` only in `data` (the training list includes the validation frames), `time`, `name` and `save_dir`.
+- **Training time:** 6 epochs in 2,028 s, about 338 s per epoch, then the notebook stopped the run as planned.
+- **Files:** `results/training/yolo11n_s2_final/` (same files as EXP-08). Its curves and validation scores are measured on clips the model trained on, so they say nothing about new clips.
+- **Model:** `last.pt` (epoch 6). SHA-256 starts with `01742a138f53`.
+- **Metrics:** none on the validation set, which is part of the training here. The test scores follow.
+- **Observations:** the training box loss at epoch 6 is 1.441, close to EXP-08's 1.429 at the same epoch, so the run repeated EXP-08's schedule as D-19 intended.
+
+## Test set: the final model, scored once (D-19, D-20)
+- **Date:** 2026-12-22
+- **Where:** `src/score.py` on a CPU in the Claude session (4-core Xeon 2.1 GHz). From the stored boxes of EXP-03 and EXP-06, the same functions (`src/metrics.py`) give their earlier test scores again.
+- **Models:** EXP-11 `last.pt`, the final model, and EXP-08 `best.pt`, the check of D-20: the same recipe without the validation clips
+- **Files:** rows with `run = final` and `run = EXP-08` in `results/f1_per_distance.csv` and `results/metrics_overall.csv`; errors in `docs/notes/error-analysis.md`
+
+**F1 per distance bin**, Svanström's protocol (strongest box per frame, confidence 0.5, IoU 0.5):
+
+| Model | All: close | All: medium | All: distant | All: mean | Drone: close | Drone: medium | Drone: distant | Drone: mean |
+|---|---|---|---|---|---|---|---|---|
+| YOLOv2 (Svanström, his test clips) | 0.8844 | 0.7785 | 0.6175 | 0.7601 | 0.8971 | 0.8468 | 0.6105 | 0.7848 |
+| **Final model (EXP-11)** | 0.5094 | 0.6110 | 0.5376 | **0.5527** | 0.3389 | 0.7973 | 0.3656 | **0.5006** |
+| Check: EXP-08 `best.pt` | 0.2679 | 0.4712 | 0.2567 | 0.3319 | 0.5208 | 0.8438 | 0.0000 | 0.4549 |
+
+At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val`), the final model reaches 0.6126 over all classes (confidence 0.05) and 0.5434 for drones (0.20). EXP-08 reaches 0.4212 and 0.4436.
+
+**Standard metrics** (test set):
+
+| Model | P | R | mAP50 | mAP50-95 | AP50 airplane | AP50 bird | AP50 drone | AP50 helicopter |
+|---|---|---|---|---|---|---|---|---|
+| **Final model (EXP-11)** | 0.613 | **0.667** | **0.618** | **0.300** | **0.738** | **0.433** | **0.675** | **0.628** |
+| Check: EXP-08 `best.pt` | **0.622** | 0.413 | 0.420 | 0.190 | 0.632 | 0.400 | 0.516 | 0.132 |
+
+- **Observations:**
+  - **YOLOv2 is not beaten.** The final model stays 0.28 below it for drones (0.501 against 0.785) and 0.21 below over all classes (0.553 against 0.760).
+  - **The best test scores of the project except for drone F1.** mAP50 rises from 0.499 (EXP-05, the best before) to 0.618 and all-class mean F1 from 0.381 (EXP-06) to 0.553. For drones, EXP-03 stays higher (0.544 against 0.501).
+  - **The validation clips are worth more than any change of recipe.** The same recipe without them scores 0.332 over all classes and 0.455 for drones. Drones in the distant bin go from 0 to 0.366: those test clips show the field that only validation clip 142 shows (D-20).
+  - **The field decides the drone score.** In its 14 test clips the final model is right in 355 of 730 frames (49 %), in the 9 clips of the tree line in 349 of 479 (73 %). On the tree line it puts a box on the drone in 94 % of the frames, but in 21 % the box fails the IoU rule, mostly because the label is much bigger than the drone.
+  - **The two tests are not like for like.** Svanström picked 5 clips per class and distance group for his test set and does not mention keeping recordings apart. Our split puts blocks of clip numbers into each set (D-03), so most of our drone test clips come from a place that training barely shows.
+  - Causes and pictures of the errors: `docs/notes/error-analysis.md`.

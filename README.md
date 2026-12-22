@@ -7,8 +7,19 @@ The project is software only: training runs in Kaggle notebooks, and the demo ru
 
 ## Status (22 December 2026)
 
-The baselines (EXP-02 to EXP-07) were scored on the test set. Since EXP-08 the final model is chosen
-on the validation set, and only the final model gets a test run, at the end.
+The final model (EXP-11, YOLO11n) was scored once on the test set. It does not beat YOLOv2:
+
+| Mean F1 on the test set | Drones | All classes |
+| --- | --- | --- |
+| YOLOv2 (Svanström, on his own test clips) | 0.785 | 0.760 |
+| **Final model (EXP-11)** | **0.501** | **0.553** |
+| Best run before it | 0.544 (EXP-03) | 0.381 (EXP-06) |
+
+F1 is the mean over the close, medium and distant bins, at confidence 0.5 and IoU 0.5 (Svanström's
+protocol, `src/metrics.py`). 14 of our 23 drone test clips show a place that the training clips barely
+show (D-20). The errors and their causes are in [`docs/notes/error-analysis.md`](docs/notes/error-analysis.md).
+
+The recipe was chosen on the validation set:
 
 | Run | What changed | Val drone F1 | Val all-class F1 | Kept |
 | --- | --- | --- | --- | --- |
@@ -17,10 +28,7 @@ on the validation set, and only the final model gets a test run, at the end.
 | EXP-09 | plus Anti-UAV infrared videos | 0.804 | 0.559 | no (D-17) |
 | EXP-10 | YOLO11s instead of YOLO11n | 0.402 | 0.418 | no (D-18) |
 
-F1 is the mean over the close, medium and distant bins, at confidence 0.5 and IoU 0.5
-(Svanström's protocol, `src/metrics.py`). The target is YOLOv2's test-set F1: 0.785 for drones
-and 0.760 over all classes. YOLO11s finds the drones but mostly with a confidence under 0.5 (D-18).
-The final run trains YOLO11n with EXP-08's settings on the training and validation clips (D-19). Every run is in
+EXP-11 repeats EXP-08 on the training and validation clips (D-19). Every run is in
 [`docs/experiments.md`](docs/experiments.md), and every choice in [`docs/decisions.md`](docs/decisions.md).
 
 ## How it runs
@@ -32,7 +40,9 @@ The notebooks run on Kaggle, in this order:
 2. `notebooks/02_training.ipynb` (T4 GPU): trains one model and saves `<run>_run.zip`. The copy here is set
    for the final run (`FINAL = True`); set `FINAL = False` to train on the training clips only, and keep
    `EXTRA_DATA = False` (D-17).
-3. `notebooks/03_evaluation.ipynb`: scores a model with Svanström's protocol.
+3. `notebooks/03_evaluation.ipynb`: compares the three baselines on the test set with Svanström's protocol.
+
+`src/score.py` scored the final model on a CPU, and `src/error_figures.py` drew its errors.
 
 `notebooks/04_anti_uav_data.ipynb` made the extra Anti-UAV frames for EXP-09; they are not used.
 Settings are in `configs/`, and the package versions are pinned in `requirements.txt`.
@@ -42,7 +52,7 @@ Settings are in `configs/`, and the package versions are pinned in `requirements
 ```
 configs/    dataset, split and training settings (clip lists in configs/splits/)
 notebooks/  the Kaggle notebooks, numbered in run order
-src/        metrics.py: precision, recall and F1 per distance bin
+src/        score.py and metrics.py: scores per distance bin; error_figures.py: pictures of the errors
 results/    score tables (CSV), figures, and one folder per training run
 docs/       experiments, decisions, dataset and compute notes, literature notes
 demo/       the live demo (in progress)

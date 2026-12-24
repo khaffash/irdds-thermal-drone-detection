@@ -24,7 +24,7 @@ tools and the live demo on the CPU.
 
 - `notebooks/`: Kaggle notebooks. 01 = data preparation, 02 = training, 03 = evaluation,
   04 = Anti-UAV extra training frames (EXP-09, not kept), 06 = split by whole recordings and its
-  training run (EXP-13, D-25). There is no 05: its plan was replaced (D-24).
+  training run (EXP-13, D-25), 07 = scores EXP-13 again. There is no 05: its plan was replaced (D-24).
 - `configs/`: `data.yaml`, `settings.yaml`, `train.yaml`, and the clip splits in `configs/splits/`.
 - `src/`: reusable Python code (evaluation helpers, demo).
 - `demo/`: the live demo script and its README.

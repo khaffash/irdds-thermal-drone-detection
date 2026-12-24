@@ -103,7 +103,7 @@ From EXP-08 on (D-15), the training clips keep every 2nd frame (15 fps) and the 
 
 The second test set (EXP-12, D-22) has 60 clips: 3,150 frames with 3,353 boxes, and 38,159 training frames with 38,896 boxes; the validation clips are the same. Set `SECOND_TEST = True` in notebook 01 to make it. EXP-01 to EXP-12 trained on the label files from before D-23.
 
-The third test set (EXP-13, D-25) has 84 clips, 5 of them only in part: 4,207 frames with 4,233 boxes. Its training set has 266 clips, 7 of them only in part: 35,963 frames with 37,147 boxes, with the corrected labels. `notebooks/06_new_split.ipynb` makes the training frames itself.
+The third test set (EXP-13, D-25) has 84 clips, 5 of them only in part: 4,207 frames with 4,233 boxes. Its training set has 266 clips, 7 of them only in part: 35,963 frames with 37,147 boxes, with the corrected labels. `notebooks/06_new_split.ipynb` makes the training frames and `notebooks/07_score_new_split.ipynb` the test frames.
 
 The val and test frames are the same files as before, and the stride-6 training frames are exactly the stride-2 frames whose frame number is a multiple of 6 (13,104 of the 39,050), so no frame changed split. The zip is about 895 MB. Both versions are kept as outputs of the Kaggle notebook, not in this repository. The counts come from runs of `notebooks/01_data_preparation.ipynb` in the Claude session (19 December 2026, and 22 December 2026 for the boxes).
 

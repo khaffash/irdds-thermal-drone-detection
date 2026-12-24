@@ -1,7 +1,7 @@
 # Title (Fredrik Svanström, 2021)
 
 **Citation:
-Link / DOI: https://pmc.ncbi.nlm.nih.gov/articles/PMC8573135/pdf/main.pdf
+Link / DOI: https://arxiv.org/abs/2007.07396 (the PDF is not stored here, because its licence lets only arXiv share it)
 Read on:** 05/12/2026
 
 ## Problem

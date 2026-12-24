@@ -114,6 +114,8 @@ The notebooks run on Kaggle, in this order:
    one box per frame (D-22). New scores come from `src/score.py`, which runs on a CPU.
 
 `src/score.py` scored EXP-11, EXP-12 and EXP-13, and `src/error_figures.py` drew the errors of EXP-11.
+`src/clip_draws.py` and `src/camera_views.py` read the boxes that `src/score.py` saves. They give the 95 % ranges and
+the drone scores per camera view.
 
 `notebooks/04_anti_uav_data.ipynb` made the extra Anti-UAV frames for EXP-09; they are not used.
 
@@ -126,8 +128,8 @@ plan was replaced (D-24).
 Settings are in `configs/`, and the package versions are pinned in `requirements.txt`.
 
 The live demo runs on a laptop CPU, on test clips the model never saw: see [`demo/README.md`](demo/README.md).
-On an Intel Core i3-1315U laptop without a GPU it runs at 21.2 frames per second, with tracking, drawing and the
-window; the target was at least 10. The model alone takes 40.8 ms per frame at image size 640 with ONNX Runtime:
+On an Intel Core i3-1315U laptop without a GPU it runs at 21.2 frames per second with reading, tracking and drawing.
+The time to show the window is not included; the target was at least 10. The model alone takes 40.8 ms per frame at image size 640 with ONNX Runtime:
 3.4 ms preprocess, 36.4 ms inference and 1.1 ms postprocess ([`docs/notes/compute.md`](docs/notes/compute.md)).
 
 ## Repository layout
@@ -135,8 +137,9 @@ window; the target was at least 10. The model alone takes 40.8 ms per frame at i
 ```
 configs/    dataset, split and training settings (clip lists in configs/splits/)
 notebooks/  the Kaggle notebooks, numbered in run order
-src/        scores per distance bin (score.py, metrics.py), error pictures (error_figures.py) and the
-            split by whole recordings (recordings.py)
+src/        scores per distance bin (score.py, metrics.py), error pictures (error_figures.py), the split by
+            whole recordings (recordings.py), 5,000 draws of the test clips (clip_draws.py) and the scores per
+            camera view (camera_views.py)
 results/    score tables (CSV), figures, and one folder per training run
 docs/       experiments, decisions, dataset and compute notes, literature notes, README images
 demo/       the live demo (detection and tracking) and the CPU speed test

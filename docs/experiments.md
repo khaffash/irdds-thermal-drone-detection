@@ -397,7 +397,7 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
   - **The drone score rises because of the still spots** (`docs/notes/error-analysis.md`): in 117 drone frames the most confident box is wrong, in 103 of them a drone box elsewhere in the frame, but another box is right on the drone. That box now counts, and the wrong one still counts as a false alarm.
   - The best runs stay the same: EXP-03 for drones (0.584), the final model over all classes.
   - On the validation clips the rule hardly matters: EXP-08 keeps 0.817 for drones and goes from 0.601 to 0.600 over all classes, because only 3 of the 2,850 frames have more than one box at confidence 0.5. The other validation scores were not computed again.
-  - **mAP50 per distance bin**, which he also reports (journal version, Table 5): the final model has 0.590 close, 0.524 medium and 0.489 distant, mean 0.534. YOLOv2 has 0.870, 0.715 and 0.509, mean 0.710. Each is measured on its own test clips. The gap is small on distant targets and large on close ones.
+  - **mAP50 per distance bin**, which he also reports (journal version, Table 5): the final model has 0.590 close, 0.524 medium and 0.489 distant, mean 0.534. YOLOv2 has 0.870, 0.715 and 0.509. His table prints an average of 0.710, but the mean of these three values is 0.698. Each is measured on its own test clips. The gap is small on distant targets and large on close ones.
 
 ## EXP-12: the final recipe with 60 other test clips (D-22)
 - **Date:** 2026-12-22
@@ -434,7 +434,7 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
 | Mean F1, drones, confidence 0.30 | 0.8867 | 0.8867 | |
 | Mean F1, all classes, one box per frame, confidence 0.5 | 0.7817 | | |
 | Mean F1, drones, one box per frame, confidence 0.5 | 0.8615 | | |
-| mAP50: close / medium / distant / mean | 0.677 / 0.831 / 0.600 / 0.703 | 0.739 / 0.870 / 0.613 / 0.741 | 0.870 / 0.715 / 0.509 / 0.710 |
+| mAP50: close / medium / distant / mean | 0.677 / 0.831 / 0.600 / 0.703 | 0.739 / 0.870 / 0.613 / 0.741 | 0.870 / 0.715 / 0.509 / 0.710 as printed (the mean of the three is 0.698) |
 | Drone AP50: close / medium / distant / mean | 0.609 / 0.959 / 0.875 / 0.814 | the same | 0.87 / 0.82 / 0.51 / 0.73 |
 
 **Standard metrics** (Ultralytics):
@@ -498,10 +498,15 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
 |---|---|---|
 | Mean F1, all classes, confidence 0.40 | 0.5846 | |
 | Mean F1, drones, confidence 0.30 | 0.7793 | |
-| mAP50: close / medium / distant / mean | 0.467 / 0.531 / 0.537 / 0.512 | 0.870 / 0.715 / 0.509 / 0.710 |
+| mAP50: close / medium / distant / mean | 0.467 / 0.531 / 0.537 / 0.512 | 0.870 / 0.715 / 0.509 / 0.710 as printed (the mean of the three is 0.698) |
 | Drone AP50: close / medium / distant / mean | 0.783 / 0.619 / 0.586 / 0.663 | 0.87 / 0.82 / 0.51 / 0.73 |
 | Mean F1, drones, 95 % of 5,000 draws of the test clips | 0.64 to 0.85 | |
 | Mean F1, all classes, 95 % of 5,000 draws of the test clips | 0.44 to 0.60 | |
+
+**Two ways to calculate the AP.** The mAP50 per distance bin comes from `average_precision()` in `src/metrics.py`, because
+Ultralytics does not separate the bins. The standard metrics below come from Ultralytics, which smooths the precision curve
+and puts a gray border around the pictures. The two are therefore not directly comparable. It is not known if Svanström
+calculated his values in exactly the same way.
 
 **Standard metrics** (Ultralytics):
 

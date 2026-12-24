@@ -5,9 +5,9 @@ one box and one target per frame, because Kaggle cannot import from this private
 
 - A box counts only if its confidence is at least `conf` (0.5 in the paper).
 - It is a true positive (TP) if its class is right and its IoU with a labelled
-  target is at least 0.5. If several boxes are right on the same target, one TP is
-  counted and the others are not used. Every other counted box is a false positive
-  (FP) for the class it names. A target without a TP is a false negative (FN).
+  target is at least 0.5. If several boxes are right on the same target, the one with
+  the highest IoU is the TP. Every other counted box is a false positive (FP) for the
+  class it names. A target without a TP is a false negative (FN).
 - Precision and recall are computed per class, then averaged over the 4 classes in
   each distance bin. F1 comes from the averaged precision and recall.
 
@@ -71,10 +71,10 @@ def strongest_boxes(boxes):
 
 
 def match(targets, boxes, iou_min=0.5):
-    """The found targets and the right boxes of one frame, as two sets of indices.
+    """The found targets of one frame and the boxes that found them, as two sets of indices.
 
     Each target is paired with one box of its class, the highest IoU first. A second right box on a
-    found target is in the set of right boxes too, so it is no false positive.
+    found target is a false positive, as D-22 says (corrected in D-25).
     """
     pairs = sorted(((iou(box, target), i, j) for i, (c, _, box) in enumerate(boxes)
                     for j, (t, target) in enumerate(targets) if c == t), reverse=True)
@@ -84,7 +84,7 @@ def match(targets, boxes, iou_min=0.5):
         if i not in used and j not in found:
             used.add(i)
             found.add(j)
-    return found, {i for _, i, _ in pairs}
+    return found, used
 
 
 def counts(truth, boxes, clip_bin, conf=0.5, iou_min=0.5):

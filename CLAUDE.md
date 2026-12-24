@@ -23,7 +23,8 @@ tools and the live demo on the CPU.
 ## Repository layout
 
 - `notebooks/`: Kaggle notebooks. 01 = data preparation, 02 = training, 03 = evaluation,
-  04 = Anti-UAV extra training frames (EXP-09, not kept).
+  04 = Anti-UAV extra training frames (EXP-09, not kept), 06 = split by whole recordings and its
+  training run (EXP-13, D-25). There is no 05: its plan was replaced (D-24).
 - `configs/`: `data.yaml`, `settings.yaml`, `train.yaml`, and the clip splits in `configs/splits/`.
 - `src/`: reusable Python code (evaluation helpers, demo).
 - `demo/`: the live demo script and its README.
@@ -39,7 +40,8 @@ tools and the live demo on the CPU.
 - Follow the templates in `docs/templates/` when adding to `experiments.md` or `decisions.md`.
 - The dataset is the IR part of the Halmstad drone-detection dataset
   (github.com/DroneDetectionThesis/Drone-detection-dataset, branch `master`, `Data/Video_IR/`).
-  Test clips are listed in `configs/splits/test.txt`, those of EXP-12 in `configs/splits/test_paper.txt`.
+  Test clips are listed in `configs/splits/test.txt`, those of EXP-12 in `configs/splits/test_paper.txt`
+  and those of EXP-13 in `configs/splits/test_recordings.txt` (some only in part, see `parts.csv` there).
   Classes: 0 airplane, 1 bird, 2 drone, 3 helicopter.
 - Models compared: YOLO26n, YOLO11n, YOLOv8n (EXP-02 to EXP-07), all with Ultralytics 8.4.227.
   YOLO11n is the main model since decision D-14.

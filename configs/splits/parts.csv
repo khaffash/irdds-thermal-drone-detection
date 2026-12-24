@@ -1,0 +1,413 @@
+clip,class,distance,first_split,first,end,frames,recorded_at,recording,found_by,day,use
+IR_AIRPLANE_001,airplane,close,train,0,161,161,,camera menu text,menu text in the picture,camera menu text,test
+IR_AIRPLANE_001,airplane,close,train,161,322,161,,,place only (by eye),2020-03-22,not used
+IR_AIRPLANE_002,airplane,distant,train,0,327,327,2020-03-21 13:22:03,2020-03-21 13:22:03,time in the file,2020-03-21,training
+IR_AIRPLANE_003,airplane,distant,train,0,10,10,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,10,22,12,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,22,58,36,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,58,85,27,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,85,109,24,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,109,118,9,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,118,142,24,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,142,166,24,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,166,202,36,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,202,223,21,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,223,247,24,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,247,274,27,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,274,301,27,,,not found,,not used
+IR_AIRPLANE_003,airplane,distant,train,301,318,17,,,not found,,not used
+IR_AIRPLANE_004,airplane,distant,train,0,20,20,,,not found,,not used
+IR_AIRPLANE_004,airplane,distant,train,20,47,27,,,not found,,not used
+IR_AIRPLANE_004,airplane,distant,train,47,71,24,,,not found,,not used
+IR_AIRPLANE_004,airplane,distant,train,71,327,256,,,place only (key points),2020-03-22,training
+IR_AIRPLANE_005,airplane,distant,train,0,301,301,2020-03-22 16:01:33,2020-03-22 16:01:33,time in the file,2020-03-22,training
+IR_AIRPLANE_006,airplane,distant,train,0,301,301,2020-03-22 16:01:33,2020-03-22 16:01:33,time in the file,2020-03-22,training
+IR_AIRPLANE_007,airplane,distant,train,0,300,300,2020-03-22 16:01:33,2020-03-22 16:01:33,time in the file,2020-03-22,training
+IR_AIRPLANE_008,airplane,distant,train,0,302,302,2020-03-22 16:01:33,2020-03-22 16:01:33,time in the file,2020-03-22,training
+IR_AIRPLANE_009,airplane,distant,train,0,326,326,2020-03-22 16:01:33,2020-03-22 16:01:33,time in the file,2020-03-22,training
+IR_AIRPLANE_010,airplane,distant,train,0,309,309,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_011,airplane,distant,train,0,303,303,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_012,airplane,distant,train,0,300,300,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_013,airplane,medium,train,0,320,320,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_014,airplane,medium,train,0,325,325,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_015,airplane,close,train,0,310,310,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_016,airplane,medium,train,0,304,304,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_017,airplane,distant,train,0,324,324,2020-03-22 16:11:36,2020-03-22 16:11:36,time in the file,2020-03-22,training
+IR_AIRPLANE_018,airplane,close,train,0,187,187,,,place only (key points),2020-03-22,training
+IR_AIRPLANE_018,airplane,close,train,187,248,61,,,place only (key points),2020-03-22,training
+IR_AIRPLANE_018,airplane,close,train,248,329,81,,,place only (by eye),2020-03-22,training
+IR_AIRPLANE_019,airplane,distant,train,0,328,328,2020-03-22 16:18:37,2020-03-22 16:18:37,time in the file,2020-03-22,training
+IR_AIRPLANE_020,airplane,distant,train,0,300,300,2020-03-22 16:18:37,2020-03-22 16:18:37,time in the file,2020-03-22,training
+IR_AIRPLANE_021,airplane,distant,train,0,301,301,2020-03-22 16:18:37,2020-03-22 16:18:37,time in the file,2020-03-22,training
+IR_AIRPLANE_022,airplane,medium,train,0,307,307,2020-03-22 16:18:37,2020-03-22 16:18:37,time in the file,2020-03-22,training
+IR_AIRPLANE_023,airplane,medium,train,0,303,303,2020-03-22 16:18:37,2020-03-22 16:18:37,time in the file,2020-03-22,training
+IR_AIRPLANE_024,airplane,distant,train,0,309,309,2020-03-27 12:17:18,2020-03-27 12:17:18,time in the file,2020-03-27,test
+IR_AIRPLANE_025,airplane,distant,train,0,303,303,2020-03-27 12:17:18,2020-03-27 12:17:18,time in the file,2020-03-27,test
+IR_AIRPLANE_026,airplane,distant,train,0,315,315,2020-03-27 12:17:18,2020-03-27 12:17:18,time in the file,2020-03-27,test
+IR_AIRPLANE_027,airplane,distant,train,0,321,321,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_028,airplane,distant,train,0,321,321,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_029,airplane,distant,train,0,304,304,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_030,airplane,distant,train,0,320,320,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_031,airplane,distant,train,0,321,321,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_032,airplane,distant,train,0,312,312,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_033,airplane,distant,train,0,321,321,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_034,airplane,medium,train,0,321,321,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_035,airplane,medium,train,0,321,321,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_036,airplane,medium,train,0,313,313,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_037,airplane,medium,train,0,328,328,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_038,airplane,medium,train,0,301,301,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_039,airplane,medium,train,0,329,329,2020-04-06 12:51:40,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_AIRPLANE_040,airplane,distant,train,0,318,318,2020-04-06 13:15:07,2020-04-06 13:15:07,time in the file,2020-04-06,training
+IR_AIRPLANE_041,airplane,distant,train,0,324,324,2020-04-06 13:15:07,2020-04-06 13:15:07,time in the file,2020-04-06,training
+IR_AIRPLANE_042,airplane,distant,train,0,322,322,2020-04-06 13:15:07,2020-04-06 13:15:07,time in the file,2020-04-06,training
+IR_AIRPLANE_043,airplane,medium,train,0,300,300,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_AIRPLANE_044,airplane,medium,train,0,310,310,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_AIRPLANE_045,airplane,distant,val,0,300,300,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_AIRPLANE_046,airplane,distant,val,0,306,306,2020-04-06 14:31:00,2020-04-06 14:31:00,time in the file,2020-04-06,training
+IR_AIRPLANE_047,airplane,distant,val,0,302,302,2020-04-06 14:31:00,2020-04-06 14:31:00,time in the file,2020-04-06,training
+IR_AIRPLANE_048,airplane,distant,val,0,306,306,2020-04-06 14:31:00,2020-04-06 14:31:00,time in the file,2020-04-06,training
+IR_AIRPLANE_049,airplane,medium,train,0,324,324,2020-04-06 15:12:09,2020-04-06 15:12:09,time in the file,2020-04-06,test
+IR_AIRPLANE_050,airplane,distant,val,0,313,313,2020-04-06 15:31:42,2020-04-06 15:31:42,time in the file,2020-04-06,training
+IR_AIRPLANE_051,airplane,distant,val,0,323,323,2020-04-06 15:31:42,2020-04-06 15:31:42,time in the file,2020-04-06,training
+IR_AIRPLANE_052,airplane,distant,test,0,305,305,2020-04-06 15:44:38,2020-04-06 15:44:38,time in the file,2020-04-06,test
+IR_AIRPLANE_053,airplane,distant,test,0,321,321,2020-04-06 15:44:38,2020-04-06 15:44:38,time in the file,2020-04-06,test
+IR_AIRPLANE_054,airplane,medium,train,0,305,305,2020-04-06 15:44:38,2020-04-06 15:44:38,time in the file,2020-04-06,test
+IR_AIRPLANE_055,airplane,medium,train,0,321,321,2020-04-06 15:44:38,2020-04-06 15:44:38,time in the file,2020-04-06,test
+IR_AIRPLANE_056,airplane,distant,test,0,315,315,2020-04-06 15:54:00,2020-04-06 14:31:00,time in the file,2020-04-06,training
+IR_AIRPLANE_057,airplane,distant,test,0,321,321,2020-04-06 15:54:00,2020-04-06 14:31:00,time in the file,2020-04-06,training
+IR_AIRPLANE_058,airplane,distant,test,0,308,308,2020-04-06 15:54:00,2020-04-06 14:31:00,time in the file,2020-04-06,training
+IR_AIRPLANE_059,airplane,medium,train,0,315,315,2020-04-06 16:14:23,2020-04-06 16:14:23,time in the file,2020-04-06,training
+IR_AIRPLANE_060,airplane,medium,val,0,314,314,2020-04-06 16:14:23,2020-04-06 16:14:23,time in the file,2020-04-06,training
+IR_AIRPLANE_061,airplane,distant,test,0,314,314,2020-04-06 16:14:23,2020-04-06 16:14:23,time in the file,2020-04-06,training
+IR_AIRPLANE_062,airplane,close,train,0,323,323,,camera menu text,menu text in the picture,camera menu text,test
+IR_AIRPLANE_063,airplane,close,train,0,307,307,,camera menu text,menu text in the picture,camera menu text,test
+IR_AIRPLANE_064,airplane,close,train,0,89,89,,,place only (key points),2020-04-06,not used
+IR_AIRPLANE_064,airplane,close,train,89,166,77,,,place only (key points),2020-04-06,not used
+IR_AIRPLANE_064,airplane,close,train,166,306,140,,camera menu text,menu text in the picture,camera menu text,test
+IR_AIRPLANE_065,airplane,close,train,0,323,323,,camera menu text,menu text in the picture,camera menu text,test
+IR_AIRPLANE_066,airplane,close,val,0,152,152,2020-04-16 14:07:28,2020-04-16 14:07:28,camera position,2020-04-16,training
+IR_AIRPLANE_066,airplane,close,val,152,271,119,,,place only (by eye),2020-04-16,training
+IR_AIRPLANE_066,airplane,close,val,271,328,57,,,place only (by eye),2020-04-16,training
+IR_AIRPLANE_067,airplane,close,test,0,141,141,2020-04-16 14:07:28,2020-04-16 14:07:28,camera position,2020-04-16,training
+IR_AIRPLANE_067,airplane,close,test,141,285,144,,,place only (by eye),2020-04-16,training
+IR_AIRPLANE_067,airplane,close,test,285,321,36,,,place only (by eye),2020-04-16,training
+IR_AIRPLANE_068,airplane,medium,val,0,329,329,2020-04-16 14:07:28,2020-04-16 14:07:28,time in the file,2020-04-16,training
+IR_AIRPLANE_069,airplane,medium,val,0,308,308,2020-04-16 14:07:28,2020-04-16 14:07:28,time in the file,2020-04-16,training
+IR_AIRPLANE_070,airplane,medium,val,0,304,304,2020-04-16 14:07:28,2020-04-16 14:07:28,time in the file,2020-04-16,training
+IR_AIRPLANE_071,airplane,medium,test,0,315,315,2020-04-17 10:23:43,2020-04-17 10:23:43,time in the file,2020-04-17,test
+IR_AIRPLANE_072,airplane,medium,test,0,313,313,2020-04-17 10:23:43,2020-04-17 10:23:43,time in the file,2020-04-17,test
+IR_AIRPLANE_073,airplane,medium,test,0,313,313,2020-04-17 07:59:59,2020-04-17 07:59:59,time in the file,2020-04-17,training
+IR_AIRPLANE_074,airplane,medium,test,0,319,319,2020-04-17 07:59:59,2020-04-17 07:59:59,time in the file,2020-04-17,training
+IR_BIRD_001,bird,medium,train,0,310,310,,,place only (key points),2020-03-20,not used
+IR_BIRD_002,bird,distant,train,0,301,301,2020-03-21 13:26:17,2020-03-21 13:26:17,time in the file,2020-03-21,training
+IR_BIRD_003,bird,distant,train,0,300,300,2020-03-20 15:46:04,2020-03-20 15:46:04,time in the file,2020-03-20,test
+IR_BIRD_004,bird,distant,train,0,314,314,2020-03-21 13:26:17,2020-03-21 13:26:17,time in the file,2020-03-21,training
+IR_BIRD_005,bird,distant,train,0,307,307,2020-03-21 13:26:17,2020-03-21 13:26:17,time in the file,2020-03-21,training
+IR_BIRD_006,bird,distant,train,0,301,301,2020-03-21 13:26:17,2020-03-21 13:26:17,time in the file,2020-03-21,training
+IR_BIRD_008,bird,close,train,0,197,197,,,place only (key points),2020-03-29,not used
+IR_BIRD_008,bird,close,train,197,328,131,2020-03-29 12:08:41,2020-03-29 12:08:41,camera position,2020-03-29,training
+IR_BIRD_009,bird,close,train,0,40,40,,,place only (key points),2020-03-29,not used
+IR_BIRD_009,bird,close,train,40,95,55,2020-03-29 12:13:51,2020-03-29 12:13:51,camera position,2020-03-29,test
+IR_BIRD_009,bird,close,train,95,213,118,,,place only (key points),2020-03-29,not used
+IR_BIRD_009,bird,close,train,213,244,31,,,place only (by eye),2020-03-28,not used
+IR_BIRD_009,bird,close,train,244,274,30,,,place only (by eye),2020-03-28,not used
+IR_BIRD_009,bird,close,train,274,300,26,,,place only (by eye),2020-03-28,not used
+IR_BIRD_010,bird,distant,train,0,305,305,2020-03-21 13:26:17,2020-03-21 13:26:17,time in the file,2020-03-21,training
+IR_BIRD_011,bird,medium,train,0,244,244,2020-03-20 15:13:47,2020-03-20 15:13:47,camera position,2020-03-20,not used
+IR_BIRD_011,bird,medium,train,244,305,61,2020-03-20 15:27:23,2020-03-20 15:20:58,camera position,2020-03-20,test
+IR_BIRD_012,bird,medium,train,0,92,92,2020-03-20 15:20:58,2020-03-20 15:20:58,camera position,2020-03-20,test
+IR_BIRD_012,bird,medium,train,92,205,113,,,place only (key points),2020-03-21,not used
+IR_BIRD_012,bird,medium,train,205,302,97,,,not found,,not used
+IR_BIRD_013,bird,distant,train,0,87,87,,,not found,,not used
+IR_BIRD_013,bird,distant,train,87,166,79,,,place only (key points),2020-03-20,not used
+IR_BIRD_013,bird,distant,train,166,301,135,,,not found,,not used
+IR_BIRD_014,bird,distant,train,0,310,310,2020-03-28 11:15:02,2020-03-28 11:15:02,time in the file,2020-03-28,training
+IR_BIRD_015,bird,distant,train,0,323,323,2020-03-28 11:15:02,2020-03-28 11:15:02,time in the file,2020-03-28,training
+IR_BIRD_016,bird,distant,train,0,323,323,2020-03-28 11:15:02,2020-03-28 11:15:02,time in the file,2020-03-28,training
+IR_BIRD_017,bird,medium,train,0,316,316,2020-03-28 11:21:30,2020-03-28 11:21:30,time in the file,2020-03-28,training
+IR_BIRD_018,bird,medium,train,0,317,317,2020-03-28 11:21:30,2020-03-28 11:21:30,time in the file,2020-03-28,training
+IR_BIRD_019,bird,distant,train,0,321,321,2020-03-28 11:29:13,2020-03-28 11:29:13,time in the file,2020-03-28,training
+IR_BIRD_020,bird,medium,train,0,326,326,2020-03-28 11:29:13,2020-03-28 11:29:13,time in the file,2020-03-28,training
+IR_BIRD_021,bird,distant,train,0,324,324,2020-03-28 11:51:33,2020-03-28 11:51:33,time in the file,2020-03-28,training
+IR_BIRD_022,bird,medium,train,0,306,306,2020-03-28 11:51:33,2020-03-28 11:51:33,time in the file,2020-03-28,training
+IR_BIRD_023,bird,distant,train,0,145,145,,,place only (by eye),2020-03-28,training
+IR_BIRD_023,bird,distant,train,145,243,98,,,place only (by eye),2020-03-28,training
+IR_BIRD_023,bird,distant,train,243,329,86,,,not found,,not used
+IR_BIRD_024,bird,medium,train,0,279,279,2020-03-28 11:29:13,2020-03-28 11:29:13,camera position,2020-03-28,training
+IR_BIRD_024,bird,medium,train,279,328,49,,,place only (by eye),2020-03-28,training
+IR_BIRD_025,bird,medium,train,0,210,210,2020-03-28 11:21:30,2020-03-28 11:21:30,camera position,2020-03-28,training
+IR_BIRD_025,bird,medium,train,210,315,105,,,place only (key points),2020-03-28,training
+IR_BIRD_026,bird,medium,train,0,300,300,2020-03-29 12:08:41,2020-03-29 12:08:41,time in the file,2020-03-29,training
+IR_BIRD_027,bird,close,train,0,319,319,2020-03-29 12:08:41,2020-03-29 12:08:41,time in the file,2020-03-29,training
+IR_BIRD_028,bird,distant,train,0,325,325,2020-03-29 12:13:51,2020-03-29 12:13:51,time in the file,2020-03-29,test
+IR_BIRD_029,bird,distant,train,0,318,318,2020-03-29 12:13:51,2020-03-29 12:13:51,time in the file,2020-03-29,test
+IR_BIRD_030,bird,close,train,0,315,315,2020-03-29 12:13:51,2020-03-29 12:13:51,time in the file,2020-03-29,test
+IR_BIRD_031,bird,close,train,0,300,300,2020-03-29 12:13:51,2020-03-29 12:13:51,time in the file,2020-03-29,test
+IR_BIRD_032,bird,close,train,0,251,251,2020-03-29 12:08:41,2020-03-29 12:08:41,camera position,2020-03-29,training
+IR_BIRD_032,bird,close,train,251,313,62,,,place only (key points),2020-03-29,not used
+IR_BIRD_033,bird,medium,train,0,215,215,,,place only (key points),2020-03-29,not used
+IR_BIRD_033,bird,medium,train,215,305,90,,,place only (key points),2020-03-29,not used
+IR_BIRD_034,bird,close,val,0,215,215,2020-03-29 12:08:41,2020-03-29 12:08:41,camera position,2020-03-29,training
+IR_BIRD_034,bird,close,val,215,323,108,,,place only (key points),2020-03-29,not used
+IR_BIRD_035,bird,close,val,0,162,162,,,place only (key points),2020-03-29,not used
+IR_BIRD_035,bird,close,val,162,327,165,2020-03-29 12:08:41,2020-03-29 12:08:41,camera position,2020-03-29,training
+IR_BIRD_036,bird,close,test,0,329,329,2020-03-29 12:13:51,2020-03-29 12:13:51,camera position,2020-03-29,test
+IR_BIRD_037,bird,close,test,0,110,110,,,place only (key points),2020-03-29,not used
+IR_BIRD_037,bird,close,test,110,219,109,2020-03-29 12:08:41,2020-03-29 12:08:41,camera position,2020-03-29,training
+IR_BIRD_037,bird,close,test,219,327,108,,,place only (key points),2020-03-29,not used
+IR_BIRD_039,bird,medium,train,0,326,326,2020-04-06 13:11:56,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_BIRD_040,bird,distant,train,0,309,309,2020-04-06 13:20:44,2020-04-06 13:20:44,time in the file,2020-04-06,test
+IR_BIRD_041,bird,distant,train,0,301,301,2020-04-06 13:20:44,2020-04-06 13:20:44,time in the file,2020-04-06,test
+IR_BIRD_042,bird,medium,train,0,303,303,2020-04-06 13:22:49,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_BIRD_043,bird,medium,train,0,313,313,2020-04-06 13:22:49,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_BIRD_044,bird,distant,train,0,327,327,2020-04-06 13:22:49,2020-04-06 13:11:56,time in the file,2020-04-06,training
+IR_BIRD_045,bird,distant,train,0,314,314,2020-04-06 14:04:16,2020-04-06 14:04:16,time in the file,2020-04-06,training
+IR_BIRD_046,bird,distant,train,0,309,309,2020-04-06 14:04:16,2020-04-06 14:04:16,time in the file,2020-04-06,training
+IR_BIRD_047,bird,medium,train,0,329,329,2020-04-06 14:04:16,2020-04-06 14:04:16,time in the file,2020-04-06,training
+IR_BIRD_048,bird,distant,train,0,314,314,2020-04-06 14:04:16,2020-04-06 14:04:16,time in the file,2020-04-06,training
+IR_BIRD_049,bird,distant,train,0,317,317,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_050,bird,distant,train,0,314,314,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_051,bird,distant,train,0,327,327,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_052,bird,distant,train,0,308,308,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_053,bird,medium,train,0,328,328,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_054,bird,distant,train,0,321,321,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_055,bird,distant,train,0,312,312,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_056,bird,distant,train,0,300,300,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_057,bird,distant,train,0,327,327,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_058,bird,distant,train,0,314,314,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_059,bird,distant,train,0,327,327,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_060,bird,distant,val,0,328,328,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_061,bird,distant,val,0,300,300,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_062,bird,distant,val,0,314,314,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_063,bird,distant,val,0,323,323,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_064,bird,distant,val,0,328,328,2020-04-06 14:10:28,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_065,bird,distant,val,0,315,315,2020-04-06 14:18:17,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_066,bird,distant,val,0,324,324,2020-04-06 14:18:17,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_067,bird,distant,test,0,315,315,2020-04-06 14:18:17,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_068,bird,medium,val,0,326,326,2020-04-06 14:18:17,2020-04-06 14:10:28,time in the file,2020-04-06,training
+IR_BIRD_069,bird,distant,test,0,313,313,2020-04-06 14:25:42,2020-04-06 14:25:42,time in the file,2020-04-06,training
+IR_BIRD_070,bird,distant,test,0,322,322,2020-04-06 14:25:42,2020-04-06 14:25:42,time in the file,2020-04-06,training
+IR_BIRD_071,bird,distant,test,0,303,303,2020-04-06 14:25:42,2020-04-06 14:25:42,time in the file,2020-04-06,training
+IR_BIRD_072,bird,distant,test,0,301,301,2020-04-06 15:22:15,2020-04-06 15:22:15,time in the file,2020-04-06,training
+IR_BIRD_073,bird,distant,test,0,311,311,2020-04-06 16:04:52,2020-04-06 16:04:52,time in the file,2020-04-06,training
+IR_BIRD_074,bird,distant,test,0,322,322,2020-04-06 16:04:52,2020-04-06 16:04:52,time in the file,2020-04-06,training
+IR_BIRD_075,bird,medium,val,0,63,63,,,place only (key points),2020-04-06,not used
+IR_BIRD_075,bird,medium,val,63,303,240,,,not found,,not used
+IR_BIRD_076,bird,medium,val,0,178,178,,,place only (key points),2020-04-06,not used
+IR_BIRD_076,bird,medium,val,178,307,129,,,place only (key points),2020-04-06,not used
+IR_BIRD_077,bird,medium,test,0,312,312,2020-04-17 10:55:40,2020-04-17 10:55:40,time in the file,2020-04-17,test
+IR_BIRD_078,bird,medium,test,0,306,306,2020-04-17 08:32:31,2020-04-17 08:32:31,time in the file,2020-04-17,test
+IR_BIRD_079,bird,medium,test,0,320,320,2020-04-17 08:11:13,2020-04-17 08:11:13,time in the file,2020-04-17,test
+IR_DRONE_001,drone,close,train,0,301,301,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_002,drone,close,train,0,300,300,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_003,drone,medium,train,0,306,306,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_004,drone,medium,train,0,302,302,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_005,drone,medium,train,0,304,304,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_006,drone,medium,train,0,300,300,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_007,drone,close,train,0,177,177,2020-03-20 15:13:47,2020-03-20 15:13:47,camera position,2020-03-20,training
+IR_DRONE_007,drone,close,train,177,241,64,,,place only (key points),2020-03-21,training
+IR_DRONE_007,drone,close,train,241,325,84,2020-03-21 12:52:54,2020-03-21 12:52:54,camera position,2020-03-21,training
+IR_DRONE_008,drone,close,train,0,322,322,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_009,drone,close,train,0,328,328,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_010,drone,medium,train,0,323,323,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_011,drone,medium,train,0,322,322,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_012,drone,medium,train,0,326,326,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_013,drone,medium,train,0,324,324,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_014,drone,distant,train,0,304,304,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_015,drone,distant,train,0,316,316,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_016,drone,medium,train,0,306,306,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_017,drone,medium,train,0,327,327,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_018,drone,close,train,0,315,315,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_019,drone,distant,train,0,302,302,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_020,drone,distant,train,0,302,302,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_021,drone,distant,train,0,303,303,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_022,drone,distant,train,0,303,303,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_023,drone,medium,train,0,303,303,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_024,drone,close,train,0,327,327,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_025,drone,close,train,0,302,302,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_026,drone,close,train,0,301,301,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_027,drone,medium,train,0,316,316,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_028,drone,medium,train,0,311,311,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_029,drone,medium,train,0,317,317,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_030,drone,medium,train,0,302,302,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_031,drone,medium,train,0,303,303,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_032,drone,medium,train,0,317,317,2020-03-20 15:27:23,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_033,drone,medium,train,0,301,301,2020-03-20 15:27:23,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_034,drone,close,train,0,307,307,2020-03-20 15:27:23,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_035,drone,close,train,0,322,322,2020-03-20 15:27:23,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_036,drone,medium,train,0,325,325,2020-03-20 15:27:23,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_037,drone,distant,train,0,308,308,2020-03-20 15:27:23,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_038,drone,medium,train,0,311,311,2020-03-20 15:27:23,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_039,drone,medium,train,0,303,303,2020-03-21 12:52:54,2020-03-21 12:52:54,time in the file,2020-03-21,training
+IR_DRONE_040,drone,medium,train,0,305,305,2020-03-21 12:52:54,2020-03-21 12:52:54,time in the file,2020-03-21,training
+IR_DRONE_041,drone,medium,train,0,300,300,2020-03-21 12:52:54,2020-03-21 12:52:54,time in the file,2020-03-21,training
+IR_DRONE_042,drone,medium,train,0,302,302,2020-03-21 12:52:54,2020-03-21 12:52:54,time in the file,2020-03-21,training
+IR_DRONE_043,drone,close,train,0,324,324,2020-03-20 15:13:47,2020-03-20 15:13:47,camera position,2020-03-20,training
+IR_DRONE_044,drone,medium,train,0,310,310,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_045,drone,medium,train,0,322,322,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_046,drone,medium,train,0,302,302,2020-03-20 15:20:58,2020-03-20 15:20:58,camera position,2020-03-20,test
+IR_DRONE_047,drone,medium,train,0,325,325,2020-03-20 15:20:58,2020-03-20 15:20:58,camera position,2020-03-20,test
+IR_DRONE_048,drone,medium,train,0,320,320,2020-03-20 15:20:58,2020-03-20 15:20:58,camera position,2020-03-20,test
+IR_DRONE_049,drone,medium,train,0,302,302,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_050,drone,medium,train,0,325,325,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_051,drone,medium,train,0,312,312,2020-03-20 15:13:47,2020-03-20 15:13:47,time in the file,2020-03-20,training
+IR_DRONE_052,drone,medium,train,0,325,325,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_053,drone,medium,train,0,303,303,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_054,drone,medium,train,0,301,301,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_055,drone,medium,train,0,301,301,2020-03-20 15:20:58,2020-03-20 15:20:58,time in the file,2020-03-20,test
+IR_DRONE_056,drone,close,train,0,306,306,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_057,drone,medium,train,0,320,320,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_058,drone,distant,train,0,313,313,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_059,drone,distant,train,0,317,317,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_060,drone,distant,train,0,306,306,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_061,drone,distant,train,0,320,320,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_062,drone,distant,train,0,313,313,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_063,drone,medium,train,0,320,320,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_064,drone,medium,train,0,306,306,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_065,drone,medium,train,0,306,306,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_066,drone,distant,train,0,306,306,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_067,drone,medium,train,0,306,306,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_068,drone,medium,train,0,313,313,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_069,drone,medium,train,0,300,300,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_070,drone,medium,train,0,314,314,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_071,drone,medium,train,0,320,320,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_072,drone,medium,train,0,320,320,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_073,drone,medium,train,0,320,320,2020-03-27 11:51:59,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_074,drone,close,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_075,drone,medium,train,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_076,drone,medium,train,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_077,drone,medium,train,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_078,drone,distant,train,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_079,drone,distant,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_080,drone,medium,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_081,drone,medium,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_082,drone,medium,train,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_083,drone,distant,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_084,drone,medium,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_085,drone,medium,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_086,drone,medium,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_087,drone,medium,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_088,drone,medium,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_089,drone,distant,train,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_090,drone,distant,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_091,drone,distant,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_092,drone,medium,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_093,drone,medium,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_094,drone,medium,train,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_095,drone,close,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_096,drone,medium,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_097,drone,distant,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_098,drone,distant,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_099,drone,medium,train,0,300,300,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_100,drone,close,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_101,drone,close,val,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_102,drone,medium,val,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_103,drone,distant,train,0,301,301,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_104,drone,distant,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_105,drone,medium,val,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_106,drone,distant,train,0,311,311,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_107,drone,distant,train,0,321,321,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_108,drone,medium,val,0,302,302,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_109,drone,close,val,0,301,301,2020-03-27 11:58:07,2020-03-27 11:51:59,time in the file,2020-03-27,training
+IR_DRONE_110,drone,medium,val,0,329,329,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_111,drone,medium,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_112,drone,medium,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_113,drone,medium,val,0,329,329,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_114,drone,medium,val,0,320,320,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_115,drone,medium,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_116,drone,medium,val,0,304,304,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_117,drone,medium,val,0,304,304,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_118,drone,medium,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_119,drone,close,val,0,321,321,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_120,drone,close,val,0,329,329,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_121,drone,medium,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_122,drone,medium,test,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_123,drone,distant,train,0,329,329,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_124,drone,distant,train,0,321,321,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_125,drone,distant,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_126,drone,distant,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_127,drone,medium,test,0,321,321,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_128,drone,close,test,0,321,321,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_129,drone,close,test,0,321,321,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_130,drone,medium,test,0,321,321,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_131,drone,medium,test,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_132,drone,medium,test,0,329,329,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_133,drone,distant,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_134,drone,distant,val,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_135,drone,distant,val,0,320,320,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_136,drone,medium,test,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_137,drone,close,test,0,312,312,2020-03-27 12:08:14,2020-03-27 12:08:14,time in the file,2020-03-27,training
+IR_DRONE_138,drone,medium,test,0,301,301,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_139,drone,medium,test,0,307,307,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_140,drone,medium,test,0,301,301,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_141,drone,medium,test,0,301,301,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_142,drone,distant,val,0,302,302,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_148,drone,medium,test,0,312,312,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_149,drone,medium,test,0,307,307,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_150,drone,medium,test,0,313,313,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_151,drone,distant,test,0,301,301,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_152,drone,distant,test,0,307,307,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_153,drone,distant,test,0,313,313,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_154,drone,distant,test,0,325,325,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_155,drone,distant,test,0,313,313,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_156,drone,distant,test,0,307,307,2020-04-05 13:18:49,2020-04-05 13:18:49,time in the file,2020-04-05,training
+IR_DRONE_157,drone,close,test,0,154,154,2020-04-05 13:18:49,2020-04-05 13:18:49,camera position,2020-04-05,training
+IR_DRONE_157,drone,close,test,154,221,67,2020-03-27 12:08:14,2020-03-27 12:08:14,camera position,2020-03-27,training
+IR_DRONE_157,drone,close,test,221,308,87,2020-03-27 11:58:07,2020-03-27 11:51:59,camera position,2020-03-27,training
+IR_HELICOPTER_001,helicopter,close,train,0,301,301,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_002,helicopter,close,train,0,305,305,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_003,helicopter,close,train,0,301,301,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_004,helicopter,close,train,0,303,303,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_005,helicopter,close,train,0,303,303,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_006,helicopter,medium,train,0,307,307,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_007,helicopter,medium,train,0,303,303,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_008,helicopter,medium,train,0,306,306,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_009,helicopter,medium,train,0,303,303,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_010,helicopter,distant,train,0,307,307,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_011,helicopter,distant,train,0,300,300,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_012,helicopter,distant,train,0,304,304,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_013,helicopter,distant,train,0,301,301,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_014,helicopter,distant,train,0,303,303,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_015,helicopter,distant,train,0,309,309,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_016,helicopter,distant,train,0,313,313,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_017,helicopter,distant,train,0,302,302,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_018,helicopter,distant,train,0,307,307,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_019,helicopter,medium,train,0,300,300,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_020,helicopter,medium,train,0,303,303,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_021,helicopter,medium,train,0,313,313,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_022,helicopter,medium,train,0,317,317,2020-03-25 13:34:20,2020-03-25 13:34:20,time in the file,2020-03-25,test
+IR_HELICOPTER_023,helicopter,close,train,0,301,301,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_024,helicopter,close,train,0,304,304,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_025,helicopter,close,train,0,302,302,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_026,helicopter,close,train,0,307,307,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_027,helicopter,close,train,0,300,300,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_028,helicopter,medium,train,0,302,302,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_029,helicopter,distant,train,0,308,308,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_030,helicopter,distant,train,0,312,312,2020-03-25 14:15:14,2020-03-25 14:15:14,time in the file,2020-03-25,training
+IR_HELICOPTER_031,helicopter,distant,train,0,308,308,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_032,helicopter,distant,train,0,313,313,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_033,helicopter,distant,train,0,301,301,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_034,helicopter,medium,train,0,304,304,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_035,helicopter,medium,train,0,301,301,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_036,helicopter,medium,train,0,305,305,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_037,helicopter,medium,train,0,301,301,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_038,helicopter,medium,train,0,305,305,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_039,helicopter,medium,val,0,301,301,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_040,helicopter,close,train,0,305,305,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_041,helicopter,close,val,0,301,301,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_042,helicopter,close,val,0,305,305,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_043,helicopter,medium,val,0,325,325,2020-03-25 15:20:54,2020-03-25 15:20:54,time in the file,2020-03-25,training
+IR_HELICOPTER_044,helicopter,distant,val,0,316,316,2020-03-27 12:03:20,2020-03-27 12:03:20,time in the file,2020-03-27,training
+IR_HELICOPTER_045,helicopter,distant,val,0,325,325,2020-03-27 12:03:20,2020-03-27 12:03:20,time in the file,2020-03-27,training
+IR_HELICOPTER_046,helicopter,distant,val,0,327,327,2020-04-17 10:52:43,2020-04-17 10:52:43,time in the file,2020-04-17,training
+IR_HELICOPTER_047,helicopter,distant,test,0,316,316,2020-04-17 10:52:43,2020-04-17 10:52:43,time in the file,2020-04-17,training
+IR_HELICOPTER_048,helicopter,distant,test,0,312,312,2020-04-17 10:52:43,2020-04-17 10:52:43,time in the file,2020-04-17,training
+IR_HELICOPTER_049,helicopter,distant,test,0,327,327,2020-04-17 09:57:00,2020-04-17 09:57:00,time in the file,2020-04-17,training
+IR_HELICOPTER_050,helicopter,medium,val,0,312,312,2020-04-17 10:52:43,2020-04-17 10:52:43,time in the file,2020-04-17,training
+IR_HELICOPTER_051,helicopter,medium,test,0,325,325,2020-04-17 10:52:43,2020-04-17 10:52:43,time in the file,2020-04-17,training
+IR_HELICOPTER_052,helicopter,medium,test,0,329,329,2020-04-17 10:52:43,2020-04-17 10:52:43,time in the file,2020-04-17,training
+IR_HELICOPTER_053,helicopter,medium,test,0,320,320,2020-04-17 10:52:43,2020-04-17 10:52:43,time in the file,2020-04-17,training
+IR_HELICOPTER_054,helicopter,close,test,0,219,219,,,place only (key points),2020-04-17,not used
+IR_HELICOPTER_054,helicopter,close,test,219,316,97,,,place only (by eye),2020-04-17,not used
+IR_HELICOPTER_055,helicopter,close,test,0,132,132,,,place only (by eye),2020-04-17,not used
+IR_HELICOPTER_055,helicopter,close,test,132,308,176,,,place only (by eye),2020-04-17,not used

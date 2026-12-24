@@ -107,6 +107,12 @@ The notebooks run on Kaggle, in this order:
 `src/score.py` scored EXP-11 and EXP-12, and `src/error_figures.py` drew the errors of EXP-11.
 
 `notebooks/04_anti_uav_data.ipynb` made the extra Anti-UAV frames for EXP-09; they are not used.
+
+`notebooks/06_new_split.ipynb` (T4 GPU) works without the others. It downloads the videos, splits them by whole
+recordings and trains EXP-13. No recording is in both training and test (D-25). `src/recordings.py` found the
+recordings and made this split, and `configs/splits/parts.csv` lists it. EXP-13 is not scored yet. There is no
+notebook 05: its plan was replaced (D-24).
+
 Settings are in `configs/`, and the package versions are pinned in `requirements.txt`.
 
 The live demo runs on a laptop CPU, on test clips the model never saw: see [`demo/README.md`](demo/README.md).
@@ -119,7 +125,8 @@ window; the target was at least 10. The model alone takes 40.8 ms per frame at i
 ```
 configs/    dataset, split and training settings (clip lists in configs/splits/)
 notebooks/  the Kaggle notebooks, numbered in run order
-src/        scores per distance bin (score.py, metrics.py) and error pictures (error_figures.py)
+src/        scores per distance bin (score.py, metrics.py), error pictures (error_figures.py) and the
+            split by whole recordings (recordings.py)
 results/    score tables (CSV), figures, and one folder per training run
 docs/       experiments, decisions, dataset and compute notes, literature notes, README images
 demo/       the live demo (detection and tracking) and the CPU speed test

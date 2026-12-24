@@ -182,3 +182,51 @@ Every important choice, with its reason. The report's methodology section is bui
   - **Training:** about 2 % of the training frames of EXP-11 and EXP-12 show birds but were labelled as empty.
 - **Alternatives rejected:** Keeping the old labels as the main result: they are wrong, and Svanström scored on all his labels. Scoring only EXP-12 again: a correction has to reach every model and both test sets.
 - **Related issue:** #16, #17
+
+## D-24: Train again without the recordings of the second test (replaced by D-25, never scored)
+- **Date:** 2026-12-23, replaced on 2026-12-24
+- **Decision:** EXP-13 was planned with the 60 test clips of D-22. Every training clip from the same recording as a test clip had to stay out, which left 176 of the 298 training clips. The recordings were found by comparing the last picture of a clip with the first picture of the next one.
+- **Why:** The review of the report found that 22 of the 60 test clips of EXP-12 continue straight from or into a training clip. With a wider search, which also follows a camera that moved, the number was 43. The model can know their place and flight from training, so its score may be too high.
+- **Why it was replaced:** The times in the video files show that this search missed recordings. 36 of the 60 test clips would still have shared one with a training clip.
+- **Related issue:** none; found in the review of the report
+
+## D-25: A new split by whole recordings, and one training run
+- **Date:** 2026-12-24, 19:45 in Istanbul, before the run. Two notes on close airplanes were added at 20:05 and 20:15, before any score was known
+- **Decision:** EXP-13 is one run on a new split. Every recording is used for the test or for training, never for both. This replaces D-24. The score of EXP-13 becomes the main comparison with YOLOv2, whatever it says. The report calls its 84 test clips the third test set. EXP-12 (second test set) stays in the results as the score with shared recordings, and EXP-11 (first test set) stays the model of the demo.
+  - **Files:** `src/recordings.py` finds the recordings and makes the split. `configs/splits/parts.csv` gives the recording and the use of every clip, or of every piece of a glued clip. The clip names are in `train_recordings.txt` and `test_recordings.txt` beside it. `notebooks/06_new_split.ipynb` makes the pictures and trains the model.
+  - **Recordings:** Each video file stores the time of the recording it was cut from ("Media created" in Windows). This gives 50 recordings for 323 of the 358 clips. The other 35 clips were edited by the authors of the dataset, so their time is that of the edit; 26 of them are glued from several pieces. A piece belongs to a recording if both show the same picture without any shift (at least 15 matching key points, less than 1.5 pixels). 23 pieces were found this way. 5 pieces with close airplanes show the menu text of the camera, which no other clip has, and count as one recording. Its time is not known, but these pieces share at most 6 key points with any other clip, so no training clip was found that shows their place. For 39 pieces only the place is known, for 22 (0.9 % of all video frames) nothing. Recordings of one day that show the same picture without a shift count as one, so 45 are left.
+  - **Rule for the test:**
+    1. Whole recordings, and none with a clip of the first validation set, because those clips chose the recipe.
+    2. At least 5 clips, whole or in part, of every class and distance. For close birds rule 1 leaves only 4 clips, so all 4.
+    3. Of all such choices, the one that takes the fewest video frames away from training (the test recordings, and the pieces that rule 4 leaves out).
+    4. A piece without a known recording is never tested. It is used for training only if no test recording was made at its place on that day.
+    5. If one piece of a glued clip is in the test, its other pieces are not used. So no clip name is in both sets.
+  - **Result:** exactly one choice fulfils the rule, so nothing was drawn at random. 13 recordings are in the test, 0 of them in training. The MD5 of `parts.csv` starts with `06c72407`. The notebook prints the fingerprint `6ef350d7` for the same split.
+
+    | | Clips | Video frames | Pictures used | Boxes |
+    |---|---|---|---|---|
+    | Training | 266 (7 of them in part) | 82,510 (73.7 %) | 35,963 | 37,147 |
+    | Test | 84 (5 of them in part) | 25,014 (22.3 %) | 4,207 | 4,233 |
+    | Not used | 8, and pieces of 12 others | 4,398 (3.9 %) | 0 | 0 |
+
+    | Test / training clips | Close | Medium | Distant |
+    |---|---|---|---|
+    | Airplane | 5 / 4 | 5 / 20 | 5 / 34 |
+    | Bird | 4 / 6 | 5 / 13 | 5 / 39 |
+    | Drone | 5 / 19 | 21 / 68 | 7 / 32 |
+    | Helicopter | 5 / 8 | 8 / 12 | 9 / 11 |
+  - **Training:** the recipe of EXP-12, unchanged: YOLO11n with COCO weights, 640 pixels, batch 32, seed 0, every 2nd frame (every 6th of the first validation clips), stopped after epoch 6, `last.pt`. `TIME_H = 1.151` is EXP-08's 1.25 h scaled to 35,963 pictures, so the learning rate falls as in EXP-12. The labels are the corrected ones of D-23, for training and test.
+  - **Score:** once, on every 6th frame of the test clips, with the rules of D-22. Main numbers: the drone-only and the all-class mean F1, every box, confidence 0.5, IoU 0.5, against 0.785 and 0.760 for YOLOv2. Beside them: confidence 0.30 (drones) and 0.40 (all classes), the mAP50 per distance, and the 95 % range from drawing the clips again 5,000 times inside each class and distance.
+  - **Correction in `match()`:** until now, `src/metrics.py` did not count a second right box on the same target, although D-22 calls it a false alarm. At confidence 0.5 no test had such a box, so no score at 0.5 changes. At 0.30 and 0.40, four of the nine tested models have one or two. Ten rows of `results/f1_per_distance.csv` change by at most 0.0016, for example EXP-12 over all classes at 0.40 from 0.7984 to 0.7983.
+- **Why:** Clips of one recording show the same place and the same flight. If one is in training and one in the test, the score can be too high.
+  - The count of such clips in EXP-12 grew with each better method. The test clips stayed the same 60. The review compared the last picture of a clip with the first picture of the next one and found 22. D-24 followed the scene from clip to clip and found 43. The times in the files show at least 48: the clips of one recording are often far apart in the list, or the camera was turned between them.
+  - So the plan of D-24 would not have been clean: 36 of its 60 test clips, with all 15 drone clips, still share a recording with a training clip. For the first test (EXP-11) the number is 35 of 54, with all 23 drone clips.
+  - 60 test clips with exactly 5 per class and distance are not possible with whole recordings. Distant drones without an old validation clip exist in only one place, filmed in two recordings with the same camera position, and these hold 33 drone clips.
+- **What the score will not show:**
+  - New places. At least 57 of the 84 test clips, with all 33 drone clips, show a place that a training clip also shows (12 matching key points or more). The first test (EXP-11) says more about new places.
+  - A wide range of drone flights. All 33 drone test clips come from one place and one afternoon (20 March 2020, 15:20 and 15:27 UTC). Training has 18 drone clips recorded there at 15:13, and their picture is moved by only about 14 pixels.
+  - Close airplanes in normal pictures. All 5 close airplane test clips show the menu text and the logo of the camera, and no training clip does. The rule left no other choice: only one other close airplane clip comes from a known recording without an old validation clip. The score for close airplanes, and with it the all-class score, can be lower for this reason.
+  - The effect of shared recordings alone. EXP-12 was tested on other clips, with more training clips and with the old labels.
+- **Known before the run:** 26 of the 84 test clips were also test clips of EXP-11 or EXP-12. The rule was made by counting clips and frames. No trained model has been scored on the new test set. Only a dummy (64 pictures, 5 seconds of training) went through the scoring scripts, to check that they work.
+- **Alternatives rejected:** D-24, because shared recordings would stay. Scoring only 5 clips per class and distance and throwing the others away: they could not be used for training either. scikit-learn's `StratifiedGroupKFold`: it also keeps groups whole, but it does not promise clips of every class and distance in the test, and it would test on old validation clips. Several splits with one run each: stronger, but the owner chose one run.
+- **Related issue:** none; found in the review of the report

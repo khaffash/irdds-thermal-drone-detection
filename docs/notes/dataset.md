@@ -82,6 +82,12 @@ Whole clips are split 70 / 15 / 15 inside each (class, distance bin) group (deci
 | Test | 54 |
 | **Total** | **358** |
 
+## Recordings
+
+The clips are pieces of longer recordings, and the dataset does not say which ones belong together. Each video file stores the time of the recording it was cut from ("Media created" in the file properties in Windows). For 323 of the 358 usable clips this gives 50 recordings. The authors edited the other 35, so these store the time of the edit, and 26 of them are glued from several pieces.
+
+`src/recordings.py` finds the recording of each piece, and `configs/splits/parts.csv` lists them. Clips of one recording are often in different sets: at least 35 of the 54 test clips share a recording with a training or validation clip, and at least 48 of the 60 clips in the second test set with a training clip. In the split of EXP-13 no recording is in both sets (D-25).
+
 ## Frames
 
 Up to EXP-07, every 6th frame was kept in all clips (30 fps down to 5 fps, decision D-09): **18,811 frames** (13,104 train, 2,850 val, 2,857 test), of which 18,381 have a box and 430 have an empty label file (labels from before D-23). That dataset is about 395 MB zipped.
@@ -95,7 +101,9 @@ From EXP-08 on (D-15), the training clips keep every 2nd frame (15 fps) and the 
 | test | 6 | 2,857 | 2,913 | 0 | 67 |
 | all | | 44,757 | 46,078 | 2 | 934 |
 
-The second test set (EXP-12, D-22) has 60 clips: 3,150 frames with 3,353 boxes, and 38,159 training frames with 38,896 boxes; the validation clips are the same. Set `SECOND_TEST = True` in notebook 01 to make it. All runs so far (EXP-01 to EXP-12) trained on the label files from before D-23.
+The second test set (EXP-12, D-22) has 60 clips: 3,150 frames with 3,353 boxes, and 38,159 training frames with 38,896 boxes; the validation clips are the same. Set `SECOND_TEST = True` in notebook 01 to make it. EXP-01 to EXP-12 trained on the label files from before D-23.
+
+The third test set (EXP-13, D-25) has 84 clips, 5 of them only in part: 4,207 frames with 4,233 boxes. Its training set has 266 clips, 7 of them only in part: 35,963 frames with 37,147 boxes, with the corrected labels. `notebooks/06_new_split.ipynb` makes the training frames itself.
 
 The val and test frames are the same files as before, and the stride-6 training frames are exactly the stride-2 frames whose frame number is a multiple of 6 (13,104 of the 39,050), so no frame changed split. The zip is about 895 MB. Both versions are kept as outputs of the Kaggle notebook, not in this repository. The counts come from runs of `notebooks/01_data_preparation.ipynb` in the Claude session (19 December 2026, and 22 December 2026 for the boxes).
 

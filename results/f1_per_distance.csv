@@ -391,3 +391,19 @@ yolo11n,EXP-08,all targets,"every box, chosen on val",0.3,drone,close,0.3705,0.6
 yolo11n,EXP-08,all targets,"every box, chosen on val",0.3,drone,medium,0.6863,0.906,0.781
 yolo11n,EXP-08,all targets,"every box, chosen on val",0.3,drone,distant,0.0042,0.0063,0.005
 yolo11n,EXP-08,all targets,"every box, chosen on val",0.3,drone,mean,,,0.4214
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,all classes,close,0.5478,0.3338,0.4148
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,all classes,medium,0.6616,0.5735,0.6144
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,all classes,distant,0.7069,0.4542,0.5531
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,all classes,mean,,,0.5274
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,drone,close,0.8516,0.8289,0.8401
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,drone,medium,0.7605,0.7055,0.732
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,drone,distant,0.7766,0.6278,0.6943
+yolo11n,EXP-13 (test_recordings),all targets,every box,0.5,drone,mean,,,0.7555
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.4,all classes,close,0.6119,0.4664,0.5293
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.4,all classes,medium,0.6328,0.5941,0.6128
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.4,all classes,distant,0.7033,0.5411,0.6117
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.4,all classes,mean,,,0.5846
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.3,drone,close,0.824,0.8365,0.8302
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.3,drone,medium,0.7612,0.7489,0.755
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.3,drone,distant,0.7703,0.7361,0.7528
+yolo11n,EXP-13 (test_recordings),all targets,"every box, chosen on val",0.3,drone,mean,,,0.7793

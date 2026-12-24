@@ -48,30 +48,39 @@ confidence 0.5 or more; weaker boxes, down to 0.1, only keep an existing track a
 
 ## Results
 
-On 60 random test clips with the same mix of classes and distances as Svanström's, YOLO11n beats his YOLOv2.
-On our first, harder test set it does not:
+On test clips from recordings that the model never saw, YOLO11n does not beat Svanström's YOLOv2:
 
-| Mean F1 | Test clips | Drones | All classes |
-| --- | --- | --- | --- |
-| YOLOv2 (Svanström) | his own 60, not listed in his papers | 0.785 | 0.760 |
-| **YOLO11n (EXP-12)** | 60 random clips, 5 from each class and distance group | **0.862** | **0.785** |
-| YOLO11n, final model (EXP-11) | first test set, 54 clips | 0.533 | 0.558 |
+| Mean F1 | Test clips | Clips from a recording that is also in training | Drones | All classes |
+| --- | --- | --- | --- | --- |
+| YOLOv2 (Svanström) | his own 60, not listed in his papers | not known | 0.785 | 0.760 |
+| **YOLO11n (EXP-13)**, main result | third test set, 84 clips | none | **0.755** | **0.527** |
+| YOLO11n, final model (EXP-11) | first test set, 54 clips | at least 35 | 0.533 | 0.558 |
+| YOLO11n (EXP-12) | second test set, 60 random clips | at least 48 | 0.862 | 0.785 |
 
 F1 is the mean over the close, medium and distant bins, at confidence 0.5 and IoU 0.5, with every box counted
-as in Svanström's papers (D-22, `src/metrics.py`). Both models use the same recipe. In the first test set, 14 of
-the 23 drone clips show a place that the training clips barely show (D-20), so it says more about new places.
-Its errors and their causes are in [`docs/notes/error-analysis.md`](docs/notes/error-analysis.md).
+as in Svanström's papers (D-22, `src/metrics.py`). All three models use the same recipe, each on its own training
+clips.
+
+The dataset cuts its recordings into clips of about ten seconds. EXP-12 is above YOLOv2, but most of its test clips
+come from recordings that it also trained on, so its scores are too high for new recordings. For EXP-13, every
+recording is used for training or for the test, never for both (D-25). The second and the third test set share 19
+clips. In these, EXP-12 found 91 % of the targets and EXP-13 45 %.
+
+The first test set says more about new places: 14 of its 23 drone clips show a place that the training clips barely
+show (D-20). Its errors and their causes are in [`docs/notes/error-analysis.md`](docs/notes/error-analysis.md).
 
 The drone scores at each distance, from [`results/f1_per_distance.csv`](results/f1_per_distance.csv):
 
 <p align="center">
-  <img src="results/figures/f1_vs_yolov2.png" width="100%" alt="Bar chart of drone F1 at close, medium and distant range and their mean. YOLOv2: 0.897, 0.847, 0.611, mean 0.785. YOLO11n on 60 random test clips: 0.741, 0.934, 0.910, mean 0.862. YOLO11n on the first test set: 0.339, 0.863, 0.398, mean 0.533.">
+  <img src="results/figures/f1_vs_yolov2.png" width="100%" alt="Bar chart of drone F1 at close, medium and distant range and their mean. YOLOv2: 0.897, 0.847, 0.611, mean 0.785. YOLO11n on 84 test clips from new recordings (EXP-13): 0.840, 0.732, 0.694, mean 0.755. YOLO11n on the first test set (EXP-11): 0.339, 0.863, 0.398, mean 0.533.">
 </p>
 
-On the 60 random clips, YOLO11n is ahead of YOLOv2 on medium and distant drones and behind on close ones, mostly
-because its box is larger or smaller than the label. That test says how the model does in places it knows: every
-drone clip in it shows a place that the training clips show too. The two detectors were not tested on the same
-clips: Svanström chose his 60 as representative of each group, and ours are random.
+In the new recordings, YOLO11n is ahead of YOLOv2 on distant drones and behind on close and medium ones. Most of the
+drones it misses do have a drone box, but the box is too large to count. The score over all classes is lower,
+because airplanes, birds and helicopters often get the wrong class or a confidence below 0.5. The third test does
+not show how the model works in new places: all its 33 drone clips show one place that training shows too. The two
+detectors were not tested on the same clips, because Svanström does not list his. All numbers are in
+[`docs/experiments.md`](docs/experiments.md), under "Third test set".
 
 The final model on one clip per class from the first test set:
 
@@ -104,14 +113,15 @@ The notebooks run on Kaggle, in this order:
 3. `notebooks/03_evaluation.ipynb`: scored the three baselines on the first test set with the old counting rule,
    one box per frame (D-22). New scores come from `src/score.py`, which runs on a CPU.
 
-`src/score.py` scored EXP-11 and EXP-12, and `src/error_figures.py` drew the errors of EXP-11.
+`src/score.py` scored EXP-11, EXP-12 and EXP-13, and `src/error_figures.py` drew the errors of EXP-11.
 
 `notebooks/04_anti_uav_data.ipynb` made the extra Anti-UAV frames for EXP-09; they are not used.
 
 `notebooks/06_new_split.ipynb` (T4 GPU) works without the others. It downloads the videos, splits them by whole
 recordings and trains EXP-13. No recording is in both training and test (D-25). `src/recordings.py` found the
-recordings and made this split, and `configs/splits/parts.csv` lists it. EXP-13 is not scored yet. There is no
-notebook 05: its plan was replaced (D-24).
+recordings and made this split, and `configs/splits/parts.csv` lists it. `notebooks/07_score_new_split.ipynb` (CPU,
+about 8 minutes) takes the zip of notebook 06 and calculates the scores of EXP-13 again. There is no notebook 05: its
+plan was replaced (D-24).
 
 Settings are in `configs/`, and the package versions are pinned in `requirements.txt`.
 

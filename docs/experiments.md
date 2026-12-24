@@ -428,7 +428,7 @@ At the thresholds EXP-08's validation set chose (rows `conf_rule = chosen on val
 
 | Number | Labels before D-23 | All targets | YOLOv2 |
 |---|---|---|---|
-| Mean F1, all classes, confidence 0.40 | 0.7752 | 0.7984 | |
+| Mean F1, all classes, confidence 0.40 | 0.7752 | 0.7983 (0.7984 before the correction in D-25) | |
 | Mean F1, drones, confidence 0.30 | 0.8867 | 0.8867 | |
 | Mean F1, all classes, one box per frame, confidence 0.5 | 0.7817 | | |
 | Mean F1, drones, one box per frame, confidence 0.5 | 0.8615 | | |

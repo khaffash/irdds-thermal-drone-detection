@@ -73,7 +73,7 @@ YOLO26n quick-test weights (EXP-01), PyTorch on the CPU, `yolo predict ... devic
 | 640 | 3.4 ms | 36.4 ms | 1.1 ms | 40.8 ms | 26.6, 24.1, 23.0 |
 | 320 | 0.7 ms | 10.2 ms | 0.9 ms | 11.8 ms | 87.1, 85.3, 81.2 |
 
-- **The target of 10 FPS is met.** The live demo at 640, with tracking, drawing and its window, ran at 21.2 FPS from start to end over the four demo clips (1,245 frames; 2.6 + 40.3 + 1.1 ms for the model). The clips have 30 frames per second, so the demo plays them a little slower than real time.
+- **The target of 10 FPS is met.** The live demo at 640, with reading, tracking and drawing, ran at 21.2 FPS over the four demo clips (1,245 frames; 2.6 + 40.3 + 1.1 ms for the model). The timer stops before the window is shown, and it leaves out the first frame of each clip, so the time to show the window comes on top and was not measured. The clips have 30 frames per second, so the demo plays them a little slower than real time.
 - The demo stays at 640. The final model was not scored at 320, and the baselines had a lower mean F1 over all classes at 320 (`results/imgsz_check_val.csv`).
 - Each run was a little slower than the one before. The processor getting warm is a likely cause; it was not measured.
 - OpenVINO was not tried, because ONNX Runtime meets the target.

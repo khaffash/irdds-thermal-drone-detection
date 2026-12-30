@@ -132,6 +132,10 @@ On an Intel Core i3-1315U laptop without a GPU it runs at 21.2 frames per second
 The time to show the window is not included; the target was at least 10. The model alone takes 40.8 ms per frame at image size 640 with ONNX Runtime:
 3.4 ms preprocess, 36.4 ms inference and 1.1 ms postprocess ([`docs/notes/compute.md`](docs/notes/compute.md)).
 
+The drone monitor is the same detector with a screen for an operator. It rings when an object is called a drone in at
+least 8 of its last 15 frames, and the operator confirms the drone or marks a false alarm. Double-click
+`start_interface.bat` to start it: see [`interface/README.md`](interface/README.md).
+
 ## Repository layout
 
 ```
@@ -143,6 +147,7 @@ src/        scores per distance bin (score.py, metrics.py), error pictures (erro
 results/    score tables (CSV), figures, and one folder per training run
 docs/       experiments, decisions, dataset and compute notes, literature notes, README images
 demo/       the live demo (detection and tracking) and the CPU speed test
+interface/  the drone monitor: a screen for an operator, with an alarm and a log
 ```
 
 ## Data
@@ -151,7 +156,7 @@ The infrared videos come from the Halmstad drone-detection dataset
 (Svanström et al., Data in Brief, 2021):
 [github.com/DroneDetectionThesis/Drone-detection-dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset).
 The videos, zip files and model weights are not stored in this repository, and the only frames in it are those
-in the images of this README and in `results/figures/`. The banner shows six frames of the first test set,
+in the images of this README, in the picture of the monitor and in `results/figures/`. The banner shows six frames of the first test set,
 which the final model never trained on: clips `IR_DRONE_157` and `137` (close), `150` and `132` (medium), and
 `156` and `155` (distant), with the boxes of the final model. The frames were picked among its correct
 detections, to show different distances and backgrounds.

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>IRDDS Monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="mechatron/tokens.css">
+<link rel="stylesheet" href="mechatron/bundle.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="mc-gsb">
+  <div class="mc-gsb-app"><span class="mc-gsb-domain">Infrared drone detection</span><h1 class="mc-gsb-name"><b>IRDDS</b> Monitor</h1></div>
+  <div class="mc-clock">
+    <div class="mc-clock-seg"><span class="mc-clock-val" id="date"></span><span class="mc-clock-lbl">Date</span></div>
+    <div class="mc-clock-seg"><span class="mc-clock-val" id="clock"></span><span class="mc-clock-lbl">Time</span></div>
+  </div>
+  <span class="mc-gsb-spacer"></span>
+  <button type="button" class="mc-micon mc-focus" id="detector">
+    <span class="mc-micon-g"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14v14H9zM12 4h2v4h-2zm6 0h2v4h-2zM12 24h2v4h-2zm6 0h2v4h-2zM4 12h4v2H4zm0 6h4v2H4zm20-6h4v2h-4zm0 6h4v2h-4z"/></svg><span id="detector-status"></span></span>
+    <span id="detector-text">Detector</span></button>
+  <button type="button" class="mc-btn mc-btn--secondary" id="settings">Settings</button>
+</header>
+
+<main>
+  <section class="alarm" id="alarm" data-state="off">
+    <span id="alarm-status"></span>
+    <div><h2 id="alarm-title" role="status" aria-live="assertive"></h2><p id="alarm-detail"></p></div>
+    <div class="alarm-buttons">
+      <button type="button" class="mc-btn mc-btn--large" id="yes" hidden>Confirm drone</button>
+      <button type="button" class="mc-btn mc-btn--large mc-btn--secondary" id="no" hidden>False alarm</button>
+      <button type="button" class="mc-btn mc-btn--large mc-btn--borderless" id="undo" hidden>Undo</button>
+    </div>
+  </section>
+
+  <section class="view" aria-label="Thermal video">
+    <div class="screen" id="screen">
+      <canvas id="picture" role="img" aria-label="Thermal video with a box, a class and a number on each object"></canvas>
+    </div>
+    <div class="timeline" id="timeline">
+      <div id="lanes" aria-hidden="true"></div>
+      <input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="Position in the video">
+    </div>
+    <div class="controls">
+      <span class="mc-select-wrap"><select class="mc-select" id="source" aria-label="Video"></select><span class="mc-select-caret"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></span></span>
+      <button type="button" class="mc-btn icon" id="play" aria-label="Play or pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button type="button" class="mc-btn mc-btn--secondary icon" id="next" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8.5 6L6 18zM16 6h2v12h-2z"/></svg></button>
+      <output id="time"></output>
+      <span class="grow"></span>
+      <button type="button" class="mc-btn mc-btn--secondary" id="open">Open video</button>
+      <input type="file" id="file" accept="video/*,.mp4,.avi,.mov,.mkv" hidden>
+      <button type="button" class="mc-btn mc-btn--secondary" id="snapshot">Snapshot</button>
+    </div>
+  </section>
+
+  <div class="side">
+    <section class="mc-container objects">
+      <header class="mc-container-head"><h2>Objects in view</h2><span class="mc-spacer"></span><span id="count" class="num">0</span></header>
+      <ul id="cards"></ul>
+    </section>
+    <section class="mc-log log">
+      <div class="mc-log-head"><h2>Event log</h2><button type="button" class="mc-btn mc-btn--secondary mc-btn--small" id="folder">Open folder</button></div>
+      <ol id="log"></ol>
+    </section>
+  </div>
+</main>
+
+<dialog id="d-settings" class="mc-dialog" aria-labelledby="t-settings">
+  <h2 class="mc-dialog-head" id="t-settings">Settings</h2>
+  <div class="mc-dialog-body">
+    <div id="start"></div>
+    <p>A higher value can give fewer false alarms, but the detector then misses more objects. The scores in the report use 0.50.</p>
+    <div id="switches"></div>
+  </div>
+  <form method="dialog" class="mc-dialog-foot"><button class="mc-btn">Close</button></form>
+</dialog>
+
+<dialog id="d-detector" class="mc-dialog" aria-labelledby="t-detector">
+  <h2 class="mc-dialog-head" id="t-detector">Detector</h2>
+  <div class="mc-dialog-body">
+    <table class="mc-table facts"><tbody id="facts"></tbody></table>
+    <p>The times are means over the last 30 frames.</p>
+  </div>
+  <form method="dialog" class="mc-dialog-foot"><button class="mc-btn">Close</button></form>
+</dialog>
+
+<dialog id="d-picture" class="mc-dialog wide" aria-labelledby="t-picture">
+  <h2 class="mc-dialog-head" id="t-picture"></h2>
+  <div class="mc-dialog-body"><img id="whole" alt="The whole picture at that moment, with the box of the object"></div>
+  <form method="dialog" class="mc-dialog-foot"><button class="mc-btn">Close</button></form>
+</dialog>
+
+<script src="mechatron/bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -28,6 +28,8 @@ tools and the live demo on the CPU.
 - `configs/`: `data.yaml`, `settings.yaml`, `train.yaml`, and the clip splits in `configs/splits/`.
 - `src/`: reusable Python code (evaluation helpers, demo).
 - `demo/`: the live demo script and its README.
+- `interface/`: the drone monitor (D-26), started with `start_interface.bat`. It uses the tracker settings of `demo/`.
+  After a change to its rules run `python interface\test_interface.py`. What it saves goes to `sessions/` (ignored).
 - `results/`: figures and per-run files (`results/training/<run>/`). Never use a folder named
   `runs/` for files to keep: `.gitignore` ignores it.
 - `docs/`: `experiments.md` (one entry per run), `decisions.md` (D-01, D-02, ...),

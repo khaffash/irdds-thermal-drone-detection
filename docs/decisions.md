@@ -230,3 +230,29 @@ Every important choice, with its reason. The report's methodology section is bui
 - **Known before the run:** 26 of the 84 test clips were also test clips of EXP-11 or EXP-12. The rule was made by counting clips and frames. No trained model has been scored on the new test set. Only a dummy (64 pictures, 5 seconds of training) went through the scoring scripts, to check that they work.
 - **Alternatives rejected:** D-24, because shared recordings would stay. Scoring only 5 clips per class and distance and throwing the others away: they could not be used for training either. scikit-learn's `StratifiedGroupKFold`: it also keeps groups whole, but it does not promise clips of every class and distance in the test, and it would test on old validation clips. Several splits with one run each: stronger, but the owner chose one run.
 - **Related issue:** none; found in the review of the report
+
+## D-26: A monitor for an operator, with an alarm that a person answers
+- **Date:** 2026-12-30
+- **Decision:** The project gets a screen for an operator, in the new folder `interface/`. It plays the clips, another video or a camera with the model, the tracker and the settings of the demo, and it rings when an object is a drone. `demo/live_demo.py` stays as it is, as a backup.
+  - **Alarm rule:** an object rings when it was called a drone in at least 8 of its last 15 frames. A frame in which it was not found counts as "no". The operator answers "Confirm drone" or "False alarm". Every alarm is saved with its time, its answer and its picture.
+  - **Same object:** ByteTrack sometimes gives an object a new number. If a new track starts within 1 second and less than 1/8 of the picture width from a lost object, it is the same object and keeps its answer, so one drone does not ring twice.
+  - **Program:** a Python program on the laptop that shows a page in a window of its own. It needs three more packages (`requirements-interface.txt`). Only the laptop itself can open the page, and it needs no internet. If the laptop is slower than the video, frames are skipped.
+- **Why:** The advisor suggested an interface. The demo draws boxes, but it does not say when there is a drone, and it keeps no record. A box in one frame can be wrong, so the alarm looks at 15 frames.
+- **How the rule was chosen:** on the 54 validation clips, with the model of EXP-08, which did not train on them. Eight values between 1 and 15 of 15 frames were tried. All of them ring in all 23 drone clips. With 1, 3 or 5 of 15 frames, 5 of the 31 other clips ring wrongly, with 8 to 15 it is 4. So 8 is the smallest value tried with 4 wrong clips, and it costs 7 frames (0.23 s). Then the rule was checked once on the first test set with the final model (`interface/check_alarm.py`; every clip is in `results/alarm_val.csv` and `results/alarm_test.csv`):
+
+    | Clips | Drone clips that ring | Other clips that ring wrongly | Median time until it rings | Slowest |
+    |---|---|---|---|---|
+    | 54 validation clips | 23 of 23 | 4 of 31 | 0.23 s | 5.13 s |
+    | 54 clips of the first test set | 23 of 23 | 4 of 31 | 0.23 s | 5.03 s |
+
+- **What the numbers will not show:**
+  - Where the box was. A clip counts if any object in it rings.
+  - New places. These clips share recordings with the training clips (D-25).
+  - A way to get rid of the wrong alarms. In 5 of the 8 clips that ring wrongly, the model calls the object a drone in 86 % to 100 % of its frames, in the other 3 in 25 % to 57 %. So a person has to answer.
+- **Alternatives rejected:**
+  - Counting only boxes with confidence 0.5 or more: rings in one drone clip less (22 of 23). The same 4 clips stay wrong, or 3 of them with at least 14 of 15 frames.
+  - Looking at 30 frames instead of 15: never fewer wrong clips with all 23 drone clips, and at least twice as slow (0.47 s).
+  - An alarm without an answer: 4 of 31 clips without a drone would stay wrong, and nobody would notice.
+  - A Windows program with buttons drawn in Python (PySide6): the same screen would have to be made again, after it was already tried out as a page.
+  - A tablet as a second screen, or the detector on the tablet: possible later. The owner chose the laptop alone for the first version.
+- **Related issue:** none; suggested by the advisor

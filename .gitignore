@@ -233,5 +233,8 @@ runs/
 *.mov
 *.zip
 
+# What the drone monitor saves (interface/)
+sessions/
+
 # Claude Code settings on this computer
 .claude/settings.local.json
